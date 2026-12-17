@@ -99,3 +99,8 @@
 | 지방조직 | [img/t-fat.jpg](img/t-fat.jpg) | Mikael Häggström, M.D. | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Adipose_tissue_with_crumpling_artifact_due_to_insufficient_fixation.jpg) |
 | 비교: 림프절 | [img/t-lymph.jpg](img/t-lymph.jpg) | Ed Uthman, MD | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Normal_Lymph_Node.jpg) |
 | 골수 도말 | [img/t-marrow.jpg](img/t-marrow.jpg) | Simon Caulton | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Megakaryocyte.jpg) |
+
+## 공개 의학 자료 (medical-open-data.json)
+
+- 이름, 영어 이름, 분류 번호, 항목 사이의 관계: [Wikidata](https://www.wikidata.org/), CC0 1.0
+- 설명 글: [한국어 위키백과](https://ko.wikipedia.org/) 각 문서의 머리글을 앞부분만 줄였습니다. © 위키백과 기여자, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko). 앱의 항목마다 원래 문서 링크가 있습니다. 줄인 글도 같은 라이선스를 따릅니다

@@ -18,7 +18,7 @@ const R = {
     [/HTH|hypothalamus|subthalamic|tuber cinereum|mammillary body|mammillary_body/, 'brain_hy'], [/pineal/, 'brain_pin'], [/pituitary/, 'brain_pit'],
     [/ventricle|ventricular|horn_of_lateral|atrium_of_lateral|aqueduct|central_canal|choroid plexus/, 'brain_ve'],
     [/cerebell|paravermis|white_matter_of_hindbrain/, 'brain_cb'],
-    [/pons|pontine/, 'brain_po'], [/medulla|inferior_olive/, 'brain_me'],
+    [/pons|pontine/, 'brain_po'], [/medulla(?!ris)|inferior_olive/, 'brain_me'],
     [/midbrain|red_nucleus|peduncle of midbrain|cerebral_peduncle|colliculus|interpeduncular|substantia_nigra|pretectal/, 'brain_mb'],
     [/thalam|geniculate|habenul|stria medullaris|midline_nuclear|zona_incerta|ventral_posterior/, 'brain_th'],
     [/caudate|putamen|accumbens|pallidus|claustrum|basal_forebrain/, 'brain_bg'],
@@ -45,10 +45,11 @@ const R = {
   nose: [[/tonsil/, 'nose_ton'], [/nasal/, 'nose_nc'], [/cartilage|larynx|epiglot/, 'nose_lar']],
   uterus: [[/cervi/, 'ut_cx'], [/./, 'ut_body']],
   ovary: [[/fallopian|tube/, 'ov_tube'], [/ovary/, 'ov_o']],
-  vessel: [[/pulmonary.artery/, 'ves_pa'], [/pulmonary.vein/, 'ves_pv'], [/aorta/, 'ves_aorta'], [/vena.cava|brachiocephalic/, 'ves_cava'],
+  vessel: [[/pulmonary.artery|pulmonary_trunk/, 'ves_pa'], [/pulmonary.vein/, 'ves_pv'], [/aorta/, 'ves_aorta'], [/vena.cava|brachiocephalic.vein/, 'ves_cava'],
+    [/cardiac_vein|coronary_sinus/, 'heart_cv'], [/left_anterior_descending|circumflex|left_marginal|diagonal|left_coronary/, 'heart_lca'], [/right_coronary|right_marginal|posterior_left_ventricular|posterior_descending/, 'heart_rca'],
     [/iliac.*arter/, 'ves_iliac_a'], [/iliac.*vein|median_sacral_vein/, 'ves_iliac_v'],
-    [/carotid|subclavian.arter|vertebral.arter|ophthalm|retinal.arter|ciliary.arter|opthalmic|axillary.arter|brachial.arter/, 'ves_neck_a'],
     [/jugular|subclavian.vein|retinal.vein|ophthalmic.vein|axillary.vein|brachial.vein/, 'ves_neck_v'],
+    [/brachiocephalic|carotid|subclavian.arter|vertebral.arter|ophthalm|retinal.arter|ciliary.arter|opthalmic|axillary.arter|brachial.arter/, 'ves_neck_a'],
     [/arter|trunk|celiac/, 'ves_visc_a'], [/vein/, 'ves_visc_v']],
   // 근육: 묶음 안의 개별 근육
   quad: [[/rectus femoris/, 'quad_rf'], [/vastus lateralis/, 'quad_vl'], [/vastus medialis/, 'quad_vm'], [/vastus intermedius/, 'quad_vi'], [/sartorius/, 'quad_sa']],
@@ -69,11 +70,21 @@ const R = {
 };
 
 // group: 크게 단계 묶음 id, names: 이 조각을 가리키는 이름들(자기 이름이 먼저, 그 위 노드 이름이 뒤에)
-function fineId(group, names) {
+function midId(group, names) {
   if (group === 'cerv' || group === 'thor' || group === 'lumb') return vert(group, names[0]);
   if (group === 'ribs') return rib(names[0]);
   const rules = R[group]; if (!rules) return group;
   for (const n of names) for (const [re, id] of rules) if (re.test(n)) return id;
   return group;
 }
-module.exports = { fineId };
+// 아주 세세한 부위(fine.txt): 위에서 정한 세부 id를 윗부위로 하는 규칙만 본다
+const FINE = []; let sec = '';
+for (const l of require('fs').readFileSync(require('path').join(__dirname, 'fine.txt'), 'utf8').split(/\r?\n/)) { if (!l || l[0] === '#') continue; if (l[0] === '@') { sec = l.slice(1).trim(); continue; }
+  const c = l.split('|'), [id, par, k, e, s] = c.splice(-5); if (!par || !s) throw new Error('fine.txt: ' + l); FINE.push({ sec, re: new RegExp(c.join('|'), 'i'), id, par, k, e, s }); }
+function fineId(group, names) {
+  const id = midId(group, names), rules = FINE.filter(r => r.par === id);
+  // HRA 이름 머리말과 좌우를 떼고 맞춘다
+  for (const m of names) { const n = m.replace(/^(VH_F|Allen)_/, '').replace(/ of (right|left) /, ' of '), r = rules.find(r => r.re.test(n)); if (r) return r.id; }
+  return id;
+}
+module.exports = { fineId, FINE };

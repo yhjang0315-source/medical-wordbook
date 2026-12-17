@@ -1,9 +1,12 @@
 // 남성(BodyParts3D) 골격·장기·근육·피부 모델을 세분화한 부위마다 따로 묶어 만든다.
-// 사용: node build-detail.js <STL 폴더> <출력 폴더> [겹 이름]   부위를 나누는 규칙은 detail-rules.js, 파일 모양은 mesh-v2.js.
+// 사용: node build-detail.js <STL 폴더> <출력 폴더> <HRA GLB 폴더> [겹 이름]
+// 눈은 이 자료에 속 구조가 없어 HRA(여성) 눈을 크기와 자리를 맞춰 넣고, 속귀는 모식도(ear.js)를 넣는다.
+//   부위를 나누는 규칙은 detail-rules.js, 파일 모양은 mesh-v2.js.
 const fs = require('fs'), path = require('path');
-const { Builder, ready } = require('./mesh-v2');
+const { Builder, ready, readGlb } = require('./mesh-v2');
 const { fineId } = require('./detail-rules');
-const [dir, outDir, only] = process.argv.slice(2);
+const ear = require('./ear');
+const [dir, outDir, hra, only] = process.argv.slice(2);
 const BUDGET = {
   bone: { skull: 78000, mandible: 10000, hyoid: 900, cerv: 20000, thor: 32000, lumb: 18000, sacr: 9000, clav: 3600, scap: 11000, ster: 4500, ribs: 34000, hume: 8000, radi: 5000, ulna: 5000,
     hand: 26000, hip: 17000, femu: 10000, pate: 2000, tibi: 8000, fibu: 4400, foot: 27000, disc: 12000, liga: 9000 },
@@ -14,7 +17,7 @@ const BUDGET = {
   surf: { surf: 110000 }
 };
 const FILE = { bone: 'skeleton.json', org: 'organs.json', mus: 'muscles.json', surf: 'skin.json' }, REACH = { bone: .035, org: .03, mus: .03, surf: .06 };
-const SRC = 'BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan; meshes simplified and grouped into named parts; vertex occlusion and fibre direction added';
+const SRC = 'BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan; meshes simplified and grouped into named parts; vertex occlusion and fibre direction added. Eyes: HuBMAP Human Reference Atlas (Visible Human Female), CC BY 4.0, rescaled. Inner ear: schematic drawn for this app';
 
 function readStl(file) {
   const b = fs.readFileSync(file), n = b.readUInt32LE(80);
@@ -28,6 +31,7 @@ function readStl(file) {
   }
   return { pos: pos.slice(0, nv * 3), idx };
 }
+const box = (pos, side) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < pos.length; i += 3) { if (side && pos[i] * side < 0) continue; for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], pos[i + a]); hi[a] = Math.max(hi[a], pos[i + a]); } } return { lo, hi }; };
 const tsv = f => fs.readFileSync(path.join(__dirname, f), 'utf8').trim().split(/\r?\n/).map(l => l.split('\t'));
 
 (async () => {
@@ -46,6 +50,11 @@ const tsv = f => fs.readFileSync(path.join(__dirname, f), 'utf8').trim().split(/
       for (const r of mine) {
         const { pos, idx } = readStl(path.join(dir, r.id + '.stl'));
         for (let i = 0; i < pos.length; i += 3) { const x = pos[i], y = pos[i + 1], z = pos[i + 2]; pos[i] = (x - xm) * s; pos[i + 1] = (z - zlo) * s; pos[i + 2] = -(y - ym) * s; }
+        if (g === 'eye') { for (const [q, f] of [[1, 'l'], [-1, 'r']]) { const to = box(pos, q), parts = readGlb(path.join(hra, `3d-vh-f-eye-${f}.glb`)), sc = box(parts.find(p => /_sclera_/.test(p.names[0])).pos), k = (to.hi[1] - to.lo[1]) / (sc.hi[1] - sc.lo[1]);
+            const front = Math.max(...parts.map(p => box(p.pos).hi[2])), all = parts.reduce((a, p) => a + p.idx.length, 0);
+            for (const p of parts) { for (let i = 0; i < p.pos.length; i++) { const a = i % 3; p.pos[i] = a === 2 ? to.hi[2] + (p.pos[i] - front) * k : (to.lo[a] + to.hi[a]) / 2 + (p.pos[i] - (sc.lo[a] + sc.hi[a]) / 2) * k; }
+              B.add(fineId('eye', p.names), p.pos, p.idx, Math.max(1600, Math.round(9000 * p.idx.length / all)), .05); } } continue; }
+        if (g === 'ear') for (const q of [1, -1]) { const b = box(pos, q); for (const p of ear.parts([q * .070, (b.lo[1] + b.hi[1]) / 2, (b.lo[2] + b.hi[2]) / 2 + .004], q)) B.add(fineId('ear', [p.name]), p.pos, p.idx, 1e6, .05); }
         B.add(fineId(g, [r.name]), pos, idx, Math.max(120, Math.round(BUDGET[layer][g] * r.sz / total)), layer === 'bone' ? .2 : .05,
           { fib: layer === 'mus' || g === 'liga', ten: g === 'liga' || /tendon|linea alba|iliotibial/.test(r.name) ? 1 : undefined });
       }

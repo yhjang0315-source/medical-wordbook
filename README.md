@@ -25,6 +25,9 @@
 
 - 골격, 장기, 근육, 피부 네 겹을 여러 개 함께 켜고, 바깥 겹의 투명도를 조절합니다
 - 머리·목, 가슴, 배·골반, 팔·손, 다리·발 가운데 원하는 부위만 골라 볼 수 있습니다
+- **부위로 들어가기**: 처음에는 뇌, 눈, 귀처럼 큰 이름만 보입니다. 부위나 이름표를 누르면 그 부위만 크게 열리고 속 이름이 나옵니다. 예: 뇌 → 뇌줄기 → 숨뇌(연수)
+- **분해하기·합치기**: 막대를 움직여 조각을 벌렸다가 다시 모읍니다. 고른 조각을 숨길 수도 있습니다
+- **부위 찾기**: 연수, 전두엽, 달팽이관처럼 이름을 넣으면 그 부위로 바로 갑니다
 - 세분화 정도를 크게·보통·자세히 가운데 고릅니다. 예를 들어 뇌는 크게(뇌) → 보통(대뇌, 사이뇌, 뇌줄기, 소뇌) → 자세히(이마엽, 마루엽, 관자엽, 뒤통수엽, 섬엽, 둘레계통, 바닥핵, 시상, 중간뇌, 다리뇌, 숨뇌 등), 머리뼈는 뇌머리뼈·얼굴뼈 → 이마뼈, 마루뼈, 관자뼈 등 13가지 뼈로 나뉩니다
 - 돌리기, 확대·축소, 앞·뒤·옆·위·아래 보기
 - 가장 바깥에 보이는 조직마다 이름표가 붙고, 이름을 누르면 설명이 나옵니다
@@ -35,6 +38,19 @@
 - **현미경으로 본 조직**: 실제 조직 사진 39장과 보는 법
 - "화면 가득 보기"와 두 번 눌러 확대하기
 - 피부 단면도는 표피, 진피, 피하지방, 털집, 땀샘 등을 따로 눌러 볼 수 있습니다
+
+## 가상 병원
+
+3D 병실에서 의사나 간호사가 되어 지어낸 환자를 봅니다. 공부용 놀이이고, 실제 환자의 진단에 쓰면 안 됩니다.
+
+- **의사(13건)**: 환자에게 묻고, 몸을 눌러 진찰하고, 검사를 골라 진단과 치료를 정합니다. 시간이 가면 활력징후가 나빠집니다
+- **간호사(7건)**: 환자 확인, 활력징후 측정, 간호, SBAR 보고, 용량 계산과 투약을 합니다
+- 끝나면 빠뜨린 질문·진찰·검사와 위험한 처치를 짚어 주고 점수를 매깁니다
+- 심장과 숨소리는 녹음이 아니라 계산해서 만든 소리입니다
+
+## 공개 의학 자료
+
+사전에서 "공개 의학 자료"를 누르면 위키데이터와 한국어 위키백과에서 모은 병, 증상, 약, 해부, 검사·시술을 찾을 수 있습니다. 항목마다 출처 링크가 있습니다. 누구나 고칠 수 있는 자료라 틀린 내용이 있을 수 있습니다.
 
 ## 앱으로 설치
 
@@ -72,6 +88,7 @@ node .claude/serve.js
 | `manifest.webmanifest` `sw.js` `icons/` | 앱 설치 정보, 오프라인 보관, 앱 아이콘 |
 | `skeleton.json` `organs.json` `muscles.json` `skin.json` | 남성 3D 모델 |
 | `organs-f.json` `skin-f.json` | 여성 3D 모델 |
+| `medical-open-data.json` | 사전에서 찾는 공개 의학 자료. `tools/collect-open-data.js` 로 받고 `tools/build-open-data.js` 로 줄입니다 |
 | `img/` | 병변 사진 49장, 현미경 조직 사진 39장(`t-*.jpg`) |
 | `CREDITS.md` | 사진별 저작자, 라이선스, 원본 주소 |
 | `tools/` | 3D 모델과 사진을 만드는 데 쓴 스크립트 |
@@ -103,6 +120,7 @@ node .claude/serve.js
 ## 알려진 한계
 
 - 여성 모델에는 골격과 근육, 그리고 위·쓸개·갑상샘·귀·부신이 없습니다
+- 남성 모델의 눈은 여성 모델(HuBMAP)의 눈을 크기만 맞춰 넣은 것이고, 가운데귀와 속귀는 직접 만든 단순한 모형입니다
 - 남성 모델에는 갑상샘·췌장·골수가 없고, 대장 모양이 가늘게 나옵니다
 - 3D 표면의 색, 결, 핏줄과 자른 면의 속무늬는 실제 촬영이 아니라 계산으로 그린 것입니다. 자른 긴뼈에는 골수 공간이 따로 나타나지 않고, 겹 사이의 빈 곳은 지방처럼 보입니다
 - 심화 설명은 교과서 수준의 일반 지식을 정리한 것으로, 의료인의 검수를 받지 않았습니다
@@ -113,7 +131,8 @@ node .claude/serve.js
 
 ## 출처와 라이선스
 
-- **남성 3D 모델**: BodyParts3D, © The Database Center for Life Science, [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). 형상을 단순화했습니다. 이 저장소의 `skeleton.json`, `organs.json`, `muscles.json`, `skin.json` 도 같은 라이선스를 따릅니다.
+- **남성 3D 모델**: BodyParts3D, © The Database Center for Life Science, [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). 형상을 단순화했습니다. 이 저장소의 `skeleton.json`, `organs.json`, `muscles.json`, `skin.json` 도 같은 라이선스를 따릅니다. `organs.json` 의 눈은 아래 여성 3D 모델 자료(CC BY 4.0)이고, 가운데귀와 속귀는 `tools/ear.js` 로 만든 모형입니다.
 - **여성 3D 모델**: Browne, Kristen, and Heidi Schlehlein. 3D Reference Organ Set for Female, HuBMAP Human Reference Atlas, <https://doi.org/10.48539/HBM637.DWBM.744>. Visible Human Project(U.S. National Library of Medicine) 자료 기반, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 형상을 단순화하고 크기를 맞췄습니다.
+- **공개 의학 자료**: [Wikidata](https://www.wikidata.org/) CC0, [한국어 위키백과](https://ko.wikipedia.org/) CC BY-SA 4.0. `medical-open-data.json` 의 설명 글도 CC BY-SA 4.0을 따릅니다.
 - **사진**: Wikimedia Commons. 사진마다 라이선스가 다르며 [CREDITS.md](CREDITS.md) 에 적었습니다.
 - **앱 코드와 설명 글**: 별도 라이선스를 아직 정하지 않았습니다.
