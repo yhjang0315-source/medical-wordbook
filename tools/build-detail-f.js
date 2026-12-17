@@ -1,8 +1,8 @@
-// 여성(HRA, Visible Human Female) 장기 모델을 세분화한 부위마다 따로 묶어 다시 만든다. 피부(skin-f.json)는 그대로 둔다.
+// 여성(HRA, Visible Human Female) 장기·피부 모델을 세분화한 부위마다 따로 묶어 만든다. 파일 모양은 mesh-v2.js.
 // 사용: node build-detail-f.js <GLB 폴더> <출력 폴더>
 // 좌표계는 build3.js 와 같다(피부 기준, 키 1.63m). GLB 안의 노드 이름과 그 윗 노드 이름으로 부위를 정한다(detail-rules.js).
 const fs = require('fs'), path = require('path');
-const { MeshoptSimplifier } = require('meshoptimizer');
+const { Builder, ready } = require('./mesh-v2');
 const { fineId } = require('./detail-rules');
 const [dir, outDir] = process.argv.slice(2);
 // 묶음 -> [파일, 삼각형 예산]
@@ -38,34 +38,18 @@ function readGlb(f) {
     if (idx.length) out.push({ names, pos: new Float32Array(pos), idx: new Uint32Array(idx) }); });
   return out;
 }
-const pad = b => { const r = b.byteLength % 4, buf = Buffer.from(b.buffer, b.byteOffset, b.byteLength); return r ? Buffer.concat([buf, Buffer.alloc(4 - r)]) : buf; };
+const SRC = 'HuBMAP Human Reference Atlas 3D Reference Object Library, 3D Reference Organ Set for Female (Visible Human Female), CC BY 4.0; meshes simplified, rescaled and grouped into named parts; vertex occlusion added';
 
 (async () => {
-  await MeshoptSimplifier.ready;
-  // 좌표계: 피부 전체를 기준으로 y 위, +z 앞, +x 몸의 왼쪽 (build3.js 와 같다)
-  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
-  for (const p of readGlb(path.join(dir, '3d-vh-f-skin.glb'))) for (let i = 0; i < p.pos.length; i++) { const a = i % 3; if (p.pos[i] < lo[a]) lo[a] = p.pos[i]; if (p.pos[i] > hi[a]) hi[a] = p.pos[i]; }
-  const s = 1.63 / (hi[1] - lo[1]), xm = (lo[0] + hi[0]) / 2, zm = (lo[2] + hi[2]) / 2, Q = 1.8 / 32767;
-  const out = new Map();
-  for (const [g, files] of Object.entries(PLAN)) for (const [f, budget] of files) {
-    const parts = readGlb(path.join(dir, f + '.glb')), total = parts.reduce((a, p) => a + p.idx.length / 3, 0);
-    for (const p of parts) {
-      const target = Math.max(40, Math.round(budget * (p.idx.length / 3) / total)) * 3;
-      let si = p.idx; if (target < p.idx.length) { si = MeshoptSimplifier.simplify(p.idx, p.pos, 3, target, 0.05)[0]; if (si.length > target * 1.5) si = MeshoptSimplifier.simplify(p.idx, p.pos, 3, target, 1.0)[0]; }
-      const fid = fineId(g, p.names.concat(f)); if (!out.has(fid)) out.set(fid, { P: [], I: [] });
-      const o = out.get(fid), base = o.P.length / 3, remap = new Map();
-      for (const i of si) { let j = remap.get(i); if (j === undefined) { j = remap.size; remap.set(i, j); o.P.push((p.pos[i * 3] - xm) * s, (p.pos[i * 3 + 1] - lo[1]) * s, (p.pos[i * 3 + 2] - zm) * s); } o.I.push(base + j); }
-    }
-  }
-  const groups = [], chunks = []; let tris = 0;
-  for (const [id, { P, I }] of out) {
-    const nv = P.length / 3, u32 = nv > 65535, pq = new Int16Array(nv * 3);
-    for (let i = 0; i < P.length; i++) pq[i] = Math.max(-32767, Math.min(32767, Math.round(P[i] / Q)));
-    chunks.push(pad(pq), pad(u32 ? new Uint32Array(I) : new Uint16Array(I))); groups.push({ id, nv, ni: I.length, u32: u32 ? 1 : 0 }); tris += I.length / 3;
-  }
-  let head = Buffer.from(JSON.stringify({ q: Q, groups }), 'utf8'); if (head.length % 4) head = Buffer.concat([head, Buffer.alloc(4 - head.length % 4, 0x20)]);
-  const len = Buffer.alloc(4); len.writeUInt32LE(head.length);
-  const bin = Buffer.concat([len, head, ...chunks]);
-  fs.writeFileSync(path.join(outDir, 'organs-f.json'), JSON.stringify({ source: 'HuBMAP Human Reference Atlas 3D Reference Object Library, 3D Reference Organ Set for Female (Visible Human Female), CC BY 4.0; meshes simplified, rescaled and grouped into named parts', b64: bin.toString('base64') }));
-  console.log('org parts', groups.length, 'tris', tris, 'bin', bin.length, '|', groups.map(g => g.id).join(' '));
+  await ready;
+  // 좌표계: 피부 전체를 기준으로 y 위, +z 앞, +x 몸의 왼쪽 (키 1.63m)
+  const skin = readGlb(path.join(dir, '3d-vh-f-skin.glb')), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  for (const p of skin) for (let i = 0; i < p.pos.length; i++) { const a = i % 3; lo[a] = Math.min(lo[a], p.pos[i]); hi[a] = Math.max(hi[a], p.pos[i]); }
+  const s = 1.63 / (hi[1] - lo[1]), off = [(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2];
+  const put = (B, parts, budget, id) => { const total = parts.reduce((a, p) => a + p.idx.length / 3, 0);
+    for (const p of parts) { for (let i = 0; i < p.pos.length; i++) p.pos[i] = (p.pos[i] - off[i % 3]) * s; B.add(id(p), p.pos, p.idx, Math.max(80, Math.round(budget * p.idx.length / 3 / total)), .05); } };
+  const O = new Builder();
+  for (const [g, files] of Object.entries(PLAN)) for (const [f, budget] of files) put(O, readGlb(path.join(dir, f + '.glb')), budget * 3, p => fineId(g, p.names.concat(f)));
+  O.occlude(.03); O.write(path.join(outDir, 'organs-f.json'), SRC);
+  const S = new Builder(); put(S, skin, 110000, () => 'surf'); S.occlude(.06); S.write(path.join(outDir, 'skin-f.json'), SRC);
 })();
