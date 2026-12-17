@@ -6,7 +6,7 @@ const vert = (g, name) => { if (/atlas/.test(name)) return g + '_1'; if (/axis/.
 const rib = name => { if (/costal cartilage/.test(name)) return 'rib_cart'; const m = name.match(/(\w+) rib$/); const n = m && NUM[m[1]]; return !n ? 'ribs' : n <= 7 ? 'rib_true' : n <= 10 ? 'rib_false' : 'rib_float'; };
 
 const R = {
-  skull: [[/frontal bone/, 'sk_fr'], [/parietal/, 'sk_pa'], [/temporal/, 'sk_te'], [/occipital/, 'sk_oc'], [/sphenoid/, 'sk_sp'], [/ethmoid/, 'sk_et'],
+  skull: [[/tooth/, 'sk_tooth'], [/frontal bone/, 'sk_fr'], [/parietal/, 'sk_pa'], [/temporal/, 'sk_te'], [/occipital/, 'sk_oc'], [/sphenoid/, 'sk_sp'], [/ethmoid/, 'sk_et'],
     [/zygomatic/, 'sk_zy'], [/maxilla/, 'sk_mx'], [/nasal bone/, 'sk_na'], [/lacrimal/, 'sk_la'], [/palatine/, 'sk_pl'], [/concha/, 'sk_co'], [/vomer/, 'sk_vo']],
   ster: [[/manubrium/, 'ster_m'], [/body of sternum/, 'ster_b'], [/xiphoid/, 'ster_x']],
   hand: [[/scaphoid/, 'hand_sca'], [/lunate/, 'hand_lun'], [/triquetral/, 'hand_tri'], [/pisiform/, 'hand_pis'], [/trapezium/, 'hand_trm'], [/trapezoid/, 'hand_trd'],
@@ -53,7 +53,9 @@ const R = {
   // 근육: 묶음 안의 개별 근육
   quad: [[/rectus femoris/, 'quad_rf'], [/vastus lateralis/, 'quad_vl'], [/vastus medialis/, 'quad_vm'], [/vastus intermedius/, 'quad_vi'], [/sartorius/, 'quad_sa']],
   ham: [[/biceps femoris/, 'ham_bf'], [/semitendinosus/, 'ham_st'], [/semimembranosus/, 'ham_sm']],
-  glute: [[/gluteus maximus/, 'glu_max'], [/gluteus medius/, 'glu_med'], [/gluteus minimus/, 'glu_min'], [/tensor fasciae/, 'glu_tfl'], [/./, 'glu_deep']],
+  liga: [[/interosseous/, 'lig_io'], [/inguinal/, 'lig_in'], [/plantar/, 'lig_pl'], [/retinaculum/, 'lig_fr']],
+  optic: [[/nerve/, 'opt_n'], [/chiasm/, 'opt_c'], [/tract/, 'opt_t']],
+  glute: [[/iliotibial/, 'glu_it'], [/gluteus maximus/, 'glu_max'], [/gluteus medius/, 'glu_med'], [/gluteus minimus/, 'glu_min'], [/tensor fasciae/, 'glu_tfl'], [/./, 'glu_deep']],
   calf: [[/gastrocnemius|plantaris/, 'calf_ga'], [/soleus/, 'calf_so'], [/calcaneal tendon/, 'calf_at'], [/./, 'calf_deep']],
   abs: [[/rectus abdominis|pyramidalis|linea alba/, 'abs_ra'], [/external oblique/, 'abs_eo'], [/internal oblique/, 'abs_io'], [/transversus/, 'abs_ta']],
   cuff: [[/supraspinatus/, 'cuff_ss'], [/infraspinatus/, 'cuff_is'], [/teres minor/, 'cuff_tm'], [/subscapularis/, 'cuff_sc']],

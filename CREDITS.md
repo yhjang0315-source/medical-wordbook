@@ -53,3 +53,49 @@
 | 회전근개 파열 | [img/cuff-mri.jpg](img/cuff-mri.jpg) | 가시위근 힘줄이 끊어진 어깨 MRI | RSatUSZ | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg) |
 | 뇌수막염 | [img/meningitis-mri.jpg](img/meningitis-mri.jpg) | 뇌수막염 MRI | Aneel Kumar Vaswani, Waseem Mehmood Nizamani, Muhammad Ali, Geeta Aneel, Bhesham 외 | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:FLAIR_MRI_of_meningitis.jpg) |
 | 갑상선암 | [img/thyroid-us.jpg](img/thyroid-us.jpg) | 갑상선 결절 초음파(암인지는 조직검사로 확인한다) | Cerevisae | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ultrasound_of_thyroid_showing_right_lower_pole_cyst_and_a_calcified_nodule.jpg) |
+
+## 현미경 조직 사진
+
+인체 3D 화면의 "현미경으로 본 조직"에 쓴 사진입니다. 크기만 줄였습니다.
+
+| 조직 | 파일 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| 치밀뼈 | [img/t-bone_c.jpg](img/t-bone_c.jpg) | Berkshire Community College Bioscience Image Library | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Connective_Tissue_Compact_Bone_(39978305360).jpg) |
+| 해면뼈 (척추뼈 몸통) | [img/t-bone_s.jpg](img/t-bone_s.jpg) | Nataliia Maryenko | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Spongy_bone_in_polarized_light.jpg) |
+| 유리연골 | [img/t-cart.jpg](img/t-cart.jpg) | Berkshire Community College Bioscience Image Library | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Connective_Tissue_Hyaline_Cartilage_(40958872915).jpg) |
+| 뼈대근육 (세로 단면) | [img/t-skel.jpg](img/t-skel.jpg) | Nephron | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Skeletal_striated_muscle.jpg) |
+| 심장근육 | [img/t-card.jpg](img/t-card.jpg) | Berkshire Community College Bioscience Image Library | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Muscle_Tissue_Intercalated_Discs_in_Cardiac_Muscle_(41931906281).jpg) |
+| 민무늬근육 | [img/t-smooth.jpg](img/t-smooth.jpg) | Berkshire Community College Bioscience Image Library | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Muscle_Tissue_Smooth_(40087098730).jpg) |
+| 힘줄 | [img/t-tendon.jpg](img/t-tendon.jpg) | Nephron | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Tendon_-_high_mag.jpg) |
+| 대뇌의 피라미드세포 | [img/t-cortex.jpg](img/t-cortex.jpg) | Juan Carlos Fonseca Mata | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pyramidal_cells_-_brain_tissue.jpg) |
+| 소뇌겉질 | [img/t-cbell.jpg](img/t-cbell.jpg) | Falty14 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Purky%C5%88ove_neur%C3%B3ny,_Purkinje_cell_-_cerebellum.jpg) |
+| 척수 단면 (쥐) | [img/t-cord.jpg](img/t-cord.jpg) | Doc. RNDr. Josef Reischig, CSc. | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Spinal_cord_(26_2_16)_Rat;_cross-section.jpg) |
+| 말초신경 | [img/t-nerve.jpg](img/t-nerve.jpg) | 작성자 표기 없음 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Peripheral_nerve,_cross_section.jpg) |
+| 망막 | [img/t-retina.jpg](img/t-retina.jpg) | Librepath | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Retina_--_high_mag.jpg) |
+| 기관의 점막 | [img/t-trachea.jpg](img/t-trachea.jpg) | John.devos | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Masson%27s_trichrome_staining_of_the_Human_trachea.jpg) |
+| 폐포와 종말세기관지 | [img/t-alveoli.jpg](img/t-alveoli.jpg) | Yale Rosen from USA | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Normal_lung_(5414785258).jpg) |
+| 대동맥 벽 | [img/t-aorta.jpg](img/t-aorta.jpg) | Rustredrobot | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Elastic_lamellae_in_aorta.jpg) |
+| 간 (레티쿨린 염색) | [img/t-liver.jpg](img/t-liver.jpg) | Nephron | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Liver_reticulin.jpg) |
+| 담낭 벽 | [img/t-gall.jpg](img/t-gall.jpg) | Nephron | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Gallbladder_-_intermed_mag.jpg) |
+| 비장 | [img/t-spleen.jpg](img/t-spleen.jpg) | Bhavya akula | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Histology_of_Spleen.jpg) |
+| 췌장의 랑게르한스섬 | [img/t-panc.jpg](img/t-panc.jpg) | Berkshire Community College Bioscience Image Library | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Islet_of_Langerhans_in_Human_Pancreas_by_Phase_Contrast_(47674614782).jpg) |
+| 콩팥의 토리 | [img/t-glom.jpg](img/t-glom.jpg) | Ed Uthman (Pathologist) | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Renal_corpuscle.jpg) |
+| 위바닥의 점막 | [img/t-stomach.jpg](img/t-stomach.jpg) | Carrasco G, Corvalan AH | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Histology_of_normal_fundic_mucosa.png) |
+| 식도 벽 | [img/t-esoph.jpg](img/t-esoph.jpg) | Lorenzo Apolloni | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Trasversal_histologic_section_of_human_esophagus.jpg) |
+| 작은창자의 융모 | [img/t-villi.jpg](img/t-villi.jpg) | Nephron | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Small_intestine_low_mag.jpg) |
+| 대장 점막 (가로 단면) | [img/t-colon.jpg](img/t-colon.jpg) | Taraali4 | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Microscopic_Histological_Sample_of_the_Human_Colon.jpg) |
+| 방광의 이행상피 | [img/t-bladder.jpg](img/t-bladder.jpg) | Berkshire Community College Bioscience Image Library | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Epithelial_Tissues_Transitional_(41850591822).jpg) |
+| 부신 | [img/t-adrenal.jpg](img/t-adrenal.jpg) | Athikhun.suw | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Adrenal_gland_histology_2014.jpg) |
+| 갑상선의 소포 | [img/t-thyroid.jpg](img/t-thyroid.jpg) | M-J-G | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Histology_thyroid_gland.jpg) |
+| 전립선 | [img/t-prostate.jpg](img/t-prostate.jpg) | Mikael Häggström, M.D. | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg) |
+| 증식기의 자궁속막 | [img/t-uterus.jpg](img/t-uterus.jpg) | Douglas A. Gibson 외 | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Histology_of_proliferative_endometrium.jpg) |
+| 다 자란 난포 속의 난자 | [img/t-ovary.jpg](img/t-ovary.jpg) | Ed Uthman from Houston, TX, USA | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Graafian_Follicle,_Human_Ovary_(3595010317).jpg) |
+| 유방의 샘꽈리 | [img/t-breast.jpg](img/t-breast.jpg) | Mikael Häggström, M.D. | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Normal_breast_acinus.jpg) |
+| 두꺼운 피부 | [img/t-skin.jpg](img/t-skin.jpg) | Iceclanl | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Thick_Skin_Histological_Section_(epidermis,_dermis_and_hypodermis).jpg) |
+| 막창자꼬리 | [img/t-append.jpg](img/t-append.jpg) | Netha Hussain | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Appndix_histology.jpg) |
+| 치아 | [img/t-tooth.jpg](img/t-tooth.jpg) | Dozenist(추정) | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:EnamelLayer04-11-07.jpg) |
+| 가슴샘 | [img/t-thymus.jpg](img/t-thymus.jpg) | Gleiberg | CC BY-SA 2.0 de | [Commons](https://commons.wikimedia.org/wiki/File:Thymus_(Mensch).jpg) |
+| 뇌하수체 | [img/t-pituitary.jpg](img/t-pituitary.jpg) | Athikhun.suw | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pituitary_gland_histology_2014.jpg) |
+| 지방조직 | [img/t-fat.jpg](img/t-fat.jpg) | Mikael Häggström, M.D. | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Adipose_tissue_with_crumpling_artifact_due_to_insufficient_fixation.jpg) |
+| 비교: 림프절 | [img/t-lymph.jpg](img/t-lymph.jpg) | Ed Uthman, MD | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Normal_Lymph_Node.jpg) |
+| 골수 도말 | [img/t-marrow.jpg](img/t-marrow.jpg) | Simon Caulton | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Megakaryocyte.jpg) |

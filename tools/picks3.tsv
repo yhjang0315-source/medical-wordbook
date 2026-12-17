@@ -1,0 +1,74 @@
+BP24	bone	ribs	947184	left costal cartilage
+BP28	bone	ribs	957884	right costal cartilage
+FMA10458	bone	disc	214084	intervertebral disk of first thoracic vertebra
+FMA13495	bone	disc	248584	intervertebral disk of second thoracic vertebra
+FMA13500	bone	disc	258784	intervertebral disk of third thoracic vertebra
+FMA13501	bone	disc	315484	intervertebral disk of fourth thoracic vertebra
+FMA13502	bone	disc	366884	intervertebral disk of fifth thoracic vertebra
+FMA13503	bone	disc	452984	intervertebral disk of sixth thoracic vertebra
+FMA13504	bone	disc	519384	intervertebral disk of seventh thoracic vertebra
+FMA13505	bone	disc	510184	intervertebral disk of eighth thoracic vertebra
+FMA13506	bone	disc	252084	intervertebral disk of ninth thoracic vertebra
+FMA13507	bone	disc	576784	intervertebral disk of tenth thoracic vertebra
+FMA13508	bone	disc	714084	intervertebral disk of eleventh thoracic vertebra
+FMA13509	bone	disc	726984	intervertebral disk of twelfth thoracic vertebra
+FMA13896	bone	disc	151684	intervertebral disk of third cervical vertebra
+FMA13897	bone	disc	175884	intervertebral disk of fourth cervical vertebra
+FMA13898	bone	disc	172284	intervertebral disk of fifth cervical vertebra
+FMA13899	bone	disc	161984	intervertebral disk of sixth cervical vertebra
+FMA13900	bone	disc	195684	intervertebral disk of seventh cervical vertebra
+FMA16033	bone	disc	707684	intervertebral disk of first lumbar vertebra
+FMA16034	bone	disc	680184	intervertebral disk of second lumbar vertebra
+FMA16035	bone	disc	713584	intervertebral disk of third lumbar vertebra
+FMA16036	bone	disc	724584	intervertebral disk of fourth lumbar vertebra
+FMA16037	bone	disc	808984	intervertebral disk of fifth lumbar vertebra
+FMA21964	bone	liga	603484	right inguinal ligament
+FMA21965	bone	liga	585284	left inguinal ligament
+FMA23707	bone	liga	720784	interosseous membrane of right forearm
+FMA23708	bone	liga	690484	interosseous membrane of left forearm
+FMA25058	bone	disc	150784	intervertebral disk of axis
+FMA35192	bone	liga	3217884	interosseous membrane of right leg
+FMA35193	bone	liga	3177384	interosseous membrane of left leg
+FMA40120	bone	liga	532484	flexor retinaculum of right wrist
+FMA40121	bone	liga	531784	flexor retinaculum of left wrist
+FMA44249	bone	liga	1773284	right long plantar ligament
+FMA44250	bone	liga	1760584	left long plantar ligament
+FMA50875	org	optic	515584	right optic nerve
+FMA50878	org	optic	515184	left optic nerve
+FMA55680	bone	skull	342184	right upper lateral secondary incisor tooth
+FMA55681	bone	skull	322384	right upper central secondary incisor tooth
+FMA55682	bone	skull	322284	left upper central secondary incisor tooth
+FMA55683	bone	skull	344884	left upper lateral secondary incisor tooth
+FMA55686	bone	skull	294784	right lower secondary canine tooth
+FMA55687	bone	skull	295384	left lower secondary canine tooth
+FMA55688	bone	skull	366584	right upper second secondary premolar tooth
+FMA55689	bone	skull	402784	right upper first secondary premolar tooth
+FMA55690	bone	skull	402984	left upper first secondary premolar tooth
+FMA55691	bone	skull	366784	left upper second secondary premolar tooth
+FMA55692	bone	skull	281084	left lower second secondary premolar tooth
+FMA55693	bone	skull	294384	left lower first secondary premolar tooth
+FMA55694	bone	skull	295084	right lower first secondary premolar tooth
+FMA55695	bone	skull	281284	right lower second secondary premolar tooth
+FMA55697	bone	skull	462784	right upper second secondary molar tooth
+FMA55698	bone	skull	539384	right upper first secondary molar tooth
+FMA55699	bone	skull	539484	left upper first secondary molar tooth
+FMA55700	bone	skull	462284	left upper second secondary molar tooth
+FMA55703	bone	skull	404484	left lower second secondary molar tooth
+FMA55704	bone	skull	440584	left lower first secondary molar tooth
+FMA55705	bone	skull	440984	right lower first secondary molar tooth
+FMA55706	bone	skull	405184	right lower second secondary molar tooth
+FMA55798	bone	skull	348384	right upper secondary canine tooth
+FMA55799	bone	skull	348384	left upper secondary canine tooth
+FMA57140	bone	skull	239584	right lower lateral secondary incisor tooth
+FMA57141	bone	skull	240284	left lower lateral secondary incisor tooth
+FMA57142	bone	skull	230084	right lower central secondary incisor tooth
+FMA57143	bone	skull	229884	left lower central secondary incisor tooth
+FMA58776	mus	glute	12165484	right iliotibial tract
+FMA58777	mus	glute	12244284	left iliotibial tract
+FMA59763	org	gum	459684	gingiva of upper jaw
+FMA59764	org	gum	479884	gingiva of lower jaw
+FMA62045	org	optic	387684	optic chiasm
+FMA62382	org	optic	505584	right optic tract
+FMA67936	org	optic	506184	left optic tract
+FMA71194	org	thymus	1613484	right lobe of thymus
+FMA71195	org	thymus	2297284	left lobe of thymus
