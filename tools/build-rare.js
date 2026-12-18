@@ -1,6 +1,6 @@
 // 오르파넷 공개 자료(Orphadata, CC BY 4.0)를 사전용 rare-diseases.json 으로 줄인다.
 // 사용: node tools/build-rare.js <en_product1·4·6·9_prev·9_ages.xml 과 wdko.json 이 있는 폴더>
-// wdko.json: 위키데이터에서 P1550(오르파 번호)이 있는 항목의 한국어 이름. 증상 한국어는 tools/rare-terms.tsv (영어<TAB>한국어), 병 이름은 tools/rare-names.tsv (오르파 번호<TAB>한국어)
+// wdko.json: 위키데이터에서 P1550(오르파 번호)이 있는 항목의 한국어 이름. 증상 한국어는 tools/rare-terms.tsv (영어<TAB>한국어), 병 이름은 tools/rare-names.tsv (오르파 번호<TAB>한국어), 설명은 tools/rare-defs.tsv (오르파 번호<TAB>한국어)
 const fs = require('fs'), dir = process.argv[2], rd = f => fs.readFileSync(dir + '/' + f, 'utf8');
 const un = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').replace(/<\/?[a-z][^>]*>/gi, '').replace(/\s+/g, ' ').trim();
 const ASSOC = /<DisorderDisorderAssociationList[\s\S]*?<\/DisorderDisorderAssociationList>/; // 옛 번호가 들어 있어 제 번호와 헷갈린다
@@ -19,9 +19,10 @@ const alias = {};
 for (const l of fs.readFileSync('tools/rare-names.tsv', 'utf8').split(/\r?\n/).filter(Boolean)) { const [c, n] = l.split('\t'), [name, ...more] = n.split('|'), old = ko[c]; alias[c] = old && old[0] !== name ? [...more, old[0]] : more; ko[c] = [name, old && old[1]]; } // 표에 적은 이름이 위키데이터 이름보다 먼저, | 뒤는 다른 이름
 const src = each('en_product1.xml', (c, b) => { const type = one(b, /<DisorderType [^>]*>\s*<Name lang="en">([^<]*)/); if (/<Active>false|<TargetDisorder [^>]*class=/.test(b) || type !== 'Clinical group' && !/Disorder<\/Name>\s*<\/DisorderGroup>|<DisorderGroup[^>]*>\s*<Name lang="en">Disorder/.test(b)) return;
   D[c] = { type, e: one(b, /<Name lang="en">([^<]*)/), a: all(b, /<Synonym lang="en">([^<]*)/g), t: one(b, /<Contents>([\s\S]*?)<\/Contents>/), x: Object.fromEntries([...b.matchAll(/<Reference>([^<]*)<\/Reference>\s*<ExternalReferenceSource [^>]*>\s*<Source>(ICD-10|OMIM)</g)].reverse().map(m => [m[2], m[1]])) }; });
+const kd = fs.existsSync('tools/rare-defs.tsv') ? Object.fromEntries(fs.readFileSync('tools/rare-defs.tsv', 'utf8').split(/\r?\n/).filter(Boolean).map(l => l.split('\t'))) : {}; // 오르파 번호<TAB>한국어 설명
 const tk = fs.existsSync('tools/rare-terms.tsv') ? Object.fromEntries(fs.readFileSync('tools/rare-terms.tsv', 'utf8').split(/\r?\n/).filter(Boolean).map(l => l.split('\t'))) : {};
 const V = {}, idx = (L, v) => { const m = V[L] = V[L] || new Map(); if (!m.has(v)) m.set(v, m.size); return m.get(v); };
-const items = Object.entries(D).filter(([, d]) => d.t || d.x.OMIM).map(([c, d]) => { const o = { o: +c, e: d.e }; if (ko[c]) { o.n = ko[c][0]; if (ko[c][1]) o.w = ko[c][1]; } const a = [...(alias[c] || []), ...d.a]; if (a.length) o.a = a; if (d.t) o.t = d.t;
+const items = Object.entries(D).filter(([, d]) => d.t || d.x.OMIM).map(([c, d]) => { const o = { o: +c, e: d.e }; if (ko[c]) { o.n = ko[c][0]; if (ko[c][1]) o.w = ko[c][1]; } const a = [...(alias[c] || []), ...d.a]; if (a.length) o.a = a; if (d.t) o.t = d.t; if (d.t && kd[c]) o.k = kd[c];
   if ((AGE[c] || []).length) o.g = AGE[c].map(v => idx('age', v)); if ((INH[c] || []).length) o.h = INH[c].map(v => idx('inh', v)); if (PREV[c]) o.p = [idx('pt', PREV[c][0]), idx('pk', PREV[c][1])];
   if ((GENE[c] || []).length) o.x = GENE[c]; if ((HPO[c] || []).length) o.s = [0, 1, 2, 3, 4].map(f => HPO[c].filter(h => h[1] === f).map(h => idx('hpo', h[0]))); if (d.x['ICD-10']) o.c = d.x['ICD-10']; if (d.x.OMIM) o.m = d.x.OMIM; return o; });
 const list = k => [...(V[k] || new Map()).keys()], hp = list('hpo');

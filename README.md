@@ -98,7 +98,7 @@ node .claude/serve.js
 | `skeleton.json` `organs.json` `muscles.json` `skin.json` | 남성 3D 모델 |
 | `organs-f.json` `skin-f.json` | 여성 3D 모델 |
 | `medical-open-data.json` | 사전에서 찾는 공개 의학 자료. `tools/collect-open-data.js` 로 받고 `tools/build-open-data.js` 로 줄입니다 |
-| `rare-diseases.json` | 사전에서 찾는 희귀병 자료. `tools/build-rare.js` 로 만듭니다. 한국어 이름은 `tools/rare-names.tsv`, 증상은 `tools/rare-terms.tsv` |
+| `rare-diseases.json` | 사전에서 찾는 희귀병 자료. `tools/build-rare.js` 로 만듭니다. 한국어 이름은 `tools/rare-names.tsv`, 설명은 `tools/rare-defs.tsv`, 증상은 `tools/rare-terms.tsv` |
 | `img/` | 병변 사진 49장, 현미경 조직 사진 39장(`t-*.jpg`) |
 | `CREDITS.md` | 사진별 저작자, 라이선스, 원본 주소 |
 | `tools/` | 3D 모델과 사진을 만드는 데 쓴 스크립트 |
@@ -144,6 +144,6 @@ node .claude/serve.js
 - **남성 3D 모델**: BodyParts3D, © The Database Center for Life Science, [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). 형상을 단순화했습니다. 이 저장소의 `skeleton.json`, `organs.json`, `muscles.json`, `skin.json` 도 같은 라이선스를 따릅니다. `organs.json` 의 눈은 아래 여성 3D 모델 자료(CC BY 4.0)이고, 가운데귀와 속귀는 `tools/ear.js` 로 만든 모형입니다.
 - **여성 3D 모델**: Browne, Kristen, and Heidi Schlehlein. 3D Reference Organ Set for Female, HuBMAP Human Reference Atlas, <https://doi.org/10.48539/HBM637.DWBM.744>. Visible Human Project(U.S. National Library of Medicine) 자료 기반, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 형상을 단순화하고 크기를 맞췄습니다.
 - **공개 의학 자료**: [Wikidata](https://www.wikidata.org/) CC0, [한국어 위키백과](https://ko.wikipedia.org/) CC BY-SA 4.0. `medical-open-data.json` 의 설명 글도 CC BY-SA 4.0을 따릅니다.
-- **희귀병 자료**: Orphadata Science: Free access data from Orphanet. © INSERM 1999. <https://sciences.orphadata.com/>, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 항목을 줄이고 이름과 증상의 일부를 AI로 옮겼습니다. 옮긴 결과가 원래 자료와 다를 수 있고, 그 책임은 오르파넷에 없습니다. `rare-diseases.json` 도 CC BY 4.0을 따릅니다.
+- **희귀병 자료**: Orphadata Science: Free access data from Orphanet. © INSERM 1999. <https://sciences.orphadata.com/>, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 항목을 줄이고 이름, 설명, 증상을 AI로 한국어로 옮겼습니다(영어 원문도 함께 보여 줍니다). 옮긴 결과가 원래 자료와 다를 수 있고, 그 책임은 오르파넷에 없습니다. `rare-diseases.json` 도 CC BY 4.0을 따릅니다.
 - **사진**: Wikimedia Commons. 사진마다 라이선스가 다르며 [CREDITS.md](CREDITS.md) 에 적었습니다.
 - **앱 코드와 설명 글**: 별도 라이선스를 아직 정하지 않았습니다.
