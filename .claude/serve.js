@@ -13,5 +13,5 @@ http.createServer((q, s) => {
   }
   const f = path.join(root, p), ext = path.extname(f);
   if (types[ext] && f.startsWith(root) && fs.existsSync(f)) { s.writeHead(200, { 'content-type': types[ext] }); return s.end(fs.readFileSync(f)); }
-  s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); s.end(wrap(fs.readFileSync(path.join(root, 'medical-wordbook.html'), 'utf8').replace('function killSk() {', 'window.__w = { st, fresh, selectPart, get sk() { return sk; } }; function killSk() {'))); // __w: 로컬 확인용
+  s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); s.end(wrap(fs.readFileSync(path.join(root, 'medical-wordbook.html'), 'utf8').replace('function killSk() {', 'window.__w = { st, fresh, selectPart, get sk() { return sk; }, get cl() { return cl; }, get act() { return C_ACT; }, get cases() { return CASES; } }; function killSk() {'))); // __w: 로컬 확인용
 }).listen(process.env.PORT || 8765);

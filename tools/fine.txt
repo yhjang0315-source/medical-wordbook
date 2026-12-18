@@ -1,0 +1,437 @@
+# 아주 세세한 부위. 한 줄: 원본 조각 이름 정규식|id|윗부위|이름(익숙한 이름)|영어|설명. 정규식 안에는 | 를 써도 된다(뒤의 다섯 칸을 먼저 떼어 낸다).
+# @묶음 은 어느 묶음에 쓰는 규칙인지 정한다. 이름 뒤에 한 칸 띄고 붙인 괄호는 익숙한 이름이 아니라 보충 설명이다.
+# 모델을 만드는 쪽(detail-rules.js)은 정규식을, 앱은 나머지를 쓴다. 고친 뒤 node tools/fine-inject.js 로 앱에 넣는다.
+@brain
+superior.frontal.gyrus|br_sfg|brain_fr|위이마이랑(상전두이랑)|Superior frontal gyrus|이마엽 맨 위의 긴 이랑. 안쪽 면에 움직임을 준비하는 보조운동영역이 있다.
+middle.frontal.gyrus|br_mfg|brain_fr|중간이마이랑(중전두이랑)|Middle frontal gyrus|집중, 계획, 작업 기억을 맡는 가쪽이마앞겉질이 있다.
+triangular|br_ifgt|brain_fr|아래이마이랑 세모부분(브로카 영역 앞)|Inferior frontal gyrus, triangular part|왼쪽은 말을 만들어 내는 브로카 영역의 앞부분이다.
+inferior_frontal_gyrus_opercular|br_ifgo|brain_fr|아래이마이랑 덮개부분(브로카 영역 뒤)|Inferior frontal gyrus, opercular part|브로카 영역의 뒷부분. 상하면 알아듣지만 말이 끊긴다.
+precentral gyrus|primary_motor|br_prec|brain_fr|중심앞이랑(일차운동영역)|Precentral gyrus|반대쪽 몸을 움직이는 명령이 나온다. 위쪽은 다리, 아래쪽은 얼굴 담당이다.
+orbital|rectus|straight|br_orb|brain_fr|눈확이랑(안와이랑)|Orbital gyri|눈 위에 놓인 바닥 쪽. 충동 조절과 보상 판단에 관여한다.
+frontal_pole|frontomarginal|br_fpole|brain_fr|이마극(전두극)|Frontal pole|뇌의 맨 앞. 여러 목표를 함께 다루는 일을 돕는다.
+paracentral_lobule_rostral|br_pcl|brain_fr|중심곁소엽(다리 운동영역)|Paracentral lobule|안쪽 면에 있다. 반대쪽 다리 운동과 소변 조절을 맡는다.
+postcentral|br_post|brain_pa|중심뒤이랑(일차감각영역)|Postcentral gyrus|반대쪽 몸의 촉각, 압각, 위치 감각을 받는다.
+superior parietal|supraparietal|br_spl|brain_pa|위마루소엽(상두정소엽)|Superior parietal lobule|몸과 물건의 공간 위치를 파악한다. 남성 모델은 쐐기앞소엽과 한 덩어리다.
+supramarginal|br_smg|brain_pa|모서리위이랑(연상회)|Supramarginal gyrus|말소리를 다루고 손동작의 순서를 잡는다.
+angular|br_ang|brain_pa|모이랑(각회)|Angular gyrus|읽기, 쓰기, 계산을 맡는다.
+precuneus|br_prc|brain_pa|쐐기앞소엽(설전부)|Precuneus|안쪽 면에 있다. 자기 인식과 기억 떠올리기에 관여한다.
+Heschl|br_hes|brain_te|가로관자이랑(일차청각영역)|Heschl gyrus|귀에서 온 소리가 처음 닿는 겉질이다.
+planum_temporale|posterior part of superior temporal|br_wer|brain_te|위관자이랑 뒤부분(베르니케 영역)|Posterior superior temporal gyrus|왼쪽은 말뜻을 알아듣는 곳이다.
+superior.temporal|planum_polare|br_stg|brain_te|위관자이랑(상측두이랑)|Superior temporal gyrus|소리와 말을 처리한다.
+middle.temporal.gyrus|br_mtg|brain_te|중간관자이랑(중측두이랑)|Middle temporal gyrus|낱말의 뜻과 움직임 보기에 관여한다.
+inferior.temporal|br_itg|brain_te|아래관자이랑(하측두이랑)|Inferior temporal gyrus|물체의 모양을 알아본다.
+temporal_pole|br_tpole|brain_te|관자극(측두극)|Temporal pole|사람과 감정에 관한 기억을 잇는다.
+fusiform|perirhinal|br_fus|brain_te|방추이랑(방추상회)|Fusiform gyrus|얼굴과 글자를 알아본다.
+cuneus|br_cun|brain_oc|쐐기소엽(설부)|Cuneus|아래쪽 시야의 정보를 받는다.
+lingual|br_lin|brain_oc|혀이랑(설회)|Lingual gyrus|위쪽 시야의 정보를 받는다. 색을 알아보는 데도 쓰인다.
+occipital_pole|br_opole|brain_oc|뒤통수극(후두극)|Occipital pole|시야 한가운데를 담당하는 일차시각영역이 있다.
+hippocamp(?!al)|br_hip|brain_li|해마|Hippocampus|새 기억을 만든다. 알츠하이머병에서 일찍 줄어든다.
+amygd|central_nuclear_group|lateral_nucleus|basolateral|basomedial|cortical_nucleus|medial_nucleus|br_amy|brain_li|편도체|Amygdala|두려움과 감정 기억을 맡는다.
+cingulate|br_cin|brain_li|띠이랑(대상회)|Cingulate gyrus|통증의 괴로움, 주의, 감정을 조절한다.
+parahippocampal|br_phg|brain_li|해마곁이랑(해마방회)|Parahippocampal gyrus|장소와 장면을 기억하고 해마로 정보를 보낸다.
+fornix|br_for|brain_li|뇌활(뇌궁)|Fornix|해마에서 시상하부 유두체로 가는 활 모양 다발이다.
+septal|septum pellucidum|br_sep|brain_li|투명사이막(투명중격)|Septum pellucidum|좌우 가쪽뇌실을 나누는 얇은 막과 그 둘레다.
+olfactory|piriform|br_olf|brain_li|후각 영역|Olfactory area|냄새 정보를 받는다.
+caudate|br_cau|brain_bg|꼬리핵(미상핵)|Caudate nucleus|움직임 고르기와 습관 배우기를 맡는다. 헌팅턴병에서 줄어든다.
+putamen|br_put|brain_bg|조가비핵(피각)|Putamen|움직임의 크기를 조절한다. 고혈압성 뇌출혈이 가장 흔한 곳이다.
+pallidus|br_pal|brain_bg|창백핵(담창구)|Globus pallidus|바닥핵의 출력부다. 파킨슨병 뇌 자극술의 목표 가운데 하나다.
+accumbens|br_acc|brain_bg|기댐핵(측좌핵)|Nucleus accumbens|보상과 동기, 중독에 관여한다.
+claustrum|br_cla|brain_bg|담장핵(전장)|Claustrum|섬엽 안쪽의 얇은 판. 여러 겉질을 잇는다.
+corpus.callosum|br_cc|brain_wm|뇌들보(뇌량)|Corpus callosum|좌우 대뇌를 잇는 가장 큰 다리다.
+internal capsule|br_ic|brain_wm|속섬유막(내포)|Internal capsule|운동과 감각 신경로가 좁게 모이는 길. 작은 경색에도 반대쪽 마비가 온다.
+anterior.commissure|br_ac|brain_wm|앞맞교차(전교련)|Anterior commissure|좌우 관자엽과 후각 영역을 잇는다.
+pulvinar|br_pul|brain_th|시상베개|Pulvinar|시각 주의를 돕는 시상의 뒤쪽 핵이다.
+lateral.geniculate|br_lgn|brain_th|가쪽무릎체(외측슬상체)|Lateral geniculate body|시각 정보를 겉질로 넘긴다.
+medial.geniculate|br_mgn|brain_th|안쪽무릎체(내측슬상체)|Medial geniculate body|청각 정보를 겉질로 넘긴다.
+habenul|br_hab|brain_th|고삐핵|Habenula|실망과 회피 신호를 다룬다.
+mammillary.body|mammillary_region|br_mam|brain_hy|유두체|Mammillary body|기억 회로의 일부. 티아민이 모자라면 상한다(코르사코프 증후군).
+subthalamic|br_stn|brain_hy|시상밑핵(시상하핵)|Subthalamic nucleus|움직임을 억제한다. 파킨슨병 뇌심부자극술의 대표 목표다.
+superior.colliculus|br_sc|brain_mb|위둔덕(상구)|Superior colliculus|눈과 머리를 자극 쪽으로 돌리는 반사를 맡는다.
+inferior.colliculus|br_icol|brain_mb|아래둔덕(하구)|Inferior colliculus|소리 정보가 거쳐 가는 곳이다.
+substantia_nigra|br_sn|brain_mb|흑색질(흑질)|Substantia nigra|도파민을 만든다. 이 세포가 줄면 파킨슨병이 된다.
+red_nucleus|br_rn|brain_mb|적색핵(적핵)|Red nucleus|팔 움직임을 돕는 신경핵이다.
+peduncle of midbrain|cerebral_peduncle|br_ped|brain_mb|대뇌다리(대뇌각)|Cerebral peduncle|겉질에서 내려오는 운동 신경로가 지난다.
+basilar_part_of_pons|br_pob|brain_po|다리뇌 바닥부분(교뇌 바닥)|Basilar pons|운동 신경로와 소뇌로 가는 길이 지난다. 양쪽이 상하면 감금증후군이 온다.
+pontine_tegmentum|br_pot|brain_po|다리뇌뒤판(교뇌 뒤판)|Pontine tegmentum|5~8번 뇌신경의 핵과 각성 중추가 있다.
+pyramidal_part|br_pyr|brain_me|피라미드(추체)|Pyramid of medulla|운동 신경로가 여기 아래쪽에서 반대쪽으로 건너간다.
+inferior_olive|br_oli|brain_me|올리브(하올리브핵)|Inferior olive|운동 학습 신호를 소뇌로 보낸다.
+tegmentum_of_medulla|br_met|brain_me|숨뇌뒤판(연수 뒤판)|Medullary tegmentum|호흡, 혈압, 삼킴 중추와 9~12번 뇌신경의 핵이 있다.
+vermis|br_ver|brain_cb|소뇌벌레(소뇌충부)|Cerebellar vermis|몸통의 균형을 잡는다. 상하면 비틀거리며 걷는다.
+lateral_hemisphere|paravermis|br_cbh|brain_cb|소뇌반구|Cerebellar hemisphere|같은 쪽 팔다리의 움직임을 정확하게 맞춘다.
+cerebellar_deep|br_cbn|brain_cb|소뇌핵|Deep cerebellar nuclei|소뇌의 계산 결과를 내보낸다.
+lateral.ventricle|br_lv|brain_ve|가쪽뇌실(측뇌실)|Lateral ventricle|대뇌 속의 가장 큰 빈 곳. 뇌척수액이 차 있다.
+third.ventricle|br_v3|brain_ve|셋째뇌실(제3뇌실)|Third ventricle|좌우 시상 사이의 좁은 틈이다.
+aqueduct|br_aq|brain_ve|중간뇌수도관|Cerebral aqueduct|셋째와 넷째뇌실을 잇는 좁은 길. 막히면 물뇌증이 생긴다.
+fourth.ventricle|br_v4|brain_ve|넷째뇌실(제4뇌실)|Fourth ventricle|소뇌와 뇌줄기 사이. 뇌척수액이 여기서 뇌 바깥으로 나간다.
+choroid.plexus|br_cp|brain_ve|맥락얼기(맥락총)|Choroid plexus|뇌척수액을 만든다.
+@eye
+^cornea_|ey_cor|eye|각막|Cornea|눈 맨 앞의 투명한 창. 빛을 가장 많이 꺾는다. 핏줄이 없고 통증에 아주 예민하다.
+bulbar_conj|ey_con|eye|안구결막|Bulbar conjunctiva|흰자를 덮는 투명한 막. 염증이 나면 눈이 빨개진다.
+palpebral|ey_lid|eye|눈꺼풀결막|Palpebral conjunctiva|눈꺼풀 안쪽을 덮는 막이다.
+aqueous|ey_aq|eye|방수|Aqueous humor|각막과 수정체 사이를 채운 물. 안압을 만든다.
+^iris|ey_iri|eye|홍채|Iris|눈동자 색을 정하고 빛의 양을 조절한다.
+^pupil|ey_pup|eye|동공|Pupil|빛이 들어가는 구멍. 밝으면 작아진다.
+trabecular|ey_tra|eye|섬유주|Trabecular meshwork|방수가 빠져나가는 체. 막히면 안압이 오른다.
+schlemm|ey_sch|eye|공막정맥굴(쉴렘관)|Schlemm canal|섬유주를 지난 방수가 정맥으로 나가는 관이다.
+corneo_scleral|ey_lim|eye|각막윤부|Limbus|각막과 공막의 경계. 각막을 새로 만드는 줄기세포가 있다.
+ciliary_muscle|ey_cm|eye|섬모체근(모양체근)|Ciliary muscle|수축하면 수정체가 두꺼워져 가까운 곳이 보인다.
+ciliary_processes|ey_cpr|eye|섬모체돌기(모양체돌기)|Ciliary processes|방수를 만든다.
+ciliary_body|ey_cb|eye|섬모체(모양체)|Ciliary body|홍채 뒤의 고리. 근육과 돌기로 이루어진다.
+suspensory|ey_zon|eye|섬모체띠(모양체소대)|Zonular fibres|수정체를 매달고 있는 가는 실이다.
+^lens|ey_len|eye|수정체|Lens|두께를 바꿔 초점을 맞춘다. 흐려지면 백내장이다.
+vitreous|ey_vit|eye|유리체|Vitreous body|눈 속을 채운 투명한 젤. 나이 들면 떠다니는 점이 보인다(날파리증).
+ora_serrata|ey_ora|eye|톱니둘레(거상연)|Ora serrata|망막이 끝나는 톱니 모양 가장자리다.
+fovea|ey_fov|eye|중심오목(중심와)|Fovea|망막에서 가장 또렷이 보는 점이다.
+macula|ey_mac|eye|황반|Macula lutea|글씨와 얼굴을 보는 가운데 부분. 상하면 가운데가 안 보인다.
+optic_disc|ey_dis|eye|시각신경원반(시신경유두)|Optic disc|시신경이 나가는 곳. 빛을 못 느끼는 맹점이다.
+^retina_|ey_ret|eye|망막|Retina|빛을 전기 신호로 바꾸는 신경막이다.
+choroid|ey_cho|eye|맥락막|Choroid|망막 바깥층에 피를 보내는 핏줄층이다.
+^sclera|ey_scl|eye|공막(흰자)|Sclera|눈알 모양을 지키는 질긴 흰 껍질이다.
+@ear
+^auricle|^ear$|ea_aur|ear|귓바퀴(이개)|Auricle|소리를 모은다. 물렁뼈로 되어 있다.
+^canal|ea_can|ear|바깥귀길(외이도)|External auditory canal|고막까지 가는 약 2.5cm 길. 귀지가 먼지를 막는다.
+^drum|ea_dru|ear|고막|Tympanic membrane|소리에 떨리는 얇은 막. 지름은 약 9mm다.
+^malleus|ea_mal|ear|망치뼈(추골)|Malleus|고막에 붙어 떨림을 받는다.
+^incus|ea_inc|ear|모루뼈(침골)|Incus|망치뼈와 등자뼈를 잇는다.
+^stapes|ea_sta|ear|등자뼈(등골)|Stapes|몸에서 가장 작은 뼈. 안뜰창을 두드려 속귀로 떨림을 보낸다.
+^tube|ea_eus|ear|귀관(유스타키오관)|Auditory tube|가운데귀와 코 뒤를 이어 압력을 맞춘다. 아이는 짧고 수평이라 중이염이 잘 온다.
+^semi_ant|ea_sa|ear|앞반고리관(전반고리관)|Anterior semicircular canal|고개를 끄덕일 때의 회전을 느낀다.
+^semi_post|ea_sp|ear|뒤반고리관(후반고리관)|Posterior semicircular canal|고개를 갸웃할 때의 회전을 느낀다. 이석증이 가장 흔한 곳이다.
+^semi_lat|ea_sl|ear|가쪽반고리관(외측반고리관)|Lateral semicircular canal|고개를 좌우로 돌릴 때의 회전을 느낀다.
+^vestibule|ea_ves|ear|안뜰(전정)|Vestibule|기울기와 직선 움직임을 느끼는 이석기관이 들어 있다.
+^cochlea|ea_coc|ear|달팽이관(와우)|Cochlea|떨림을 신경 신호로 바꾼다. 입구는 높은 소리, 꼭대기는 낮은 소리 담당이다.
+^nerve|ea_ner|ear|속귀신경(청신경)|Vestibulocochlear nerve|청각과 균형 신호를 뇌로 나르는 8번 뇌신경이다.
+@nose
+thyroid.cartilage|la_thy|nose_lar|방패연골(갑상연골)|Thyroid cartilage|목 앞에 만져지는 울대뼈를 이룬다.
+cricoid|la_cri|nose_lar|반지연골(윤상연골)|Cricoid cartilage|온전한 고리 모양. 위쪽 막은 응급 기도 확보 자리다.
+epiglot|la_epi|nose_lar|후두덮개(후두개)|Epiglottis|삼킬 때 기도를 덮는다.
+arytenoid|la_ary|nose_lar|모뿔연골(피열연골)|Arytenoid cartilage|성대를 벌리고 모아 목소리를 만든다.
+corniculate|la_cor|nose_lar|잔뿔연골(소각연골)|Corniculate cartilage|모뿔연골 꼭대기의 작은 연골이다.
+@lung
+left_apical_bronchop|lu_l1|lung_lu|폐첨구역 (왼쪽)|Left apical segment|왼위엽 꼭대기. 결핵이 잘 생기는 높이다.
+left_posterior_bronchop|lu_l2|lung_lu|뒤구역 (왼위엽)|Left posterior segment|왼위엽의 뒤쪽이다.
+left_anterior_bronchop|lu_l3|lung_lu|앞구역 (왼위엽)|Left anterior segment|왼위엽의 앞쪽이다.
+lingula_superior_bronchop|lu_l4|lung_lu|위혀구역 (왼위엽)|Superior lingular segment|오른폐의 중간엽에 해당하는 혀 모양 부분의 위쪽이다.
+lingula_inferior_bronchop|lu_l5|lung_lu|아래혀구역 (왼위엽)|Inferior lingular segment|혀 모양 부분의 아래쪽. 심장 왼쪽 경계와 닿는다.
+left_superior_bronchop|lu_l6|lung_ll|위구역 (왼아래엽)|Left superior segment|누워 있을 때 흡인이 잘 되는 자리다.
+left_medial_basal_bronchop|lu_l7|lung_ll|안쪽바닥구역 (왼쪽)|Left medial basal segment|심장 뒤쪽 바닥이다.
+left_anterior_basal_bronchop|lu_l8|lung_ll|앞바닥구역 (왼쪽)|Left anterior basal segment|왼아래엽 바닥의 앞쪽이다.
+left_lateral_basal_bronchop|lu_l9|lung_ll|가쪽바닥구역 (왼쪽)|Left lateral basal segment|왼아래엽 바닥의 옆쪽이다.
+left_posterior_basal_bronchop|lu_l10|lung_ll|뒤바닥구역 (왼쪽)|Left posterior basal segment|왼아래엽 바닥의 뒤쪽이다.
+right_apical_bronchop|lu_r1|lung_ru|폐첨구역 (오른쪽)|Right apical segment|오른위엽 꼭대기. 결핵이 잘 생긴다.
+right_posterior_bronchop|lu_r2|lung_ru|뒤구역 (오른위엽)|Right posterior segment|오른위엽의 뒤쪽이다.
+right_anterior_bronchop|lu_r3|lung_ru|앞구역 (오른위엽)|Right anterior segment|오른위엽의 앞쪽이다.
+right_lateral_bronchop|lu_r4|lung_rm|가쪽구역 (오른중간엽)|Right lateral segment|중간엽의 옆쪽이다.
+right_medial_bronchop|lu_r5|lung_rm|안쪽구역 (오른중간엽)|Right medial segment|심장 오른쪽 경계와 닿는다. 폐렴이면 사진에서 이 경계가 흐려진다.
+right_superior_bronchop|lu_r6|lung_rl|위구역 (오른아래엽)|Right superior segment|누운 환자에게 흡인성 폐렴이 흔한 곳이다.
+right_medial_basal_bronchop|lu_r7|lung_rl|안쪽바닥구역 (오른쪽)|Right medial basal segment|오른아래엽 바닥의 안쪽이다.
+right_anterior_basal_bronchop|lu_r8|lung_rl|앞바닥구역 (오른쪽)|Right anterior basal segment|오른아래엽 바닥의 앞쪽이다.
+right_lateral_basal_bronchop|lu_r9|lung_rl|가쪽바닥구역 (오른쪽)|Right lateral basal segment|오른아래엽 바닥의 옆쪽이다.
+right_posterior_basal_bronchop|lu_r10|lung_rl|뒤바닥구역 (오른쪽)|Right posterior basal segment|앉은 자세에서 흡인물이 잘 고인다.
+carina|lu_car|lung_tr|기관갈림(용골)|Carina|좌우 기관지로 갈라지는 자리. 건드리면 심한 기침이 난다.
+tracheal_cartilage|lu_tc|lung_tr|기관연골|Tracheal cartilage|기도가 눌리지 않게 버티는 C자 물렁뼈다.
+left_main_bronchus|main_bronchus_L|lu_mbl|lung_br|왼주기관지|Left main bronchus|대동맥활 아래를 비스듬히 지나 길고 좁다.
+right_main_bronchus|main_bronchus_R|lu_mbr|lung_br|오른주기관지|Right main bronchus|짧고 곧아서 삼킨 물건이 이쪽으로 잘 들어간다.
+lobar_bronchus|lu_lob|lung_br|엽기관지|Lobar bronchi|폐엽마다 하나씩 들어가는 기관지다.
+tertiary|_bronchus|_bronchi|lu_seg|lung_br|구역기관지|Segmental bronchi|폐구역마다 하나씩 들어간다. 그래서 한 구역만 떼어 내는 수술이 된다.
+@heart
+left_anterior_descending|h_lad|heart_lca|왼앞내림가지(좌전하행지)|Left anterior descending artery|왼심실 앞벽에 피를 준다. 막히면 가장 위험한 심근경색이 된다.
+circumflex|h_lcx|heart_lca|휘돌이가지(좌회선지)|Left circumflex artery|왼심실 옆벽과 뒤벽에 피를 준다.
+left_marginal|h_om|heart_lca|왼모서리가지(둔각변연지)|Left marginal branch|왼심실 바깥 모서리를 따라간다.
+diagonal|h_dia|heart_lca|대각가지|Diagonal branch|앞내림가지에서 갈라져 왼심실 앞옆벽으로 간다.
+right_marginal|marginal branch of right|h_rm|heart_rca|오른모서리가지(예각변연지)|Right marginal artery|오른심실 앞벽에 피를 준다.
+posterior_left_ventricular|posterolateral branch|h_plv|heart_rca|뒤왼심실가지|Posterior left ventricular branch|왼심실 뒤벽에 피를 준다.
+coronary.sinus|h_cs|heart_cv|심장정맥굴(관상정맥동)|Coronary sinus|심장 근육을 돈 피가 모여 오른심방으로 들어간다.
+great.cardiac|h_gcv|heart_cv|큰심장정맥|Great cardiac vein|앞내림가지와 나란히 간다.
+middle.cardiac|h_mcv|heart_cv|중간심장정맥|Middle cardiac vein|심장 뒤쪽 심실 사이를 지난다.
+small_cardiac|h_scv|heart_cv|작은심장정맥|Small cardiac vein|오른심실 쪽 피를 모은다.
+@liver
+caudate|li_1|liver|꼬리엽 (1구역)|Caudate lobe, segment 1|아래대정맥 바로 앞. 피를 정맥으로 직접 내보내 간경변에서도 남아 커진다.
+left_superomedial_segment1|li_2|liver|왼가쪽위구역 (2구역)|Left lateral superior segment, segment 2|간 왼쪽 끝의 위쪽이다.
+left_anterolateral|li_3|liver|왼가쪽아래구역 (3구역)|Left lateral inferior segment, segment 3|간 왼쪽 끝의 앞아래쪽이다. 2구역과 함께 아이에게 이식하는 부분이다.
+left_superomedial|li_4a|liver|왼안쪽위구역 (4a구역)|Left medial superior segment, segment 4a|낫인대 바로 오른쪽의 위쪽이다.
+left_inferomedial|quadrate|li_4b|liver|네모엽 (4b구역)|Quadrate lobe, segment 4b|쓸개와 간원인대 사이다.
+right_anteroinferior|li_5|liver|오른앞아래구역 (5구역)|Right anterior inferior segment, segment 5|쓸개 바로 옆이다.
+right_posteroinferior|li_6|liver|오른뒤아래구역 (6구역)|Right posterior inferior segment, segment 6|오른콩팥과 닿는다.
+right_posterosuperior|li_7|liver|오른뒤위구역 (7구역)|Right posterior superior segment, segment 7|간 오른쪽 뒤 꼭대기다.
+right_anterosuperior|li_8|liver|오른앞위구역 (8구역)|Right anterior superior segment, segment 8|가로막 바로 아래의 둥근 천장이다.
+falciform|li_fal|liver|낫인대(겸상인대)|Falciform ligament|간을 앞쪽 배벽에 매단다.
+round_ligament|li_rou|liver|간원인대(간원삭)|Round ligament|태아 때 배꼽정맥이던 자리다.
+coronary_lig|triangular|li_cor|liver|관상인대와 삼각인대|Coronary and triangular ligaments|간을 가로막에 붙인다.
+venosum|li_ven|liver|정맥관인대|Ligamentum venosum|태아 때 간을 건너뛰던 혈관이 막힌 자리다.
+porta_hepatis|li_por|liver|간문|Porta hepatis|문맥, 간동맥, 쓸개관이 드나드는 문이다.
+@pancreas
+head_of|pa_h|pancreas|이자머리(췌장두부)|Head of pancreas|샘창자에 안긴 부분. 암이 생기면 쓸개관이 눌려 황달이 온다.
+neck_of|pa_n|pancreas|이자목(췌장경부)|Neck of pancreas|뒤에서 문맥이 만들어진다.
+body_of|pa_b|pancreas|이자몸통(췌장체부)|Body of pancreas|위 뒤에서 척추 앞을 가로지른다.
+tail_of|pa_t|pancreas|이자꼬리(췌장미부)|Tail of pancreas|지라에 닿는다. 인슐린을 만드는 섬이 많다.
+ucinate|pa_u|pancreas|갈고리돌기(구상돌기)|Uncinate process|위창자간막혈관을 뒤에서 감싼다.
+@spleen
+gastric_surface|sp_g|spleen|위면 (위와 닿는 면)|Gastric surface|위의 큰굽이와 닿는다.
+diaphragmatic|sp_d|spleen|가로막면(횡격막면)|Diaphragmatic surface|9~11번 갈비뼈 안쪽. 이 갈비뼈가 부러지면 지라가 찢어질 수 있다.
+colic|sp_c|spleen|결장면|Colic surface|큰창자가 꺾이는 곳과 닿는다.
+hilum|sp_h|spleen|지라문(비문)|Splenic hilum|지라동맥과 정맥이 드나든다.
+renal_surface|sp_r|spleen|콩팥면|Renal surface|왼콩팥과 닿는다.
+@kidney
+outer_cortex|ki_cor|kid_k|콩팥겉질(신피질)|Renal cortex|피를 거르는 토리(사구체)가 모인 바깥층이다.
+renal_column|ki_col|kid_k|콩팥기둥(신주)|Renal column|피라미드 사이로 들어온 겉질. 혈관이 지난다.
+renal_pyramid|ki_pyr|kid_k|콩팥피라미드(신추체)|Renal pyramid|속질을 이루는 원뿔. 소변을 진하게 만든다.
+renal_papilla|ki_pap|kid_k|콩팥유두(신유두)|Renal papilla|피라미드 끝. 소변이 여기서 콩팥잔으로 떨어진다.
+minor_calyx|ki_min|kid_k|작은콩팥잔(소신배)|Minor calyx|유두를 감싸 소변을 받는 컵이다.
+major_calyx|ki_maj|kid_k|큰콩팥잔(대신배)|Major calyx|작은콩팥잔 여럿이 모인 통로다.
+renal_pelvis|ki_pel|kid_k|콩팥깔때기(신우)|Renal pelvis|소변이 모여 요관으로 내려간다. 세균이 오르면 신우신염이다.
+@bladder
+dome|bd_dom|bl_b|방광꼭대기(방광첨부)|Dome of bladder|소변이 차면 위로 부푸는 부분이다.
+fundus_of_urinary_bladder_base|bd_bas|bl_b|방광바닥(방광저)|Base of bladder|방광의 뒤아래쪽이다.
+trigone|bd_tri|bl_b|방광세모(방광삼각)|Trigone|두 요관구멍과 요도 입구가 이루는 세모. 늘어나지 않고 예민하다.
+neck|bd_nec|bl_b|방광목(방광경부)|Bladder neck|요도로 이어지는 좁은 곳이다.
+ureteral_orifice|bd_uo|bl_b|요관구멍|Ureteral orifice|요관이 비스듬히 뚫고 들어와 소변이 거꾸로 못 간다.
+@uterus
+fundus|uu_fun|ut_body|자궁바닥(자궁저)|Fundus of uterus|위쪽 둥근 부분. 임신 주수를 이 높이로 가늠한다.
+^body_of|uu_bod|ut_body|자궁몸통 가운데|Body of uterus|수정란이 주로 자리 잡는 곳이다.
+cornua|uu_cor|ut_body|자궁뿔(자궁각)|Uterine cornua|자궁관이 들어오는 모서리다.
+lower_uterine|uu_low|ut_body|자궁아래부분(자궁하부)|Lower uterine segment|제왕절개 때 여는 얇은 부분이다.
+internal_cervical|uu_io|ut_cx|자궁목 속구멍|Internal os|자궁 안쪽으로 열린 입구다.
+external_cervical|uu_eo|ut_cx|자궁목 바깥구멍|External os|질 쪽 입구. 이 둘레에서 자궁경부암 검사 세포를 얻는다.
+cervicovaginal|uu_cv|ut_cx|자궁질이음부|Cervicovaginal junction|자궁목과 질이 만나는 자리다.
+@ovary
+infundibulum|ov_inf|ov_tube|자궁관깔때기|Infundibulum|난자를 받아들이는 넓은 끝이다.
+fibria|ov_fim|ov_tube|자궁관술(난관채)|Fimbriae|손가락 모양 술이 난자를 쓸어 담는다.
+ampulla|ov_amp|ov_tube|자궁관팽대(난관팽대부)|Ampulla|수정이 일어나는 곳. 자궁외임신이 가장 흔하다.
+isthmus|ov_ist|ov_tube|자궁관잘룩(난관협부)|Isthmus|자궁 쪽의 좁은 부분이다.
+@breast
+^fat|bt_fat|breast|유방 지방|Breast fat|유방의 크기를 주로 정한다.
+lobes|bt_lob|breast|젖샘엽(유선엽)|Mammary lobes|젖을 만드는 샘. 한쪽에 15~20개가 있다.
+ducts|bt_duc|breast|젖샘관(유관)|Lactiferous ducts|젖이 나오는 길. 유방암 대부분이 젖샘관 쪽에서 시작한다.
+sinuses|bt_sin|breast|젖샘관팽대(유관동)|Lactiferous sinus|젖꼭지 바로 뒤에서 넓어지는 부분이다.
+nipple|bt_nip|breast|젖꼭지(유두)|Nipple|젖샘관이 열린다.
+^areola_|bt_are|breast|젖꽃판(유륜)|Areola|젖꼭지 둘레의 색이 짙은 살갗이다.
+tubercles|bt_tub|breast|젖꽃판샘(몽고메리샘)|Areolar glands|기름을 내어 젖꼭지를 보호한다.
+suspensory|bt_lig|breast|유방걸이인대(쿠퍼인대)|Suspensory ligaments|유방을 떠받친다. 암이 당기면 살갗이 옴폭해진다.
+@cord
+C\d_segment|cd_c|cord|목척수(경수)|Cervical cord, C1 to C8|팔과 가로막을 움직인다. 맨 위쪽이 끊기면 스스로 숨 쉬지 못한다.
+thoracic|cd_t|cord|등척수(흉수)|Thoracic cord, T1 to T12|몸통과 교감신경을 맡는다.
+lumbar|cd_l|cord|허리척수(요수)|Lumbar cord, L1 to L5|다리 움직임과 감각을 맡는다.
+sacral|cd_s|cord|엉치척수(천수)|Sacral cord, S1 to S5|대소변과 성기능을 맡는다.
+@bowel
+duodenum_superior|du_1|bw_du|샘창자 위부분(십이지장 구부)|Superior duodenum|위 바로 다음. 십이지장궤양이 가장 흔하다.
+duodenum_descending|du_2|bw_du|샘창자 내림부분(십이지장 하행부)|Descending duodenum|쓸개즙과 이자액이 들어온다.
+duodenum_horizontal|du_3|bw_du|샘창자 수평부분(십이지장 수평부)|Horizontal duodenum|척추 앞을 가로지른다.
+duodenum_ascending|du_4|bw_du|샘창자 오름부분(십이지장 상행부)|Ascending duodenum|빈창자로 이어진다.
+ampulla|sphincter|du_amp|bw_du|간이자팽대(바터팽대부)|Ampulla of Vater|쓸개관과 이자관이 함께 열린다. 돌이 끼면 췌장염이 온다.
+ileum_terminal|il_t|bw_il|끝돌창자(말단회장)|Terminal ileum|비타민 B12를 흡수한다. 크론병이 잘 생긴다.
+@colon
+hepatic_flexure|co_hf|co_asc|오른잘록창자굽이(간만곡)|Hepatic flexure|간 아래에서 꺾이는 곳이다.
+splenic_flexure|co_sf|co_tr|왼잘록창자굽이(비만곡)|Splenic flexure|지라 아래에서 꺾인다. 피가 모자라기 쉬운 경계다.
+ileocecal_valve|co_iv|co_cec|돌막창자판막(회맹판)|Ileocecal valve|큰창자 내용물이 거꾸로 가지 못하게 막는다.
+@vessel
+ascending.aorta|ve_aa|ves_aorta|오름대동맥(상행대동맥)|Ascending aorta|심장에서 바로 나오는 부분. 관상동맥이 갈라진다.
+arch.of.aorta|aortic_arch|ve_ar|ves_aorta|대동맥활(대동맥궁)|Aortic arch|머리와 팔로 가는 동맥이 나온다.
+descending.aorta|ve_da|ves_aorta|내림대동맥(하행대동맥)|Descending aorta|가슴과 배를 지나 내려간다.
+common.carotid|ve_cca|ves_neck_a|온목동맥(총경동맥)|Common carotid artery|목에서 맥박을 재는 동맥이다.
+subclavian.arter|ve_sca|ves_neck_a|빗장밑동맥(쇄골하동맥)|Subclavian artery|팔과 뒤쪽 뇌로 피를 보낸다.
+internal.jugular|ve_ijv|ves_neck_v|속목정맥(내경정맥)|Internal jugular vein|뇌의 피가 내려온다. 중심정맥관을 넣는 자리다.
+subclavian.vein|ve_scv|ves_neck_v|빗장밑정맥(쇄골하정맥)|Subclavian vein|팔의 피가 모인다.
+superior.vena.cava|ve_svc|ves_cava|위대정맥(상대정맥)|Superior vena cava|머리와 팔의 피가 심장으로 들어온다.
+inferior.vena.cava|ve_ivc|ves_cava|아래대정맥(하대정맥)|Inferior vena cava|배와 다리의 피가 심장으로 들어온다.
+brachiocephalic.vein|ve_bcv|ves_cava|팔머리정맥(완두정맥)|Brachiocephalic vein|속목정맥과 빗장밑정맥이 합쳐진 것이다.
+celiac|ve_cel|ves_visc_a|복강동맥|Celiac trunk|위, 간, 지라에 피를 준다.
+hepatic.arter|ve_ha|ves_visc_a|간동맥|Hepatic artery|간에 산소가 많은 피를 준다.
+splenic.arter|ve_sa|ves_visc_a|지라동맥(비장동맥)|Splenic artery|꼬불꼬불하게 지라로 간다.
+gastric.arter|ve_ga|ves_visc_a|위동맥|Gastric artery|위의 작은굽이를 따라간다.
+superior.mesenteric.arter|ve_sma|ves_visc_a|위창자간막동맥(상장간막동맥)|Superior mesenteric artery|작은창자와 오른쪽 큰창자에 피를 준다.
+inferior.mesenteric.arter|ve_ima|ves_visc_a|아래창자간막동맥(하장간막동맥)|Inferior mesenteric artery|왼쪽 큰창자에 피를 준다.
+renal.arter|ve_ra|ves_visc_a|콩팥동맥(신동맥)|Renal artery|양쪽을 합쳐 심박출량의 약 5분의 1이 지난다. 좁아지면 혈압이 오른다.
+renal.vein|ve_rv|ves_visc_v|콩팥정맥(신정맥)|Renal vein|걸러진 피가 나간다.
+superior.mesenteric.vein|ve_smv|ves_visc_v|위창자간막정맥(상장간막정맥)|Superior mesenteric vein|지라정맥과 합쳐 문맥이 된다.
+splenic.vein|ve_spv|ves_visc_v|지라정맥(비장정맥)|Splenic vein|이자 뒤를 지난다.
+portal|ve_pv|ves_visc_v|간문맥|Portal vein|창자에서 흡수한 양분을 간으로 나른다.
+common.iliac.arter|ve_cia|ves_iliac_a|온엉덩동맥(총장골동맥)|Common iliac artery|배꼽 높이쯤에서 대동맥이 둘로 갈라진 것이다.
+external.iliac.arter|ve_eia|ves_iliac_a|바깥엉덩동맥(외장골동맥)|External iliac artery|다리로 내려가 넙다리동맥이 된다.
+internal.iliac.arter|ve_iia|ves_iliac_a|속엉덩동맥(내장골동맥)|Internal iliac artery|골반 장기에 피를 준다.
+@skull
+incisor|to_i|sk_tooth|앞니(절치)|Incisors|음식을 자른다. 모두 8개다.
+canine|to_c|sk_tooth|송곳니(견치)|Canines|음식을 찢는다. 뿌리가 가장 길다.
+premolar|to_p|sk_tooth|작은어금니(소구치)|Premolars|음식을 잘게 부순다. 모두 8개다.
+molar|to_m|sk_tooth|큰어금니(대구치)|Molars|음식을 간다. 첫째는 6살 무렵에 난다.
+@hand
+first metacarpal|hm_1|hand_meta|첫째손허리뼈 (엄지)|First metacarpal|엄지를 맞대게 하는 안장관절이 있다.
+second metacarpal|hm_2|hand_meta|둘째손허리뼈 (검지)|Second metacarpal|단단히 고정되어 있고 길다.
+third metacarpal|hm_3|hand_meta|셋째손허리뼈 (중지)|Third metacarpal|손의 가운데 축이다.
+fourth metacarpal|hm_4|hand_meta|넷째손허리뼈 (약지)|Fourth metacarpal|손허리뼈 가운데 가는 편이다.
+fifth metacarpal|hm_5|hand_meta|다섯째손허리뼈 (새끼)|Fifth metacarpal|주먹으로 치다 잘 부러진다(권투선수 골절).
+proximal phalanx of thumb|hp_1|hand_px|엄지 첫마디뼈|Proximal phalanx of thumb|엄지는 마디뼈가 두 개뿐이다.
+proximal phalanx of index|hp_2|hand_px|검지 첫마디뼈|Proximal phalanx of index finger|손허리뼈와 이어진다.
+proximal phalanx of middle|hp_3|hand_px|중지 첫마디뼈|Proximal phalanx of middle finger|첫마디뼈 가운데 가장 길다.
+proximal phalanx of ring|hp_4|hand_px|약지 첫마디뼈|Proximal phalanx of ring finger|손허리뼈와 이어진다.
+proximal phalanx of little|hp_5|hand_px|새끼손가락 첫마디뼈|Proximal phalanx of little finger|손허리뼈와 이어진다.
+middle phalanx of index|hi_2|hand_mid|검지 중간마디뼈|Middle phalanx of index finger|손가락을 굽히는 얕은 힘줄이 붙는다.
+middle phalanx of middle|hi_3|hand_mid|중지 중간마디뼈|Middle phalanx of middle finger|손가락을 굽히는 얕은 힘줄이 붙는다.
+middle phalanx of ring|hi_4|hand_mid|약지 중간마디뼈|Middle phalanx of ring finger|손가락을 굽히는 얕은 힘줄이 붙는다.
+middle phalanx of little|hi_5|hand_mid|새끼손가락 중간마디뼈|Middle phalanx of little finger|손가락을 굽히는 얕은 힘줄이 붙는다.
+distal phalanx of thumb|hd_1|hand_dis|엄지 끝마디뼈|Distal phalanx of thumb|손톱을 받친다.
+distal phalanx of index|hd_2|hand_dis|검지 끝마디뼈|Distal phalanx of index finger|깊은 굽힘힘줄이 붙는다.
+distal phalanx of middle|hd_3|hand_dis|중지 끝마디뼈|Distal phalanx of middle finger|깊은 굽힘힘줄이 붙는다.
+distal phalanx of ring|hd_4|hand_dis|약지 끝마디뼈|Distal phalanx of ring finger|깊은 굽힘힘줄이 붙는다.
+distal phalanx of little|hd_5|hand_dis|새끼손가락 끝마디뼈|Distal phalanx of little finger|깊은 굽힘힘줄이 붙는다.
+@foot
+medial cuneiform|fc_1|foot_cun|안쪽쐐기뼈(내측설상골)|Medial cuneiform|첫째발허리뼈와 이어진다.
+intermediate cuneiform|fc_2|foot_cun|중간쐐기뼈(중간설상골)|Intermediate cuneiform|세 쐐기뼈 가운데 가장 작다.
+lateral cuneiform|fc_3|foot_cun|가쪽쐐기뼈(외측설상골)|Lateral cuneiform|셋째발허리뼈와 이어진다.
+first metatarsal|fm_1|foot_meta|첫째발허리뼈 (엄지)|First metatarsal|굵고 체중을 많이 받는다. 무지외반증에서 안으로 벌어진다.
+second metatarsal|fm_2|foot_meta|둘째발허리뼈|Second metatarsal|오래 걸으면 피로골절이 잘 생긴다.
+third metatarsal|fm_3|foot_meta|셋째발허리뼈|Third metatarsal|피로골절이 생길 수 있다.
+fourth metatarsal|fm_4|foot_meta|넷째발허리뼈|Fourth metatarsal|입방뼈와 이어진다.
+fifth metatarsal|fm_5|foot_meta|다섯째발허리뼈 (새끼)|Fifth metatarsal|발목을 삐끗할 때 밑동이 잘 부러진다.
+sesamoid|fm_s|foot_meta|발 종자뼈|Sesamoid bones|엄지 아래에서 힘줄을 받치는 콩알뼈다.
+proximal phalanx of big|fp_1|foot_px|엄지발가락 첫마디뼈|Proximal phalanx of big toe|통풍이 가장 잘 오는 관절을 이룬다.
+distal phalanx of big|fd_1|foot_dis|엄지발가락 끝마디뼈|Distal phalanx of big toe|걸을 때 마지막으로 땅을 민다.
+@face
+frontalis|fa_fro|face|이마근(전두근)|Frontalis|눈썹을 올려 이마에 주름을 만든다.
+occipitalis|fa_occ|face|뒤통수근(후두근)|Occipitalis|머리덮개를 뒤로 당긴다.
+temporoparietalis|fa_tp|face|관자마루근|Temporoparietalis|귀 위의 얇은 근육이다.
+orbicularis oculi|fa_oo|face|눈둘레근(안륜근)|Orbicularis oculi|눈을 감는다. 안면마비가 오면 눈이 안 감긴다.
+corrugator|fa_cor|face|눈썹주름근(추미근)|Corrugator supercilii|미간을 찡그린다.
+procerus|fa_pro|face|눈살근(비근근)|Procerus|콧등 위에 가로 주름을 만든다.
+levator labii|fa_lls|face|윗입술올림근(상순거근)|Levator labii superioris|윗입술을 올린다.
+nasalis|depressor septi|fa_nas|face|코근(비근)|Nasalis|콧구멍을 좁히고 넓힌다.
+zygomaticus major|fa_zma|face|큰광대근(대관골근)|Zygomaticus major|입꼬리를 올려 웃는다.
+zygomaticus minor|fa_zmi|face|작은광대근(소관골근)|Zygomaticus minor|윗입술을 바깥 위로 당긴다.
+levator anguli|fa_lao|face|입꼬리올림근(구각거근)|Levator anguli oris|입꼬리를 올린다.
+orbicularis oris|fa_or|face|입둘레근(구륜근)|Orbicularis oris|입술을 오므린다.
+buccinator|fa_buc|face|볼근(협근)|Buccinator|볼을 이에 붙여 음식이 끼지 않게 한다.
+risorius|fa_ris|face|입꼬리당김근(소근)|Risorius|입꼬리를 옆으로 당긴다.
+depressor anguli|fa_dao|face|입꼬리내림근(구각하제근)|Depressor anguli oris|입꼬리를 내린다.
+depressor labii|fa_dli|face|아랫입술내림근(하순하제근)|Depressor labii inferioris|아랫입술을 내린다.
+mentalis|fa_men|face|턱끝근(이근)|Mentalis|턱에 주름을 만들고 아랫입술을 내민다.
+masseter|fa_mas|face|깨물근(교근)|Masseter|턱을 닫는 힘센 근육. 이를 악물면 만져진다.
+temporalis|fa_tem|face|관자근(측두근)|Temporalis|턱을 닫고 뒤로 당긴다. 긴장하면 관자놀이가 아프다.
+medial pterygoid|fa_mpt|face|안쪽날개근(내측익돌근)|Medial pterygoid|안쪽에서 턱을 닫는다.
+lateral pterygoid|fa_lpt|face|가쪽날개근(외측익돌근)|Lateral pterygoid|턱을 앞으로 내밀어 입을 연다. 턱관절 통증과 관련 깊다.
+@neck
+sternocleido|ne_scm|neck|목빗근(흉쇄유돌근)|Sternocleidomastoid|고개를 반대쪽으로 돌린다.
+platysma|ne_pla|neck|넓은목근(광경근)|Platysma|살갗 바로 밑의 얇은 근육이다.
+sternohyoid|ne_sh|neck|복장목뿔근(흉골설골근)|Sternohyoid|삼킨 뒤 목뿔뼈를 내린다.
+omohyoid|ne_oh|neck|어깨목뿔근(견갑설골근)|Omohyoid|목뿔뼈를 내린다.
+sternothyroid|ne_st|neck|복장방패근(흉골갑상근)|Sternothyroid|후두를 내린다.
+thyrohyoid|ne_th|neck|방패목뿔근(갑상설골근)|Thyrohyoid|삼킬 때 후두를 올린다.
+scalenus anterior|ne_sa|neck|앞목갈비근(전사각근)|Scalenus anterior|첫째갈비뼈를 올린다. 팔 신경이 바로 뒤를 지난다.
+scalenus medius|ne_sm|neck|중간목갈비근(중사각근)|Scalenus medius|고개를 옆으로 굽힌다.
+scalenus posterior|ne_sp|neck|뒤목갈비근(후사각근)|Scalenus posterior|둘째갈비뼈를 올린다.
+digastric|ne_dig|neck|두힘살근(악이복근)|Digastric|입을 벌리고 목뿔뼈를 올린다.
+mylohyoid|ne_my|neck|턱목뿔근(악설골근)|Mylohyoid|입 바닥을 이룬다.
+geniohyoid|ne_ge|neck|턱끝목뿔근(이설골근)|Geniohyoid|목뿔뼈를 앞으로 당긴다.
+stylohyoid|ne_sty|neck|붓목뿔근(경돌설골근)|Stylohyoid|목뿔뼈를 뒤로 올린다.
+longus colli|ne_lco|neck|긴목근(경장근)|Longus colli|목뼈 앞에서 목을 굽힌다.
+longus capitis|ne_lca|neck|긴머리근(두장근)|Longus capitis|고개를 숙인다.
+rectus capitis|obliquus capitis|ne_sub|neck|뒤통수밑근(후두하근)|Suboccipital muscles|고개를 미세하게 움직인다. 굳으면 뒷머리가 아플 수 있다.
+@trap
+descending part|tr_u|trap|등세모근 위부분(상부 승모근)|Upper trapezius|어깨를 으쓱한다. 흔히 뭉치는 곳이다.
+transverse part|tr_m|trap|등세모근 중간부분(중부 승모근)|Middle trapezius|어깨뼈를 모은다.
+ascending part|tr_l|trap|등세모근 아래부분(하부 승모근)|Lower trapezius|어깨뼈를 내린다.
+@delt
+clavicular|de_a|delt|어깨세모근 앞부분(전면 삼각근)|Anterior deltoid|팔을 앞으로 든다.
+acromial|de_m|delt|어깨세모근 중간부분(측면 삼각근)|Middle deltoid|팔을 옆으로 든다. 근육 주사를 놓는 곳이다.
+spinal|de_p|delt|어깨세모근 뒤부분(후면 삼각근)|Posterior deltoid|팔을 뒤로 보낸다.
+@pect
+clavicular part|pe_c|pect_maj|큰가슴근 빗장부분(윗가슴)|Clavicular head of pectoralis major|팔을 앞으로 든다.
+sternocostal|pe_s|pect_maj|큰가슴근 복장갈비부분(가운데 가슴)|Sternocostal head of pectoralis major|팔을 안으로 모은다.
+abdominal part|pe_a|pect_maj|큰가슴근 배부분(아랫가슴)|Abdominal part of pectoralis major|팔을 아래로 당긴다.
+@back
+levator scap|ba_ls|back|어깨올림근(견갑거근)|Levator scapulae|어깨뼈를 올린다. 목이 뻣뻣할 때 흔히 아프다.
+rhomboid major|ba_rma|back|큰마름근(대능형근)|Rhomboid major|어깨뼈를 척추 쪽으로 당긴다.
+rhomboid minor|ba_rmi|back|작은마름근(소능형근)|Rhomboid minor|어깨뼈를 척추 쪽으로 당긴다.
+serratus posterior superior|ba_sps|back|위뒤톱니근(상후거근)|Serratus posterior superior|숨을 들이쉴 때 갈비뼈를 올린다.
+serratus posterior inferior|ba_spi|back|아래뒤톱니근(하후거근)|Serratus posterior inferior|아래 갈비뼈를 내린다.
+quadratus lumborum|ba_ql|back|허리네모근(요방형근)|Quadratus lumborum|허리를 옆으로 굽힌다. 허리 통증의 원인이 되기도 한다.
+semispinalis|ba_sem|back|반가시근(반극근)|Semispinalis|머리와 등을 편다.
+splenius|ba_spl|back|널판근(판상근)|Splenius|고개를 젖히고 돌린다.
+iliocostalis|ba_ili|back|엉덩갈비근(장늑근)|Iliocostalis|척주세움근의 바깥 기둥이다.
+longissimus|ba_lon|back|가장긴근(최장근)|Longissimus|척주세움근의 가운데 기둥이다.
+interspinales|intertransversari|ba_int|back|가시사이근과 가로돌기사이근|Interspinales and intertransversarii|이웃한 척추뼈를 잇는 아주 작은 근육이다.
+spinalis|ba_spn|back|가시근(극근)|Spinalis|척주세움근의 가장 안쪽 기둥이다.
+multifidus|ba_mul|back|뭇갈래근(다열근)|Multifidus|척추뼈 하나하나를 잡아 준다. 만성 허리 통증에서 약해진다.
+rotator|ba_rot|back|돌림근(회선근)|Rotatores|척추뼈 사이의 짧은 돌림 근육이다.
+@diaph
+external intercostal|ic_e|dia_ic|바깥갈비사이근(외늑간근)|External intercostal|숨을 들이쉴 때 갈비뼈를 올린다.
+internal intercostal|ic_i|dia_ic|속갈비사이근(내늑간근)|Internal intercostal|세게 내쉴 때 갈비뼈를 내린다.
+innermost|ic_n|dia_ic|맨속갈비사이근(최내늑간근)|Innermost intercostal|갈비사이 신경과 혈관의 안쪽을 덮는다.
+levatores|ic_l|dia_ic|갈비올림근(늑골거근)|Levatores costarum|척추에서 갈비뼈로 내려간다.
+transversus thoracis|ic_t|dia_ic|가슴가로근(흉횡근)|Transversus thoracis|복장뼈 뒤쪽에 붙는다.
+@abs
+linea alba|ab_la|abs_ra|백색선(백선)|Linea alba|배 한가운데의 흰 힘줄. 배를 가를 때 피가 적게 난다.
+pyramidalis|ab_py|abs_ra|배세모근(추체근)|Pyramidalis|백색선을 당기는 작은 근육. 없는 사람도 있다.
+@biceps
+short head|bi_s|bic_bb|위팔두갈래근 짧은갈래(이두근 단두)|Short head of biceps|부리돌기에서 시작한다.
+long head|bi_l|bic_bb|위팔두갈래근 긴갈래(이두근 장두)|Long head of biceps|어깨관절 속을 지난다. 이 힘줄에 염증이 잘 생긴다.
+@triceps
+long head|ti_lo|triceps|위팔세갈래근 긴갈래(삼두근 장두)|Long head of triceps|어깨뼈에서 시작해 팔을 뒤로도 보낸다.
+lateral head|ti_la|triceps|위팔세갈래근 가쪽갈래(삼두근 외측두)|Lateral head of triceps|팔 뒤 바깥쪽의 볼록한 부분이다.
+medial head|ti_me|triceps|위팔세갈래근 안쪽갈래(삼두근 내측두)|Medial head of triceps|깊은 곳에서 늘 일한다.
+@forearm
+pronator teres|fo_pt|forearm|원엎침근(원회내근)|Pronator teres|손바닥을 아래로 돌린다.
+pronator quadratus|fo_pq|forearm|네모엎침근(방형회내근)|Pronator quadratus|손목 위에서 손바닥을 아래로 돌린다.
+flexor carpi radialis|fo_fcr|forearm|노쪽손목굽힘근(요측수근굴근)|Flexor carpi radialis|손목을 굽힌다. 이 힘줄 바로 바깥에서 맥박을 잰다.
+palmaris longus|fo_pl|forearm|긴손바닥근(장장근)|Palmaris longus|없는 사람도 있어 힘줄 이식에 쓴다.
+flexor carpi ulnaris|fo_fcu|forearm|자쪽손목굽힘근(척측수근굴근)|Flexor carpi ulnaris|손목을 새끼손가락 쪽으로 굽힌다.
+flexor digitorum superficialis|fo_fds|forearm|얕은손가락굽힘근(천지굴근)|Flexor digitorum superficialis|손가락 중간마디를 굽힌다.
+flexor digitorum profundus|fo_fdp|forearm|깊은손가락굽힘근(심지굴근)|Flexor digitorum profundus|손가락 끝마디를 굽힌다.
+flexor pollicis longus|fo_fpl|forearm|긴엄지굽힘근(장무지굴근)|Flexor pollicis longus|엄지 끝마디를 굽힌다.
+brachioradialis|fo_br|forearm|위팔노근(상완요골근)|Brachioradialis|망치를 쥔 자세에서 팔꿈치를 굽힌다.
+extensor carpi radialis longus|fo_erl|forearm|긴노쪽손목폄근(장요측수근신근)|Extensor carpi radialis longus|손목을 젖힌다.
+extensor carpi radialis brevis|fo_erb|forearm|짧은노쪽손목폄근(단요측수근신근)|Extensor carpi radialis brevis|테니스엘보가 생기는 힘줄이다.
+extensor digitorum|fo_ed|forearm|손가락폄근(지신근)|Extensor digitorum|손가락을 편다.
+extensor digiti minimi|fo_edm|forearm|새끼폄근(소지신근)|Extensor digiti minimi|새끼손가락을 편다.
+extensor carpi ulnaris|fo_ecu|forearm|자쪽손목폄근(척측수근신근)|Extensor carpi ulnaris|손목을 새끼손가락 쪽으로 젖힌다.
+anconeus|fo_anc|forearm|팔꿈치근(주근)|Anconeus|팔꿈치를 펴는 작은 근육이다.
+supinator|fo_sup|forearm|손뒤침근(회외근)|Supinator|손바닥을 위로 돌린다.
+abductor pollicis longus|fo_apl|forearm|긴엄지벌림근(장무지외전근)|Abductor pollicis longus|엄지를 벌린다. 손목건초염이 생기는 힘줄이다.
+extensor pollicis brevis|fo_epb|forearm|짧은엄지폄근(단무지신근)|Extensor pollicis brevis|엄지 첫마디를 편다.
+extensor pollicis longus|fo_epl|forearm|긴엄지폄근(장무지신근)|Extensor pollicis longus|엄지 끝마디를 편다.
+extensor indicis|fo_ei|forearm|집게폄근(시지신근)|Extensor indicis|검지만 따로 편다.
+@mother
+abductor pollicis brevis|mo_apb|mother|짧은엄지벌림근(단무지외전근)|Abductor pollicis brevis|손목터널증후군이 심하면 이 근육이 마른다.
+opponens pollicis|mo_op|mother|엄지맞섬근(무지대립근)|Opponens pollicis|엄지를 다른 손가락과 맞댄다.
+flexor pollicis brevis|mo_fpb|mother|짧은엄지굽힘근(단무지굴근)|Flexor pollicis brevis|엄지 첫마디를 굽힌다.
+adductor pollicis|mo_ap|mother|엄지모음근(무지내전근)|Adductor pollicis|엄지를 검지에 붙인다. 종이를 집을 때 쓴다.
+digiti minimi.* of hand|mo_hyp|mother|새끼두덩근(소지구근)|Hypothenar muscles|새끼손가락을 벌리고 굽히고 맞댄다.
+lumbrical.* of hand|mo_lum|mother|손 벌레근(손 충양근)|Lumbricals of hand|손가락 첫마디는 굽히고 나머지는 편다.
+interossei of hand|mo_int|mother|손 뼈사이근(손 골간근)|Interossei of hand|손가락을 벌리고 모은다.
+abductor hallucis|mo_abh|mother|엄지벌림근(무지외전근)|Abductor hallucis|발 안쪽 아치를 받친다.
+flexor digitorum brevis|mo_fdb|mother|짧은발가락굽힘근(단지굴근)|Flexor digitorum brevis|발바닥 가운데에서 발가락을 굽힌다.
+flexor accessorius|mo_qp|mother|발바닥네모근(족저방형근)|Quadratus plantae|긴 굽힘힘줄의 방향을 잡아 준다.
+hallucis brevis|mo_fhb|mother|짧은엄지발가락 근육|Short muscles of big toe|엄지발가락을 굽히고 편다.
+adductor hallucis|mo_adh|mother|엄지발가락모음근(발 무지내전근)|Adductor hallucis|앞쪽 발 아치를 받친다.
+extensor digitorum brevis|mo_edb|mother|짧은발가락폄근(단지신근)|Extensor digitorum brevis|발등에서 발가락을 편다.
+digiti minimi.* of foot|mo_fm|mother|새끼발가락 근육|Small toe muscles|발 바깥쪽을 받친다.
+lumbrical of foot|mo_lf|mother|발 벌레근(발 충양근)|Lumbricals of foot|발가락 첫마디를 굽힌다.
+interosse.* of foot|mo_if|mother|발 뼈사이근(발 골간근)|Interossei of foot|발가락을 벌리고 모은다.
+@pelvic
+external anal|pl_eas|pelvic|바깥항문조임근(외항문괄약근)|External anal sphincter|마음대로 조일 수 있는 항문 근육이다.
+puborectalis|pl_pr|pelvic|두덩곧창자근(치골직장근)|Puborectalis|곧창자를 앞으로 당겨 꺾어 변을 참게 한다.
+pubococcygeus|pl_pc|pelvic|두덩꼬리근(치골미골근)|Pubococcygeus|케겔 운동으로 단련하는 근육이다.
+iliococcygeus|pl_ic|pelvic|엉덩꼬리근(장골미골근)|Iliococcygeus|골반 장기를 떠받치는 넓은 판이다.
+coccygeus|pl_co|pelvic|꼬리근(미골근)|Coccygeus|골반바닥의 뒤쪽을 이룬다.
+@glute
+piriformis|gl_pi|glu_deep|궁둥구멍근(이상근)|Piriformis|바로 아래로 궁둥신경이 지난다. 이 신경을 누르면 다리가 저리다.
+obturator internus|gl_oi|glu_deep|속폐쇄근(내폐쇄근)|Obturator internus|엉덩관절을 바깥으로 돌린다.
+obturator externus|gl_oe|glu_deep|바깥폐쇄근(외폐쇄근)|Obturator externus|엉덩관절을 바깥으로 돌린다.
+gemellus|gl_ge|glu_deep|쌍둥이근(쌍자근)|Gemelli|속폐쇄근의 위아래에 붙은 작은 근육이다.
+quadratus femoris|gl_qf|glu_deep|넙다리네모근(대퇴방형근)|Quadratus femoris|엉덩관절을 바깥으로 돌린다.
+@ham
+long head of biceps|hb_l|ham_bf|넙다리두갈래근 긴갈래(대퇴이두 장두)|Long head of biceps femoris|궁둥뼈에서 시작한다. 달리다 잘 찢어진다.
+short head of biceps|hb_s|ham_bf|넙다리두갈래근 짧은갈래(대퇴이두 단두)|Short head of biceps femoris|넙다리뼈에서 시작해 무릎만 굽힌다.
+@calf
+medial head|ca_m|calf_ga|장딴지근 안쪽갈래(비복근 내측두)|Medial head of gastrocnemius|테니스를 치다 잘 찢어지는 곳이다.
+lateral head|ca_l|calf_ga|장딴지근 가쪽갈래(비복근 외측두)|Lateral head of gastrocnemius|안쪽보다 작다.
+plantaris|ca_pl|calf_ga|장딴지빗근(족저근)|Plantaris|힘줄이 아주 길고 가늘다.
+popliteus|ca_po|calf_deep|오금근(슬와근)|Popliteus|편 무릎의 잠금을 푼다.
+tibialis posterior|ca_tp|calf_deep|뒤정강근(후경골근)|Tibialis posterior|발 아치를 받친다. 약해지면 평발이 된다.
+flexor hallucis longus|ca_fh|calf_deep|긴엄지발가락굽힘근(발 장무지굴근)|Flexor hallucis longus|걸을 때 엄지발가락으로 땅을 민다.
+flexor digitorum longus|ca_fd|calf_deep|긴발가락굽힘근(장지굴근)|Flexor digitorum longus|발가락을 굽힌다.
+@shin
+extensor hallucis|sh_eh|shin_ext|긴엄지발가락폄근(발 장무지신근)|Extensor hallucis longus|엄지발가락을 젖힌다. 허리 5번 신경을 검사할 때 본다.
+extensor digitorum|sh_ed|shin_ext|긴발가락폄근(장지신근)|Extensor digitorum longus|발가락을 젖힌다.
+tertius|sh_ft|shin_ext|셋째종아리근(제3비골근)|Fibularis tertius|발목을 젖히며 바깥으로 든다.
+fibularis longus|sh_fl|shin_fib|긴종아리근(장비골근)|Fibularis longus|발바닥을 가로질러 아치를 받친다.
+fibularis brevis|sh_fb|shin_fib|짧은종아리근(단비골근)|Fibularis brevis|발목을 바깥으로 든다. 삐었을 때 함께 다친다.

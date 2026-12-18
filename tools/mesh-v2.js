@@ -82,4 +82,29 @@ class Builder {
     console.log(path.basename(file), 'parts', groups.length, 'tris', tris, 'MB', (bin.length * 4 / 3 / 1e6).toFixed(2), '|', groups.map(g => g.id).join(' '));
   }
 }
-module.exports = { Builder, ready: MeshoptSimplifier.ready };
+const CT = { 5120: [Int8Array, 1], 5121: [Uint8Array, 1], 5122: [Int16Array, 2], 5123: [Uint16Array, 2], 5125: [Uint32Array, 4], 5126: [Float32Array, 4] };
+const GET = { 5120: 'getInt8', 5121: 'getUint8', 5122: 'getInt16', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' };
+
+// GLB 를 읽어 메시가 달린 노드마다 {names: [자기 이름, 윗 노드 이름...], pos, idx} 를 돌려준다(이 파일들에는 노드 변환이 없다)
+function readGlb(f) {
+  const b = fs.readFileSync(f); let o = 12, json, bin;
+  while (o < b.length) { const len = b.readUInt32LE(o), type = b.readUInt32LE(o + 4), d = b.subarray(o + 8, o + 8 + len); if (type === 0x4E4F534A) json = JSON.parse(d.toString('utf8')); else if (type === 0x004E4942) bin = d; o += 8 + len; }
+  const dv = new DataView(bin.buffer, bin.byteOffset, bin.byteLength);
+  const acc = i => { const a = json.accessors[i], v = json.bufferViews[a.bufferView], [T, sz] = CT[a.componentType], n = { SCALAR: 1, VEC3: 3 }[a.type];
+    const start = (v.byteOffset || 0) + (a.byteOffset || 0), stride = v.byteStride || sz * n, out = new T(a.count * n);
+    for (let k = 0; k < a.count; k++) for (let c = 0; c < n; c++) out[k * n + c] = dv[GET[a.componentType]](start + k * stride + c * sz, true);
+    return out; };
+  const par = {}; json.nodes.forEach((n, i) => (n.children || []).forEach(c => { par[c] = i; }));
+  const out = [];
+  json.nodes.forEach((node, ni) => { if (node.mesh === undefined) return;
+    if (node.matrix || node.translation || node.rotation || node.scale) throw new Error('node transform in ' + f + ': ' + node.name);
+    const names = []; for (let i = ni; i !== undefined; i = par[i]) names.push(json.nodes[i].name || '');
+    const map = new Map(), pos = [], idx = [];
+    for (const p of json.meshes[node.mesh].primitives) { if (p.mode !== undefined && p.mode !== 4) continue;
+      const P = acc(p.attributes.POSITION), I = p.indices !== undefined ? acc(p.indices) : Uint32Array.from({ length: P.length / 3 }, (_, i) => i), local = new Uint32Array(P.length / 3);
+      for (let i = 0; i < P.length; i += 3) { const key = P[i] + ',' + P[i + 1] + ',' + P[i + 2]; let j = map.get(key); if (j === undefined) { j = pos.length / 3; map.set(key, j); pos.push(P[i], P[i + 1], P[i + 2]); } local[i / 3] = j; }
+      for (let i = 0; i + 2 < I.length; i += 3) { const a = local[I[i]], b2 = local[I[i + 1]], c = local[I[i + 2]]; if (a !== b2 && b2 !== c && a !== c) idx.push(a, b2, c); } }
+    if (idx.length) out.push({ names, pos: new Float32Array(pos), idx: new Uint32Array(idx) }); });
+  return out;
+}
+module.exports = { readGlb, Builder, ready: MeshoptSimplifier.ready };
