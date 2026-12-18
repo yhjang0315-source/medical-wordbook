@@ -265,7 +265,7 @@ footer .row { align-items: center }
     <p>3D 인체 모델(골격, 장기, 근육, 피부): BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. 웹에서 돌릴 수 있도록 형상을 단순화했습니다.</p>
     <p>여성 장기·피부 모델: Browne, Kristen, and Heidi Schlehlein. 3D Reference Organ Set for Female, HuBMAP Human Reference Atlas (https://doi.org/10.48539/HBM637.DWBM.744), Visible Human Project (U.S. National Library of Medicine) 데이터 기반, CC BY 4.0. 형상을 단순화하고 크기를 맞췄습니다.</p>
     <p>남성 모델의 눈도 위 HuBMAP 자료이고, 가운데귀와 속귀는 이 앱에서 직접 만든 단순한 모형입니다.</p>
-    <p>공개 의학 자료: Wikidata(CC0), 한국어 위키백과 각 문서의 앞부분(위키백과 기여자, CC BY-SA 4.0). 항목마다 원래 문서 링크가 있습니다. 가상 병원의 환자는 모두 지어낸 인물이고, 공부용 놀이입니다.</p>
+    <p>공개 의학 자료: Wikidata(CC0), 한국어 위키백과 각 문서의 앞부분(위키백과 기여자, CC BY-SA 4.0). 항목마다 원래 문서 링크가 있습니다. 희귀병: Orphadata Science, Orphanet, © INSERM 1999, CC BY 4.0. 이름과 증상의 일부는 AI가 옮긴 말입니다. 가상 병원의 환자는 모두 지어낸 인물이고, 공부용 놀이입니다.</p>
     <div class="row"><span>학습 기록은 이 브라우저에 저장되고, 로그인하면 계정에도 저장됩니다.</span><span id="reset-slot"></span></div>
   </footer>
 </div>
@@ -2156,7 +2156,7 @@ const LV1 = ['고혈압','당뇨병','이상지질혈증','위염','위식도역
 const LV3 = ['심방세동','심부전','만성폐쇄성폐질환','간경변증','과민성 대장 증후군','만성콩팥병','요로결석','뇌전증','류마티스 관절염',
  '세레콕시브','와파린','아픽사반','히드로클로로티아지드','푸로세미드','니트로글리세린','에제티미브','글리메피리드','시타글립틴','엠파글리플로진','세마글루티드','레보플록사신','수마트립탄','도네페질','알로푸리놀','알렌드로네이트',
  '-plegia','-megaly','-uria','enter(o)-','cyst(o)-','encephal(o)- / cerebr-','angi(o)- / vas-'];
-const LVNAME = { 1: '기초', 2: '표준', 3: '심화' };
+const LVNAME = { 1: '기초', 2: '표준', 3: '심화', 4: '희귀병' };
 
 // "자세히"에서만 보이는 한 단계 더 들어간 설명
 const DEEP = {
@@ -2609,7 +2609,7 @@ const op = { on: false, kind: -1, n: 40, data: null, err: false };
 const OP_ROWS = [['sy', '증상'], ['cu', '원인'], ['dr', '쓰는 약'], ['tr', '치료하는 병'], ['lo', '위치'], ['sp', '진료과']];
 function openBar() {
   const b = (v, on, t, id) => `<button class="chip" data-o="${v}" id="op-${id}" aria-pressed="${on}">${t}</button>`;
-  return `<div class="chips">${b('mine', !op.on, '내 단어장', 'mine')}${b('open', op.on, '공개 의학 자료' + (op.data ? ' ' + op.data.items.length.toLocaleString() : ''), 'open')}</div>${op.on && op.data ? `<div class="chips">${['전체', ...op.data.kinds].map((k, i) => b('k' + (i - 1), op.kind === i - 1, k, 'k' + i)).join('')}</div>` : ''}`;
+  return `<div class="chips">${b('mine', !op.on, '내 단어장', 'mine')}${b('open', op.on === 'open', '공개 의학 자료' + (op.data ? ' ' + op.data.items.length.toLocaleString() : ''), 'open')}${b('rare', op.on === 'rare', '희귀병' + (rare.data ? ' ' + rare.data.items.length.toLocaleString() : ''), 'rare')}</div>${op.on === 'open' && op.data ? `<div class="chips">${['전체', ...op.data.kinds].map((k, i) => b('k' + (i - 1), op.kind === i - 1, k, 'k' + i)).join('')}</div>` : ''}`;
 }
 function loadOpen() {
   if (op.data || op.err === 1) return; op.err = 1; // 1 = 받는 중
@@ -2617,6 +2617,7 @@ function loadOpen() {
     .catch(() => { op.err = true; }).then(() => { if (st.mode === 'dict' && op.on) { $('#op-bar').innerHTML = openBar(); renderOpen(); } });
 }
 function renderOpen() {
+  if (op.on === 'rare') return renderRare();
   const el = $('#list'); if (!op.data) { loadOpen(); el.innerHTML = op.err === true ? '<p class="empty">자료를 받지 못했습니다. 인터넷 연결을 확인하고 공개 의학 자료를 다시 눌러 주세요.</p>' : '<p class="empty">자료를 받고 있습니다.</p>'; return; }
   const q = st.q.trim().toLowerCase(), hit = [];
   for (const it of op.data.items) { if (op.kind >= 0 && it.k !== op.kind) continue; if (!q) { hit.push([0, it]); continue; }
@@ -2627,8 +2628,41 @@ function renderOpen() {
       <p class="op-src">출처: ${it.w ? link('https://ko.wikipedia.org/wiki/' + encodeURIComponent(it.w.replace(/ /g, '_')), '위키백과 “' + esc(it.w) + '”') + ' (CC BY-SA 4.0, 앞부분만 줄임) · ' : ''}${link('https://www.wikidata.org/wiki/' + it.q, '위키데이터')} (CC0)</p></div></details>`).join('') + (hit.length > op.n ? `<button class="btn" data-o="more" id="op-more">더 보기</button>` : '') : '<p class="empty">찾는 항목이 없습니다. 다른 말로 검색해 보세요.</p>')
     + `<p class="op-src">누구나 고칠 수 있는 공개 백과의 자료라 틀린 내용이 있을 수 있습니다. ${op.data.date}에 받았습니다.</p>`;
 }
+/* 희귀병(오르파넷) */
+const rare = { data: null, err: false };
+const RKO = { Antenatal: '태아기', Neonatal: '신생아기', Infancy: '영아기', Childhood: '소아기', Adolescent: '청소년기', Adult: '성인', Elderly: '노년', 'All ages': '모든 나이', 'Autosomal recessive': '상염색체 열성', 'Autosomal dominant': '상염색체 우성', 'X-linked recessive': 'X염색체 열성', 'X-linked dominant': 'X염색체 우성', 'Y-linked': 'Y염색체', 'Multigenic/multifactorial': '여러 유전자와 환경', 'Mitochondrial inheritance': '미토콘드리아(모계)', Oligogenic: '몇 개의 유전자', 'Semi-dominant': '반우성',
+  'Point prevalence': '유병률', 'Prevalence at birth': '출생아 가운데', 'Annual incidence': '한 해 발생률', 'Lifetime Prevalence': '평생 유병률', 'Case(s)': '보고된 환자',
+  '>1 / 1000': '1천 명에 1명 넘음', '6-9 / 10 000': '1만 명에 6~9명', '1-5 / 10 000': '1만 명에 1~5명', '1-9 / 100 000': '10만 명에 1~9명', '1-9 / 1 000 000': '100만 명에 1~9명', '<1 / 1 000 000': '100만 명에 1명 미만' };
+const RFQ = ['언제나', '매우 흔함 (80~99%)', '흔함 (30~79%)', '가끔 (5~29%)', '드묾 (1~4%)'];
+const rKey = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s-]/g, '').normalize('NFC'); // 띄어쓰기, 붙임표, 악센트는 무시
+function loadRare() {
+  if (rare.data || rare.err === 1) return; rare.err = 1; // 1 = 받는 중
+  fetch('rare-diseases.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    for (const it of d.items) { it.f = [it.n, it.e, ...(it.a || [])].filter(Boolean).map(rKey); it.y = (it.s || []).map(l => l.map(h => rKey(`${d.hk[h] || ''}|${d.hp[h]}`)).join('|')); }
+    d.items.sort((a, b) => !a.n - !b.n || (a.n || a.e).localeCompare(b.n || b.e, 'ko')); rare.data = d; rare.err = false; })
+    .catch(() => { rare.err = true; }).then(() => { if (st.mode === 'dict' && op.on === 'rare') { $('#op-bar').innerHTML = openBar(); renderRare(); } });
+}
+// 이름·유전자·번호가 맞는 병이 먼저, 그다음은 쉼표나 빈칸으로 나눈 증상이 모두 있는 병. 흔한 증상일수록 위로 온다
+function rareRank(it, q, ws) {
+  const k = rKey(q); if (!k) return -1; if (it.f.includes(k)) return 0;
+  if ((it.x || []).some(x => x.toLowerCase() === q) || String(it.o) === q || it.m === q || (it.c || '').toLowerCase() === q) return 1;
+  if (it.f.some(f => f.startsWith(k))) return 2; if (it.f.some(f => f.includes(k))) return 3;
+  let sum = 0; for (const w of ws) { const i = it.y.findIndex(l => l.includes(w)); if (i < 0) { sum = -1; break; } sum += i; } if (sum >= 0 && ws.length) return 10 + sum / ws.length;
+  return (it.t || '').toLowerCase().includes(q) ? 20 : -1;
+}
+function renderRare() {
+  const el = $('#list'), d = rare.data; if (!d) { loadRare(); el.innerHTML = rare.err === true ? '<p class="empty">자료를 받지 못했습니다. 인터넷 연결을 확인하고 희귀병을 다시 눌러 주세요.</p>' : '<p class="empty">자료를 받고 있습니다.</p>'; return; }
+  const q = st.q.trim().toLowerCase(), ws = q.includes(',') ? q.split(',').map(rKey).filter(Boolean) : q.split(/\s+/).map(rKey).filter(Boolean), hit = [];
+  for (const it of d.items) { const r = q ? rareRank(it, q, ws) : 0; if (r >= 0) hit.push([r, it]); } hit.sort((a, b) => a[0] - b[0]);
+  const ko = v => RKO[v] || v, link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`, row = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '', pm = (it, x) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`"${it.e}"[Title/Abstract] AND ${x}[pt]`);
+  el.innerHTML = '<p class="op-src">병 이름, 유전자, 증상으로 찾습니다. 증상을 쉼표로 이으면 모두 있는 병이 나옵니다. 예: 발작, 저나트륨혈증</p>' + (hit.length ? `<p class="op-n">${hit.length.toLocaleString()}개</p>` + hit.slice(0, op.n).map(([, it]) => `<details class="entry"${hit.length === 1 ? ' open' : ''}><summary><span class="k">${esc(it.n || it.e)}</span>${it.n ? `<span class="e">${esc(it.e)}</span>` : ''}<span class="c">${it.p ? ko(d.pk[it.p[1]]) : '희귀병'}</span></summary><div class="body">
+      ${it.t ? `<p class="def" lang="en">${esc(it.t)}</p>` : ''}<dl>${row('다른 이름', esc((it.a || []).join(', ')))}${row('시작하는 나이', (it.g || []).map(v => ko(d.age[v])).join(', '))}${row('유전 방식', (it.h || []).map(v => ko(d.inh[v])).join(', '))}${row(it.p ? ko(d.pt[it.p[0]]) : '', it.p ? ko(d.pk[it.p[1]]) : '')}${row('관련 유전자', esc((it.x || []).join(', ')))}${(it.s || []).map((l, i) => row('증상: ' + RFQ[i], l.map(h => { const t = esc(d.hk[h] || d.hp[h]); return `<button class="op-x" data-o="q" data-q="${t}">${t}</button>`; }).join(', '))).join('')}${row('분류 번호', [it.c && 'ICD-10 ' + esc(it.c), it.m && 'OMIM ' + esc(it.m), 'ORPHA ' + it.o].filter(Boolean).join(' · '))}</dl>
+      <p>논문 찾기: ${link(pm(it, 'Review'), '종설')} · ${link(pm(it, 'Case Reports'), '증례 보고')}</p>
+      <p class="op-src">출처: ${link('https://www.orpha.net/en/disease/detail/' + it.o, '오르파넷')}${it.w ? ' · ' + link('https://ko.wikipedia.org/wiki/' + encodeURIComponent(it.w.replace(/ /g, '_')), '위키백과 “' + esc(it.w) + '”') : ''}</p></div></details>`).join('') + (hit.length > op.n ? `<button class="btn" data-o="more" id="op-more">더 보기</button>` : '') : '<p class="empty">찾는 병이 없습니다. 영어 이름이나 더 짧은 증상으로 검색해 보세요.</p>')
+    + `<p class="op-src">Orphadata Science: Free access data from Orphanet. © INSERM 1999. ${link('https://sciences.orphadata.com/', 'sciences.orphadata.com')}, ${esc(d.version)}판, ${link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. 항목을 줄이고 이름과 증상의 일부를 AI가 한국어로 옮겼습니다. 옮긴 결과가 원래 자료와 다를 수 있고, 그 책임은 오르파넷에 없습니다.</p>`;
+}
 document.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; const v = b.dataset.o;
-  if (v === 'more') { op.n += 60; return renderOpen(); } if (v === 'q') { st.q = b.dataset.q; op.kind = -1; } else if (v === 'mine' || v === 'open') { op.on = v === 'open'; if (op.err === true) op.err = false; } else op.kind = +v.slice(1);
+  if (v === 'more') { op.n += 60; return renderOpen(); } if (v === 'q') { st.q = b.dataset.q; op.kind = -1; } else if (v === 'mine' || v === 'open' || v === 'rare') { op.on = v === 'mine' ? false : v; if (op.err === true) op.err = false; if (rare.err === true) rare.err = false; } else op.kind = +v.slice(1);
   op.n = 40; renderChrome(); renderDict(); if (v === 'q') scrollTo({ top: $('#search').getBoundingClientRect().top + scrollY - 12 }); const f = document.getElementById(b.id); if (f && b.id) f.focus(); });
 /*</open>*/
 /* ---------- 사전 ---------- */
@@ -3637,6 +3671,103 @@ ect: { wt: 55, ask: { abd: '네, 배 전체로 퍼졌어요.', radi: '오른쪽 
   viva: [['안정된 환자의 hCG가 1,200이고 초음파에 아무것도 없으면?', '위치 미상 임신입니다. 48시간 뒤 hCG를 다시 재고 초음파를 반복합니다.'], ['수술 뒤 hCG를 계속 재는 까닭은?', '난관을 남긴 수술에서는 영양막 조직이 남을 수 있기 때문입니다.']], ref: [['ACOG 진료지침 193호 난관 임신', 'https://doi.org/10.1097/AOG.0000000000002560']] }
 };
 
+/* 희귀병 환자. 실제 환자가 아니라, 지침과 종설에 적힌 전형적인 소견으로 지어낸 사람이다 */
+P_EX.dtr = ['깊은힘줄반사', { do: '양쪽 무릎과 발목 반사가 같고 정상입니다.' }]; C_REG.dtr = P_EX.dtr; C_ONE.push('dtr');
+P_ASK.unshift(['swal', '', '삼키기와 목소리', /삼키|삼킬|사레|침을|목소리|쉰/, '삼키는 데 문제없어요.'], ['crav', '', '짠 음식이 당기는지', /짠\s*(게|것|음식)|소금|당기는\s*음식/, '특별히 당기는 건 없어요.']);
+P_TEST.push(['pbg', '소변 포르포빌리노겐(PBG)', 8, [['PBG/크레아티닌', '0.8 mg/g', '2.0 이하']], '', 'porphobilinogen 포르피린 ala'], ['smear', '말초혈액 도말', 6, '적혈구와 혈소판의 모양과 수가 정상입니다.', '', 'peripheral blood smear pbs 조각적혈구'],
+  ['hem', '용혈 검사(LDH·합토글로빈·망상적혈구)', 8, [['LDH', '180 U/L', '120~250'], ['합토글로빈', '110 mg/dL', '30~200'], ['망상적혈구', '1.2%', '0.5~2.5'], ['간접 빌리루빈', '0.4 mg/dL', '0.8 이하']], '', 'haptoglobin reticulocyte 쿰스'], ['ts13', 'ADAMTS13 활성도', 4, '활성도 85%로 정상입니다.', '', 'adamts-13'],
+  ['c4', '보체 C4', 8, [['C4', '24 mg/dL', '10~40']], '', 'complement'], ['c1f', 'C1 억제제 농도와 기능', 8, [['C1 억제제 농도', '28 mg/dL', '21~39'], ['C1 억제제 기능', '96%', '68% 이상']], '', 'c1 inhibitor esterase'],
+  ['cort', '코르티솔과 ACTH', 8, [['코르티솔', '18 μg/dL', '5~25'], ['ACTH', '32 pg/mL', '7~63']], '', 'cortisol 부신'], ['meta', '혈장 유리 메타네프린', 8, [['메타네프린', '0.2 nmol/L', '0.5 미만'], ['노르메타네프린', '0.5 nmol/L', '0.9 미만']], '', 'metanephrine 카테콜아민'],
+  ['fvc', '강제폐활량과 호흡근 힘', 3, [['FVC', '62 mL/kg', '약 60~70'], ['최대 흡기압', '−90 cmH₂O', '−60보다 큰 힘'], ['최대 호기압', '110 cmH₂O', '80 이상']], '', 'forced vital capacity nif mip mep 폐활량'], ['mris', '척추 MRI', 20, '척수가 눌리거나 밝게 변한 곳이 없습니다.', '', 'spine mri'], ['ncs', '신경전도검사', 15, '운동신경과 감각신경의 전도가 정상입니다.', '', 'nerve conduction emg 근전도']);
+P_RX.push(['hemi', '헤민', 'hemin panhematin 헴 heme', 'mg', '정맥', 100, 350, ''], ['d10', '10% 포도당 수액 지속 주입', 'dextrose glucose 탄수화물', 'mL/시간', '정맥', 100, 150, ''], ['cagl', '글루콘산칼슘', 'calcium gluconate 칼슘', 'g', '정맥', 1, 2, ''], ['phet', '페니토인', 'phenytoin 항경련제', 'mg', '정맥', 900, 1500, ''],
+  ['capl', '카플라시주맙', 'caplacizumab cablivi', 'mg', '정맥', 10, 11, ''], ['plt', '혈소판 수혈', 'platelet transfusion', '단위', '정맥', 1, 10, ''], ['ffp', '신선동결혈장', 'ffp plasma 혈장 수혈', '단위', '정맥', 2, 6, ''],
+  ['icat', '이카티반트', 'icatibant firazyr 브라디키닌', 'mg', '피하', 30, 30, ''], ['c1in', 'C1 억제제 농축액', 'c1 inhibitor berinert', '단위', '정맥', 1000, 2000, ''], ['phen', '펜톨라민', 'phentolamine 알파차단제', 'mg', '정맥', 2, 5, ''],
+  ['doxa', '독사조신', 'doxazosin 알파차단제', 'mg', '먹기', 1, 2, ''], ['ivig', '면역글로불린', 'ivig immunoglobulin', 'g', '정맥', 20, 40, ''], ['gaba', '가바펜틴', 'gabapentin 신경통', 'mg', '먹기', 100, 300, '']);
+P_DO.push(['pex', '혈장교환술', 'plasma exchange plasmapheresis tpe', '시술', ''], ['airw', '기도 확보 준비(마취과·이비인후과 호출)', 'airway 삽관 준비 기관절개', '조치', '']);
+P_DX.push(...`급성 간헐 포르피린증|급성 간헐성 포르피린증|급성 간헐성 포르피리아|포르피린증|급성 포르피린증|포르피리아|AIP|acute intermittent porphyria|porphyria
+혈전혈소판감소자색반병|혈전성 혈소판감소성 자반증|혈전성 혈소판 감소성 자반병|TTP|thrombotic thrombocytopenic purpura
+유전혈관부종|유전성 혈관부종|HAE|hereditary angioedema
+갈색세포종|갈색세포종 위기|부신경절종|pheochromocytoma
+길랭-바레 증후군|길랑-바레 증후군|길랭바레|길랑바레|GBS|AIDP|Guillain-Barre syndrome
+용혈요독증후군|HUS|비정형 용혈요독증후군|aHUS
+파종혈관내응고|파종성 혈관내응고|DIC
+면역혈소판감소증|면역성 혈소판감소증|특발성 혈소판감소성 자반증|ITP
+중증근무력증|근무력증 위기|MG|myasthenia gravis
+횡단척수염|급성 횡단척수염|transverse myelitis
+척수 압박|척수압박증후군|cord compression
+보툴리눔독소증|보툴리즘|botulism
+이형 포르피린증|다양 포르피린증|variegate porphyria
+유전 코프로포르피린증|유전성 코프로포르피린증|hereditary coproporphyria
+납중독|lead poisoning
+고혈압 응급증|고혈압성 응급|고혈압 위기|악성 고혈압
+저칼륨혈증 마비|주기성 마비|저칼륨성 주기성 마비`.split('\n').map(x => x.split('|')));
+P_DX.find(r => r[0] === '부신 위기').push('애디슨병', '애디슨 위기', '일차성 부신부전', 'addison', 'adrenal crisis');
+const RTX = () => ({ good: [], ok: [], bad: {} });
+CASES.push(
+{ id: 'por', pro: 1, lv: 4, dx: '급성 간헐 포르피린증', word: null, name: '민채린', age: 27, sex: 'f', hair: 'dark', cc: '배가 사흘째 너무 아픈데 병원마다 이상이 없대요.', v: [122, 158, 98, 20, 37, 98, 9], drift: { hr: .12, bps: .1 }, key: 'hemi', good: [92, 132, 82, 17, 36.9, 98, 3],
+  ask: { '*onset': '사흘 전부터요. 점점 심해졌어요.', '*site': '딱 한 곳이 아니라 배 전체요. 허리랑 허벅지도 아파요.', char: '쥐어짜듯 계속 아파요.', worse: '뭘 해도 안 나아져요.', event: '2주 전부터 굶다시피 다이어트를 했어요.', '*gi': '계속 토하고 사흘째 변을 못 봤어요.', '*neuro': '팔에 힘이 없어서 머리 감기가 힘들어요. 밤에 헛것도 보였어요.', '*pmh': '작년에도 이렇게 아파서 입원했는데 신경성이라고 했어요.', '*drug': '3주 전부터 피임약을 먹어요.', '*alg': '없어요.', '*fam': '이모가 젊을 때 이런 복통으로 여러 번 입원하셨어요.', lmp: '다음 주가 예정일이에요.' },
+  ex: { '*navel.touch|epi.touch|rlq.touch|llq.touch|supra.touch': '아프다고 하는 정도에 비해 배가 부드럽습니다. 반발통과 근육 방어가 없습니다.', 'navel.listen|epi.listen|rlq.listen|llq.listen': '장음이 줄었습니다.', '*nex.look': '양쪽 어깨를 들어 올리는 힘이 4단계로 약합니다. 얼굴과 말은 정상입니다.', 'dtr.do': '양쪽 이두근과 무릎 반사가 약해졌습니다.', 'skin.look|arm.look': '물집이나 햇빛 자국이 없습니다.' }, t: {}, need: [], ok: [], tx: RTX(), teach: '' },
+{ id: 'ttp', pro: 1, lv: 4, dx: '혈전혈소판감소자색반병', word: null, name: '하윤정', age: 38, sex: 'f', hair: 'dark', cc: '멍이 자꾸 들고 머리가 멍해요.', v: [112, 126, 74, 20, 37.9, 97, 3], drift: { hr: .2, bps: -.15 }, key: 'pex', good: [90, 118, 72, 17, 37.1, 98, 1], pale: .8,
+  ask: { '*onset': '나흘 전부터 피곤하고 멍이 들었어요.', site: '머리가 전체적으로 무거워요.', event: '특별한 일은 없었어요.', fever: '미열이 있었어요.', '*gi': '속이 메스꺼워요. 설사는 없었어요.', '*uro': '소변이 콜라색이에요.', '*neuro': '아침에 30분쯤 말이 안 나왔다가 풀렸어요.', '*pmh': '없어요. 큰 병을 앓은 적이 없어요.', '*drug': '먹는 약은 없어요.', '*alg': '없어요.', lmp: '이번 생리가 유난히 많았어요.' },
+  ex: { '*skin.look|leg.look|arm.look': '양쪽 정강이에 눌러도 사라지지 않는 점상 출혈이 많고 팔에 멍이 있습니다.', 'head.look': '얼굴이 창백하고 흰자위가 약간 노랗습니다.', '*gcs.do|nex.look': 'E4 V4 M6, 14점입니다. 날짜를 틀리게 말합니다. 지금 한쪽 마비는 없습니다.', 'luq.touch': '비장이 만져지지 않습니다.' }, t: {}, need: [], ok: [], tx: RTX(), teach: '' },
+{ id: 'hae', pro: 1, lv: 4, dx: '유전혈관부종', word: null, name: '전도윤', age: 24, sex: 'm', hair: 'brown', cc: '입술이랑 목이 붓고 목소리가 이상해요.', v: [104, 134, 82, 22, 36.7, 96, 2], drift: { sp: -.45, hr: .3 }, key: 'icat|c1in', good: [84, 124, 76, 16, 36.6, 98, 1],
+  ask: { '*onset': '다섯 시간 전부터 천천히 부었어요.', '*site': '입술에서 시작해서 지금은 목 안이 꽉 찬 느낌이에요.', char: '당기고 답답해요. 가렵지는 않아요.', '*event': '오늘 아침에 사랑니를 뽑았어요.', resp: '숨이 조금 답답해요.', '*gi': '지금은 괜찮은데, 몇 달에 한 번씩 이유 없이 배가 심하게 아프고 토해요.', '*pmh': '고등학생 때부터 손발이 가끔 부었다가 사흘쯤이면 빠져요.', '*drug': '없어요. 혈압약도 안 먹어요. 아까 알레르기약을 먹었는데 그대로예요.', '*alg': '없다고 들었어요.', '*fam': '아버지가 목이 부어서 돌아가셨어요.' },
+  ex: { '*throat.do': '목젖과 물렁입천장이 물을 머금은 듯 부었습니다. 목소리가 쉬고 침을 삼키기 힘들어합니다.', '*skin.look': '두드러기와 붉은 기가 없습니다.', 'head.look': '윗입술과 왼쪽 뺨이 부었습니다.', 'head.touch': '부은 곳은 눌러도 들어가지 않고 뜨겁지 않습니다.', '*lungR.listen|lungL.listen|back.listen': '쌕쌕거림이 없습니다.' }, t: {}, need: [], ok: [], tx: RTX(), teach: '' },
+{ id: 'add', pro: 1, lv: 4, dx: '부신 위기', word: null, name: '송재헌', age: 41, sex: 'm', hair: 'dark', cc: '계속 토하고 일어나면 쓰러질 것 같아요.', v: [118, 80, 48, 22, 38.1, 97, 4], drift: { hr: .25, bps: -.25 }, key: 'hydc|dexa', good: [90, 112, 68, 17, 37.1, 98, 1],
+  ask: { '*onset': '토한 건 이틀 전부터예요. 기운이 없는 건 몇 달 됐어요.', site: '배 전체가 은근히 아파요.', event: '그저께부터 장염기가 있었어요.', fever: '어제부터 열이 나요.', '*gi': '열 번 넘게 토했어요. 묽은 변도 봤어요.', '*neuro': '일어나면 눈앞이 캄캄해요.', '*pmh': '갑상선 기능이 떨어졌다고 들었어요.', '*drug': '2주 전부터 갑상선 호르몬 약을 먹어요. 스테로이드는 쓴 적 없어요.', '*alg': '없어요.', fam: '누나가 제1형 당뇨예요.' },
+  ex: { '*skin.look|arm.look': '햇빛을 안 본 곳까지 피부가 검고, 손금과 팔꿈치가 특히 짙습니다.', '*throat.do': '잇몸과 볼 안쪽에 검은 얼룩이 있습니다. 점막이 말랐습니다.', '*ortho.do': '일으켜 앉히자 수축기 혈압이 20 mmHg 더 떨어져 다시 눕혔습니다.', 'navel.touch|epi.touch|rlq.touch|supra.touch': '전체가 조금 아프지만 부드럽고 반발통이 없습니다.', 'arm.touch': '손이 차고 맥박이 약합니다.' }, t: {}, need: [], ok: [], tx: RTX(), teach: '' },
+{ id: 'pheo', pro: 1, lv: 4, dx: '갈색세포종', word: null, name: '권도현', age: 44, sex: 'm', hair: 'dark', cc: '머리가 터질 것 같고 심장이 미친 듯이 뛰어요.', v: [128, 236, 130, 22, 37.4, 97, 8], drift: { hr: .15, bps: .15 }, key: 'phen|nica', good: [94, 148, 88, 17, 37, 98, 3], pale: .8,
+  ask: { '*onset': '한 시간 전에 갑자기요.', site: '머리 전체요.', '*char': '쿵쿵 울려요. 식은땀이 나고 얼굴이 하얘진대요.', '*event': '동네 의원에서 속이 메스껍다고 맥페란 주사를 맞고 바로 시작됐어요.', '*pmh': '반년 전부터 이런 발작이 한 달에 서너 번 있어요. 20분쯤이면 가라앉아요. 혈압도 높대요.', '*drug': '혈압약을 세 가지 먹는데도 안 떨어져요.', '*alg': '없어요.', '*fam': '어머니가 갑상선 수질암으로 수술하셨어요.', neuro: '힘이 빠지거나 말이 어눌하지는 않아요.', soc: '술은 거의 안 마시고 담배도 안 피워요.' },
+  ex: { '*skin.look|head.look': '얼굴이 창백하고 온몸이 땀에 젖었습니다.', '*heart.listen': '빠르고 규칙적입니다. 잡음은 없습니다.', '*nex.look|nihss.do': '신경학적 이상이 없습니다.', 'arm.touch': '손이 차고 가늘게 떨립니다.', 'ortho.do': '일어서면 수축기 혈압이 34 mmHg 떨어집니다.', 'thyroid.do': '덩어리가 만져지지 않습니다.' }, t: {}, need: [], ok: [], tx: RTX(), teach: '' },
+{ id: 'gbs', pro: 1, lv: 4, dx: '길랭-바레 증후군', word: null, name: '문태호', age: 52, sex: 'm', hair: 'gray', cc: '다리에 힘이 없어서 못 걷겠어요.', v: [108, 154, 92, 26, 36.7, 95, 5], drift: { sp: -.18, hr: .15 }, key: 'ivig|pex', good: [92, 138, 82, 19, 36.7, 97, 3],
+  ask: { '*onset': '닷새 전에 발끝이 저리더니 다음 날부터 힘이 빠졌어요.', '*site': '발에서 시작해서 허벅지, 어제부터는 팔까지 올라왔어요.', char: '허리와 다리가 욱신거려요.', event: '그냥 평소처럼 지냈어요.', fever: '지금은 열이 없어요.', '*gi': '2주 전에 설사를 닷새 했어요. 지금은 괜찮아요.', resp: '말을 길게 하면 숨이 차요.', '*neuro': '양쪽이 똑같이 힘이 없어요. 오늘은 물 마실 때 사레가 들려요.', '*uro': '소변은 볼 수 있어요.', pmh: '건강했어요.', '*drug': '없어요.', '*alg': '없어요.' },
+  ex: { '*nex.look': '다리 힘은 양쪽 2단계, 팔은 양쪽 4단계입니다. 양쪽 눈을 꽉 감지 못합니다.', '*dtr.do': '양쪽 무릎과 발목 반사가 없습니다. 바빈스키 징후도 없습니다.', 'leg.touch': '발등의 감각이 조금 둔합니다. 허리 아래로 뚜렷한 감각 경계는 없습니다.', '*lungR.look|lungL.look|lungR.listen|lungL.listen|back.listen': '숨소리는 깨끗하지만 얕고 빠릅니다. 한 번에 열다섯까지밖에 세지 못합니다.', 'neck.look|neck.touch': '베개에서 머리를 들기 힘들어합니다.', 'dre.do': '항문 조임이 정상입니다.' }, t: {}, need: [], ok: [], tx: RTX(), teach: '' }
+);
+Object.assign(PRO, {
+por: { wt: 52, ask: { naus: '하루에 대여섯 번 토해요.', abd: '배 전체가 쥐어짜듯 아파요.', stool: '사흘째 못 봤어요. 가스는 나와요.', ucol: '색이 붉은 갈색이에요. 컵에 받아 두면 더 짙어져요.', weak: '양쪽 어깨에 힘이 없어요.', seiz: '경련한 적은 없어요.', prev: '작년에 두 번이요. 한 번은 맹장인 줄 알고 수술했는데 멀쩡했대요.', surg: '작년에 맹장 수술을 했어요.', meal: '거의 안 먹어요. 탄수화물을 끊었어요.', appet: '다이어트 때문에 거의 굶었어요.', wt: '2주에 4kg 빠졌어요.', preg: '피임약을 먹고 있고, 임신은 아닐 거예요.', drin: '지난주에 친구들과 소주를 마셨어요.', stre: '잠을 통 못 자고 예민해요.', rash: '햇빛에 물집이 생긴 적은 없어요.', palp: '심장이 빨리 뛰어요.', ice: '아무도 안 믿어 줘서 속상해요.' }, q: ['ucol', 'stool', 'prev', 'meal'],
+  t: { pbg: [['PBG/크레아티닌', '68 mg/g', '2.0 이하', 1]], chem: [['AST / ALT', '46 / 52 U/L', '40 이하', 1], ['총 빌리루빈', '0.8 mg/dL', '1.2 이하'], ['BUN', '19 mg/dL', '8~20'], ['크레아티닌', '0.7 mg/dL', '약 0.5~1.3'], ['나트륨', '124 mEq/L', '135~145', 1], ['칼륨', '3.6 mEq/L', '3.5~5.0']], ua: '소변이 적갈색입니다. 잠혈 음성, 적혈구 0~2/HPF, 백혈구 음성, 케톤 2+입니다.', mg: [['칼슘', '9.0 mg/dL', '8.6~10.2'], ['인', '3.0 mg/dL', '2.5~4.5'], ['마그네슘', '1.5 mg/dL', '1.7~2.4', 1]], cta: '장에 변과 가스가 차 있을 뿐 막힌 곳, 염증, 액체가 없습니다. 막창자꼬리는 절제됐습니다.', us: '간, 쓸개, 콩팥에 이상이 없습니다. 막창자꼬리는 절제됐습니다.', axr: '장이 조금 늘어났지만 막힌 소견은 없습니다.', ecg: '동성 빈맥 분당 122회입니다. ST 변화가 없습니다.' }, need: ['pbg', 'chem', 'ua', 'preg|bhcg'], ok: ['cta', 'us', 'axr', 'lip', 'lac', 'mg', 'crp', 'abga', 'tvus', 'tox', 'preg', 'bhcg'],
+  dx: ['급성 간헐 포르피린증'], ddx: [['충수염', '작년에 절제했고 배가 부드럽습니다.'], ['장폐색', '가스가 나오고 CT에 막힌 곳이 없습니다.'], ['급성 췌장염', '리파아제가 정상입니다.'], ['자궁외임신', '임신 반응이 음성입니다.'], ['이형 포르피린증|유전 코프로포르피린증', '소변 PBG가 똑같이 오르고 피부 증상이 없을 수도 있습니다. 급성기 치료는 같고, 혈장과 대변의 포르피린, 유전자 검사로 구별합니다.'], ['납중독', '복통, 변비, 신경병증이 비슷합니다. 노출력과 혈중 납으로 구별합니다.'], ['길랭-바레 증후군', '근력 약화가 비슷하지만 심한 복통과 짙은 소변을 설명하지 못합니다.'], ['과민성 대장 증후군', '저나트륨혈증과 근력 약화를 설명하지 못합니다.'], ['당뇨병케톤산증', '혈당이 정상입니다.']],
+  rx: [['헤민', [['hemi', 150, 210]]], ['아편유사제로 충분한 진통', ['morp', 'fent']], ['생리식염수로 탈수 교정 (나트륨을 자주 재면서)', [['ns', 500, 1500]]]], rxok: ['d10', 'd50', 'onda', 'meto', 'apap', 'metp', 'labe', 'mgso', 'lora', 'mon'], bad: { npo: '금식은 발작의 유발 인자입니다. 먹지 못하면 포도당을 정맥으로 주어 열량을 채웁니다.', phet: '페니토인은 간의 헴 소모를 늘려 발작을 악화시킵니다. 경련에는 벤조디아제핀이나 레베티라세탐을 씁니다.', surg: '배가 부드럽고 영상이 정상입니다. 불필요한 수술이고, 일부 마취제(바르비투르산)는 발작을 악화시킵니다.', home: '저나트륨혈증과 근력 약화가 있어 호흡 마비로 이어질 수 있습니다.' }, go: ['adm', 'icu'],
+  sc: [['소변 PBG', '크레아티닌 1g당 68mg으로 정상 상한(2mg)의 34배입니다. 증상이 있으면서 10배를 넘으면 급성 발작으로 봅니다.'], ['중증 신호', '나트륨 124 mEq/L, 근력 약화, 환시가 있습니다. 포도당만으로 버티지 말고 헤민을 바로 씁니다.']], why: ['아파하는 정도에 비해 배가 부드럽고 영상이 정상입니다.', '복통, 자율신경 증상(빈맥, 고혈압, 변비), 근력 약화, 정신 증상이 함께 있습니다.', '금식, 음주, 피임약은 잘 알려진 유발 인자입니다.', '소변이 짙지만 적혈구와 잠혈이 없습니다.'],
+  plan: ['헤민 3~4 mg/kg을 하루 한 번, 보통 4일 동안 굵은 정맥으로 줍니다.', '헤민이 오기 전이나 가벼운 발작에는 포도당을 줍니다. 묽은 포도당 수액만 많이 주면 저나트륨혈증이 나빠집니다.', '나트륨은 몇 시간마다 재고 하루 8 mEq/L를 넘겨 올리지 않습니다. 생리식염수로 오르지 않으면 항이뇨호르몬 과다를 생각해 수분을 제한하고, 경련이나 의식 저하가 있으면 3% 식염수를 씁니다.', '바르비투르산, 페니토인, 카바마제핀, 설폰아마이드, 프로게스틴을 피하고, 모든 약을 포르피린증 약물 목록에서 확인합니다.', '피임약과 금식을 중단합니다. 1년에 4번 이상 발작하면 예방적 헤민이나 기보시란을 고려합니다.', '환자에게 유전자 검사(HMBS, CPOX, PPOX)를 해서 유형을 확정하고, 변이가 나오면 가족도 검사합니다.'],
+  viva: [['소변 PBG는 언제 받아야 합니까?', '발작 중에, 헤민을 주기 전에 받습니다. 빛을 가려 보냅니다. 발작이 가라앉으면 수치가 떨어져 놓칠 수 있습니다.'], ['왜 저나트륨혈증이 생깁니까?', '구토로 잃는 데다 시상하부가 자극되어 항이뇨호르몬이 부적절하게 나오기 때문입니다.'], ['유전자가 있으면 모두 발작합니까?', '아닙니다. 상염색체 우성이지만 침투도가 낮아 대부분은 평생 증상이 없습니다.']], ref: [['AGA 급성 간 포르피린증 진료 권고 2023', 'https://doi.org/10.1053/j.gastro.2022.11.034'], ['GeneReviews: Acute Intermittent Porphyria', 'https://www.ncbi.nlm.nih.gov/books/NBK1193/']] },
+ttp: { wt: 58, ask: { ha: '머리가 무겁고 멍해요.', spch: '아침에 말이 안 나왔는데 30분 만에 괜찮아졌어요.', weak: '지금은 힘이 다 들어가요.', blee: '양치할 때 잇몸에서 피가 나요.', rash: '다리에 빨간 점이 많이 생겼어요.', ucol: '콜라색이에요.', stool: '설사는 없었어요. 피도 안 났어요.', naus: '조금 메스꺼워요.', jaun: '눈이 좀 노랗다는 말을 들었어요.', tired: '계단 한 층도 힘들어요.', preg: '임신은 아니에요.', anti: '안 먹어요.', surg: '수술이나 이식을 받은 적 없어요.', wt: '그대로예요.', cp: '가슴은 안 아파요.', seiz: '경련은 없었어요.', meal: '덜 익힌 고기는 안 먹었어요.', ice: '백혈병일까 봐 무서워요.' }, q: ['blee', 'stool', 'spch', 'preg'],
+  t: { cbc: [['백혈구', '9,800 /μL', '4,000~10,000'], ['혈색소', '7.6 g/dL', '12~16', 1], ['MCV', '88 fL', '80~100'], ['혈소판', '1.1만 /μL', '15만~45만', 1]], smear: '조각적혈구가 시야마다 4~5개 보입니다. 혈소판이 거의 없습니다. 모세포는 없습니다.', hem: [['LDH', '1,480 U/L', '120~250', 1], ['합토글로빈', '10 mg/dL 미만', '30~200', 1], ['망상적혈구', '6.8%', '0.5~2.5', 1], ['간접 빌리루빈', '2.6 mg/dL', '0.8 이하', 1], ['직접 쿰스', '음성', '음성']], chem: [['AST / ALT', '62 / 24 U/L', '40 이하', 1], ['총 빌리루빈', '3.0 mg/dL', '1.2 이하', 1], ['BUN', '24 mg/dL', '8~20', 1], ['크레아티닌', '1.2 mg/dL', '약 0.5~1.3'], ['나트륨', '139 mEq/L', '135~145'], ['칼륨', '4.3 mEq/L', '3.5~5.0']], ts13: '혈장교환 전에 검체를 보냈습니다. 결과는 며칠 걸리므로 기다리지 않고 치료합니다.', trop: [['트로포닌 I', '0.16 ng/mL', '0.04 미만', 1]], ua: '잠혈 3+, 적혈구 2~5/HPF, 단백 1+입니다. 혈색소뇨에 맞는 소견입니다.' }, need: ['cbc', 'smear', 'hem', 'coag', 'ts13', 'chem'], ok: ['trop', 'ctb', 'ua', 'preg', 'bhcg', 'abo', 'ecg', 'mri', 'dd', 'cult', 'lac', 'glu'],
+  dx: ['혈전혈소판감소자색반병'], ddx: [['용혈요독증후군', '콩팥 손상이 주된 소견이고 피 섞인 설사가 앞서는 일이 많습니다.'], ['파종혈관내응고', 'PT와 aPTT가 정상입니다.'], ['면역혈소판감소증', '용혈과 조각적혈구를 설명하지 못합니다.'], ['뇌경색|일과성 허혈 발작', '혈소판 감소와 용혈이 원인입니다.'], ['패혈증', '혈압이 유지되고 감염 부위가 없습니다.'], ['세균성 뇌수막염', '목이 부드럽고 점상 출혈은 혈소판 감소로 설명됩니다.']],
+  rx: [['응급 혈장교환술', ['pex']], ['고용량 스테로이드', [['pred', 50, 60], ['mpd', 50, 125]]]], rxok: ['capl', 'ffp', 'prbc', 'ns', 'lr', 'iv2', 'mon', 'apap', 'panto', 'esom', 'famo'], bad: { plt: '혈소판 수치가 낮아도 원인은 작은 혈관의 혈전입니다. 생명을 위협하는 출혈이 없으면 혈소판 수혈을 피합니다.', tpa: '혈소판이 1.1만입니다. 치명적 출혈을 일으킬 수 있습니다.', hep: '혈소판이 1.1만인 환자에게 출혈 위험이 큽니다. 헤파린은 이 병의 치료가 아닙니다.', nsaid: '혈소판 감소 환자의 출혈 위험을 높입니다.', home: '치료하지 않으면 대부분 사망하는 병입니다.' }, go: ['icu', 'adm'],
+  sc: [['PLASMIC 점수', '혈소판 3만 미만 1, 용혈 1, 활동성 암 없음 1, 이식 없음 1, MCV 90 미만 1, INR 1.5 미만 1, 크레아티닌 2.0 미만 1로 7점입니다. 6~7점이면 ADAMTS13이 심하게 부족할 가능성이 높습니다.']], why: ['혈소판 감소와 미세혈관병성 용혈이 함께 있고 다른 원인이 보이지 않습니다.', '응고 검사가 정상이라 파종혈관내응고와 다릅니다.', '왔다 갔다 하는 신경 증상이 있습니다.', '발열, 신경 증상, 콩팥 손상까지 다섯 가지가 다 모이는 환자는 적습니다. 다 모일 때까지 기다리면 늦습니다.'],
+  plan: ['의심되면 ADAMTS13 검체를 먼저 뽑고, 결과를 기다리지 않고 혈장교환을 시작합니다.', '혈장교환이 늦어지면 신선동결혈장을 먼저 줍니다.', '프레드니솔론 1 mg/kg 또는 그에 맞는 스테로이드를 함께 씁니다.', '카플라시주맙은 첫 혈장교환 전에 정맥으로 한 번, 그 뒤 매일 피하로 줍니다. ISTH 지침에서는 조건부 권고입니다.', '리툭시맙을 더하면 재발이 줄어듭니다. 혈소판이 회복된 뒤에도 ADAMTS13을 추적합니다.'],
+  viva: [['ADAMTS13은 무슨 일을 합니까?', '폰빌레브란트 인자의 큰 다중체를 자르는 효소입니다. 모자라면 큰 다중체에 혈소판이 붙어 작은 혈관을 막습니다.'], ['활성도가 얼마면 진단에 맞습니까?', '10% 미만입니다. 자가항체가 있으면 면역성, 없으면 유전성을 생각합니다.'], ['혈장교환은 왜 혈장 수혈보다 낫습니까?', '효소를 채우면서 자가항체와 큰 다중체를 함께 없애기 때문입니다.']], ref: [['ISTH TTP 치료 지침 2020', 'https://doi.org/10.1111/jth.15010'], ['ISTH TTP 지침 개정 2025', 'https://doi.org/10.1016/j.jtha.2025.06.002'], ['PLASMIC 점수 연구 2017', 'https://doi.org/10.1016/S2352-3026(17)30026-1']] },
+hae: { wt: 68, ask: { dysp: '누우면 더 답답해요.', swal: '침 삼키기가 힘들어요. 목소리도 쉬었어요.', rash: '두드러기는 안 났어요. 가렵지도 않아요.', edem: '예전에 손등이 주먹만 하게 부은 적이 있어요.', prev: '손발은 여러 번 부었는데 목은 처음이에요.', abd: '지금은 안 아파요. 몇 달에 한 번씩 심하게 아파요.', naus: '지금은 괜찮아요.', wheez: '쌕쌕거리지는 않아요.', meal: '아침에 죽만 먹었어요. 새로 먹은 건 없어요.', surg: '오늘 사랑니를 뽑은 것 말고는 없어요.', comp: '처방받은 항생제는 아직 안 먹었어요.', dizz: '어지럽지 않아요.', ice: '아버지처럼 될까 봐 무서워요.' }, q: ['swal', 'rash', 'prev'],
+  t: { c4: [['C4', '4 mg/dL', '10~40', 1]], c1f: [['C1 억제제 농도', '7 mg/dL', '21~39', 1], ['C1 억제제 기능', '18%', '68% 이상', 1]], cxr: '폐에 이상이 없습니다.' }, need: ['c4|c1f'], ok: ['c4', 'c1f', 'cxr', 'abga', 'crp'],
+  dx: ['유전혈관부종'], part: ['혈관부종'], ddx: [['아나필락시스', '두드러기, 저혈압, 천명이 없고 몇 시간에 걸쳐 천천히 부었습니다.'], ['두드러기', '가려움과 팽진이 없습니다.'], ['후두부종', '세균성 후두개염이면 열과 심한 목 통증이 있습니다.'], ['기도 이물', '서서히 진행했고 입술까지 부었습니다.'], ['천식', '천명이 없습니다.']],
+  rx: [['브라디키닌 경로 치료 (이카티반트 또는 C1 억제제)', ['icat', ['c1in', 1200, 1500]]], ['기도 확보 준비', ['airw', 'tube']]], rxok: ['epi', 'ffp', 'o2nc', 'o2mask', 'o2nrb', 'raise', 'mon', 'iv2', 'npo', 'ns'], bad: { home: '목이 부은 환자는 몇 시간 안에 질식할 수 있습니다.', lora: '기도가 위태로운 환자에게 진정제는 위험합니다.' }, go: ['icu', 'adm', 'obs'],
+  sc: [['브라디키닌성 부종의 단서', '두드러기 없음, 가려움 없음, 몇 시간에 걸쳐 진행, 항히스타민제에 반응 없음, 반복하는 복통, 가족력까지 모두 해당합니다.']], why: ['두드러기 없는 부종이 어려서부터 되풀이됩니다.', '발치가 방아쇠가 됐습니다.', '원인 모를 복통은 장벽이 부은 것입니다.', 'C4와 C1 억제제 기능이 모두 낮습니다.'],
+  plan: ['이카티반트 30mg을 배에 피하로 줍니다. 반응이 모자라면 6시간 간격으로 다시 주고 하루 세 번까지 씁니다.', '혈장 유래 C1 억제제는 20 단위/kg을 정맥으로 줍니다.', '에피네프린, 항히스타민제, 스테로이드는 효과를 기대하기 어렵습니다. 아나필락시스와 구별이 안 되면 에피네프린을 먼저 줍니다.', '특이 치료제가 없으면 신선동결혈장을 쓸 수 있습니다. 트라넥삼산은 급성 발작 치료로 권하지 않습니다.', '발치나 기관삽관 전에는 C1 억제제로 예방합니다. ACE 억제제와 에스트로겐은 피합니다.'],
+  viva: [['선별 검사 하나를 고른다면?', 'C4입니다. 발작 중에는 거의 항상 낮습니다. 확진은 C1 억제제의 농도와 기능으로 합니다.'], ['농도가 정상인데 기능이 낮으면?', '제2형입니다. 환자의 약 15%를 차지하므로 기능 검사를 함께 냅니다.'], ['후천성과는 어떻게 구별합니까?', '후천성은 보통 40세 이후에 시작하고 가족력이 없으며 C1q가 낮습니다. 림프 증식 질환을 찾습니다.']], ref: [['WAO/EAACI 유전혈관부종 지침 2021', 'https://doi.org/10.1111/all.15214']] },
+add: { wt: 62, ask: { naus: '이틀 동안 열 번 넘게 토했어요.', stool: '묽은 변을 서너 번 봤어요. 피는 없어요.', abd: '전체적으로 아파요.', appet: '몇 달째 입맛이 없어요.', wt: '반년 동안 8kg 빠졌어요.', tired: '몇 달째 기운이 없어서 휴직했어요.', crav: '네, 소금을 그냥 집어 먹을 정도예요.', rash: '해수욕도 안 갔는데 피부가 까매졌어요.', dizz: '일어나면 핑 돌아요.', sync: '어제 화장실에서 쓰러졌어요.', sick: '아이가 장염을 앓았어요.', comp: '갑상선 약은 2주째 꼬박꼬박 먹었어요.', seiz: '없어요.', trav: '안 갔어요.', ice: '암일까 봐 걱정이에요.' }, q: ['crav', 'wt', 'rash'],
+  t: { chem: [['AST / ALT', '38 / 35 U/L', '40 이하'], ['총 빌리루빈', '0.8 mg/dL', '1.2 이하'], ['BUN', '42 mg/dL', '8~20', 1], ['크레아티닌', '1.7 mg/dL', '약 0.5~1.3', 1], ['나트륨', '121 mEq/L', '135~145', 1], ['칼륨', '6.2 mEq/L', '3.5~5.0', 1]], glu: [['혈당', '54 mg/dL', '공복 100 미만', 1]], cort: [['코르티솔', '1.6 μg/dL', '5~25', 1], ['ACTH', '840 pg/mL', '7~63', 1]], ecg: '동성 빈맥 분당 118회이고 T파가 뾰족합니다.', cbc: [['백혈구', '8,900 /μL', '4,000~10,000'], ['호산구', '9%', '1~5', 1], ['혈색소', '12.1 g/dL', '13~17', 1], ['혈소판', '27만 /μL', '15만~45만']], abga: [['pH', '7.30', '7.35~7.45', 1], ['PaCO₂', '33 mmHg', '35~45', 1], ['HCO₃⁻', '16 mEq/L', '22~26', 1], ['PaO₂', '92 mmHg', '80~100']], lac: [['젖산', '2.6 mmol/L', '2.0 이하', 1]], tsh: [['TSH', '8.4 mIU/L', '0.4~4.0', 1]], cta: '양쪽 부신이 작습니다. 장벽이 조금 부었고 뚫리거나 막힌 곳은 없습니다.', crp: [['CRP', '3.1 mg/dL', '0.5 미만', 1]] }, need: ['chem', 'glu', 'cort', 'ecg'], ok: ['abga', 'lac', 'cult', 'tsh', 'cta', 'crp', 'pct', 'ua', 'cxr', 'mg'],
+  dx: ['부신 위기'], ddx: [['패혈증', '겹칠 수 있습니다. 색소 침착, 고칼륨혈증, 저혈당은 부신부전을 가리킵니다.'], ['급성 위장염', '방아쇠일 뿐입니다. 몇 달의 체중 감소와 색소 침착을 설명하지 못합니다.'], ['당뇨병케톤산증', '혈당이 낮습니다.'], ['저혈당', '저혈압과 전해질 이상까지 설명해야 합니다.'], ['위장관 천공', '배가 부드럽고 CT에 새는 공기가 없습니다.'], ['갑상선기능항진증', 'TSH가 높습니다.']],
+  rx: [['하이드로코르티손 즉시', [['hydc', 100, 100]]], ['생리식염수 빠른 소생', [['ns', 500, 1500]]], ['저혈당 교정', [['d50', 12.5, 50]]]], rxok: ['dexa', 'cagl', 'nore', 'ctx', 'ptz', 'mero', 'cefe', 'mon', 'iv2', 'legs', 'onda', 'meto', 'apap', 'o2nc', 'foley'], bad: { ins: '혈당이 54 mg/dL입니다. 고칼륨혈증은 스테로이드와 수액만으로 대개 내려갑니다.', furo: '심한 탈수와 저혈압을 악화시킵니다.', kcl: '칼륨이 이미 6.2 mEq/L입니다.', bb: '저혈압 환자입니다.', home: '쇼크 상태입니다.' }, go: ['icu', 'adm'],
+  sc: [['일차성의 근거', '코르티솔이 5 μg/dL 미만이고 ACTH가 상한의 두 배를 넘습니다. 색소 침착과 고칼륨혈증도 일차성(부신 자체)을 가리킵니다.'], ['나트륨 교정 속도', '121에서 시작하므로 하루 8 mEq/L를 넘기지 않도록 자주 잽니다. 스테로이드를 주면 물이 빠르게 빠져 과교정되기 쉽습니다.']], why: ['색소 침착, 소금 갈망, 체중 감소가 몇 달 이어졌습니다.', '저나트륨, 고칼륨, 저혈당이 함께 있습니다.', '부신부전을 모른 채 갑상선 호르몬을 먼저 시작해 코르티솔 소모가 늘었습니다.', '장염이 마지막 방아쇠였습니다.'],
+  plan: ['코르티솔과 ACTH를 뽑되 결과를 기다리지 않습니다. 하이드로코르티손 100mg을 바로 정맥으로 줍니다.', '이어서 24시간 동안 200mg을 지속 주입하거나 50mg을 6시간마다 줍니다.', '심전도에 뾰족한 T파가 있으면 10% 글루콘산칼슘 10~20mL(1~2g)를 심전도를 보며 정맥으로 줍니다. 인슐린은 저혈당을 교정한 뒤에도 칼륨이 높을 때만 포도당과 함께 씁니다.', '생리식염수 1,000mL를 첫 1시간에 주고 상태를 보며 잇습니다.', '하이드로코르티손이 하루 50mg 아래로 줄면 플루드로코르티손을 더합니다.', '아플 때 약을 두세 배로 늘리는 법과 응급 주사를 가르치고, 환자 카드를 지니게 합니다.'],
+  viva: [['갑상선기능저하와 부신부전이 함께 있으면 무엇부터 보충합니까?', '스테로이드가 먼저입니다. 갑상선 호르몬을 먼저 주면 부신 위기가 올 수 있습니다.'], ['이차성 부신부전에서는 왜 칼륨이 정상입니까?', '알도스테론은 레닌-안지오텐신이 조절하므로 유지되기 때문입니다. ACTH가 낮아 색소 침착도 없습니다.']], ref: [['내분비학회 일차성 부신부전 지침 2016', 'https://doi.org/10.1210/jc.2015-1710'], ['ESE/내분비학회 스테로이드 유발 부신부전 지침 2024', 'https://doi.org/10.1210/clinem/dgae250']] },
+pheo: { wt: 66, ask: { ha: '이렇게 아픈 건 처음이에요. 쿵쿵 울려요.', sweat: '네, 발작 때마다 옷이 다 젖어요.', palp: '심장이 튀어나올 것 같아요.', cp: '조금 답답한데 아프지는 않아요.', prev: '한 달에 서너 번이요. 이번이 제일 심해요.', naus: '메스꺼워서 의원에 갔던 거예요.', wt: '반년 동안 5kg 빠졌어요.', visi: '조금 흐릿해요.', stre: '공황장애라는 말도 들었는데, 걱정이 없을 때도 와요.', comp: '혈압약은 빠짐없이 먹어요.', nsai: '가끔 타이레놀만 먹어요.', weak: '없어요.', surg: '없어요.', job: '회사원이에요.', dysp: '조금 가빠요.', ice: '뇌출혈이 온 줄 알았어요.' }, q: ['sweat', 'palp', 'prev'],
+  t: { meta: [['메타네프린', '3.2 nmol/L', '0.5 미만', 1], ['노르메타네프린', '9.6 nmol/L', '0.9 미만', 1]], cta: '오른쪽 부신에 4.6cm 덩어리가 있습니다. 조영이 강하게 되고 가운데가 괴사했습니다. 조영 전 밀도는 34 HU입니다.', us: '오른쪽 부신 자리에 4cm가 넘는 덩어리가 보입니다.', ecg: '동성 빈맥 분당 128회이고 왼심실비대 소견이 있습니다.', trop: [['트로포닌 I', '0.06 ng/mL', '0.04 미만', 1]], glu: [['혈당', '196 mg/dL', '공복 100 미만', 1]], chem: [['AST / ALT', '24 / 22 U/L', '40 이하'], ['총 빌리루빈', '0.7 mg/dL', '1.2 이하'], ['BUN', '18 mg/dL', '8~20'], ['크레아티닌', '1.1 mg/dL', '약 0.5~1.3'], ['나트륨', '140 mEq/L', '135~145'], ['칼륨', '3.6 mEq/L', '3.5~5.0']], echo: '왼심실 벽이 두껍고 박출률은 58%입니다.' }, need: ['meta', 'cta', 'ecg', 'ctb'], ok: ['trop', 'echo', 'us', 'ctao', 'tsh', 'tox', 'cxr', 'ua', 'ctah', 'mg', 'lac'],
+  dx: ['갈색세포종'], ddx: [['고혈압 응급증', '결과이지 원인이 아닙니다. 발작성 세 증상과 부신 덩어리가 원인을 말해 줍니다.'], ['공황발작', '혈압 236/130과 창백함을 설명하지 못합니다.'], ['갑상선기능항진증', 'TSH가 정상입니다.'], ['지주막하출혈|뇌출혈', '뇌 CT가 정상이고 신경 이상이 없습니다.'], ['대동맥박리', '찢어지는 통증과 맥박 차이가 없습니다.'], ['약물 중독', '소변 약물 검사가 음성입니다.'], ['저혈당', '혈당이 높습니다.']],
+  rx: [['알파 차단 또는 칼슘통로차단제로 혈압 조절', [['phen', 2, 5], ['nica', 5, 15]]]], rxok: ['doxa', 'mon', 'iv2', 'ns', 'apap', 'onda', 'fent', 'mgso', 'ntgiv', 'foley', 'o2nc'], bad: { bb: '알파 차단 전에 베타차단제를 주면 혈관 확장 작용만 막혀 혈압이 더 치솟습니다. 라베탈롤도 베타 차단이 더 강합니다.', meto: '메토클로프라미드는 종양에서 카테콜아민이 쏟아지게 합니다. 이번 발작의 방아쇠입니다.', gluc: '글루카곤은 카테콜아민 분비를 자극합니다.', ster: '스테로이드는 갈색세포종 위기를 일으킬 수 있습니다.', home: '장기 손상 위험이 큰 고혈압 응급입니다.' }, go: ['icu'],
+  sc: [['고전적 세 증상', '두통, 발한, 두근거림이 발작처럼 함께 옵니다. 고혈압 환자에게 셋이 다 있으면 강하게 의심합니다.'], ['혈압 목표', '갈색세포종 위기에서는 첫 1시간 안에 수축기 혈압을 140 mmHg 아래로 낮춥니다.'], ['메타네프린', '노르메타네프린이 상한의 10배가 넘습니다. 3~4배를 넘으면 거짓 양성이 드뭅니다.']], why: ['발작성 고혈압과 세 증상이 되풀이됩니다.', '약 세 가지로도 조절되지 않는 고혈압입니다.', '메토클로프라미드를 맞은 직후 위기가 왔습니다.', '어머니의 갑상선 수질암은 다발내분비종양 2형을 떠올리게 합니다.'],
+  plan: ['펜톨라민 5mg을 정맥으로 주고 필요하면 5~10분마다 반복합니다. 니카르디핀 지속 주입도 쓸 수 있습니다.', '알파 차단이 충분한 다음에만 빈맥에 베타차단제를 더합니다.', '수술 전 7~14일 동안 알파 차단제를 쓰고 소금과 수분을 넉넉히 주어 혈관 안의 부피를 채웁니다.', '생화학 검사로 먼저 확인하고 나서 영상으로 위치를 찾습니다. 실제로는 메타네프린 결과에 며칠이 걸립니다.', '모든 환자에게 유전자 검사(RET, VHL, SDHx, NF1)를 상의합니다.'],
+  viva: [['부신 덩어리를 바늘로 찔러 조직검사해도 될까요?', '갈색세포종을 배제하기 전에는 안 됩니다. 치명적인 위기를 부를 수 있습니다.'], ['덩어리를 뗀 직후에 조심할 두 가지는?', '저혈압과 저혈당입니다. 카테콜아민이 갑자기 사라지고 인슐린이 되살아나기 때문입니다.'], ['왜 일어설 때 혈압이 떨어집니까?', '오래 조여 있던 혈관 때문에 혈장량이 줄었기 때문입니다.']], ref: [['내분비학회 갈색세포종 지침 2014', 'https://doi.org/10.1210/jc.2014-1498']] },
+gbs: { wt: 70, ask: { weak: '다리는 거의 못 들겠고 팔도 무거워요.', dysp: '누우면 더 차요.', swal: '물 마시면 사레가 들려요.', spch: '발음이 조금 새요.', visi: '겹쳐 보이지는 않아요.', urin: '소변은 잘 나와요.', stool: '지금은 정상이에요. 2주 전에는 물설사였어요.', naus: '없어요.', meal: '2주 전에 덜 익은 닭고기를 먹고 배탈이 났어요.', sick: '같이 먹은 동생도 설사했어요.', vacc: '최근에 맞은 건 없어요.', palp: '가끔 갑자기 빨리 뛰어요.', trau: '다친 적 없어요.', prev: '처음이에요.', trav: '안 갔어요.', drin: '일주일에 한 번 맥주 한 병이요.', ha: '안 아파요.', ice: '평생 못 걸을까 봐 무서워요.' }, q: ['weak', 'swal', 'stool', 'urin'],
+  t: { fvc: [['FVC', '17 mL/kg', '약 60~70', 1], ['최대 흡기압', '−26 cmH₂O', '−60보다 큰 힘', 1], ['최대 호기압', '36 cmH₂O', '80 이상', 1]], lp: [['열림 압력', '15 cmH₂O', '6~20'], ['백혈구', '3 /μL', '5 이하'], ['단백', '118 mg/dL', '15~45', 1], ['포도당', '64 mg/dL', '혈당의 60% 이상']], abga: [['pH', '7.37', '7.35~7.45'], ['PaCO₂', '45 mmHg', '35~45'], ['HCO₃⁻', '25 mEq/L', '22~26'], ['PaO₂', '76 mmHg', '80~100', 1]], ncs: '운동신경의 말단 잠복기가 길고 전도 속도가 느립니다. 전도 차단이 있고 F파가 나오지 않습니다. 탈수초형에 맞습니다.', mris: '척수가 눌리거나 밝게 변한 곳이 없습니다. 말총 신경뿌리가 조금 조영됩니다.', ecg: '동성 빈맥 분당 108회입니다.' }, need: ['fvc', 'lp', 'chem', 'ecg'], ok: ['abga', 'ncs', 'mris', 'mri', 'ctb', 'mg', 'tsh', 'cxr', 'cult', 'coag', 'crp'],
+  dx: ['길랭-바레 증후군'], ddx: [['횡단척수염|척수 압박', '감각 경계와 배뇨 장애가 없고 반사가 사라졌습니다. 척추 MRI가 정상입니다.'], ['중증근무력증', '반사가 유지되고 하루 중 변동이 있어야 합니다.'], ['보툴리눔독소증', '위에서 아래로 내려가고 동공이 커집니다.'], ['저칼륨혈증 마비', '칼륨이 정상입니다.'], ['뇌경색', '양쪽이 대칭이고 반사가 없습니다.'], ['추간판 탈출증', '팔과 얼굴까지 약해졌습니다.'], ['급성 간헐 포르피린증', '심한 복통과 짙은 소변이 없습니다.']],
+  rx: [['면역글로불린 또는 혈장교환', [['ivig', 25, 31], 'pex']], ['기도 확보 준비', ['airw', 'tube']], ['혈전 예방', [['enox', 40, 40]]]], rxok: ['gaba', 'mon', 'o2nc', 'o2mask', 'foley', 'apap', 'npo', 'raise', 'iv2', 'ns'], bad: { ster: '스테로이드는 효과가 없고, 먹는 스테로이드는 회복을 늦출 수 있습니다.', lora: '호흡근이 약한 환자에게 진정제는 위험합니다.', home: '며칠 안에 인공호흡이 필요해질 수 있습니다.' }, go: ['icu'],
+  sc: [['20/30/40 규칙', 'FVC 20 mL/kg 미만, 최대 흡기압이 30 cmH₂O에 못 미침, 최대 호기압 40 cmH₂O 미만이 모두 해당합니다. 중환자실에서 지켜보고 계획된 삽관을 준비합니다.'], ['EGRIS', '힘이 빠진 뒤 4~7일에 입원 1, 얼굴·연수 약화 1, MRC 합계 36점(31~40) 2로 4점입니다. 3~4점이면 일주일 안에 인공호흡이 필요할 확률이 약 4분의 1입니다.']], why: ['발끝에서 시작해 위로 올라오는 대칭성 마비입니다.', '깊은힘줄반사가 사라졌습니다.', '2주 전의 설사(캄필로박터가 흔한 원인)가 앞섰습니다.', '뇌척수액에서 세포는 정상인데 단백만 높습니다.'],
+  plan: ['면역글로불린 0.4 g/kg을 5일 동안 줍니다. 혼자 걷지 못하고 시작한 지 2주 안이면 권합니다.', '혈장교환은 1~2주에 걸쳐 4~5번 합니다. 효과가 같으므로 하나만 고르고, 이어서 둘 다 하지 않습니다.', '산소포화도가 떨어지기 전에 폐활량이 먼저 떨어집니다. 몇 시간마다 FVC를 잽니다.', '통증에는 가바펜틴 같은 약을 먼저 씁니다. 아편유사제는 호흡을 억제하고 장마비를 일으킬 수 있어, 쓰더라도 호흡을 감시합니다.', '자율신경 장애로 혈압과 맥박이 크게 흔들리므로 심전도를 계속 봅니다.', '삽관할 때 숙시닐콜린은 고칼륨혈증 위험 때문에 피합니다.'],
+  viva: [['첫 주의 뇌척수액 단백이 정상이면 배제할 수 있습니까?', '아닙니다. 초기에는 정상일 수 있습니다. 백혈구가 50/μL를 넘으면 다른 병을 먼저 찾습니다.'], ['안구마비, 실조, 무반사가 함께 있으면?', '밀러 피셔 증후군입니다. 항GQ1b 항체가 흔히 양성입니다.'], ['좋아지다가 다시 나빠지면?', '치료 관련 변동일 수 있습니다. 8주를 넘어 계속 나빠지면 만성 염증성 탈수초 다발신경병을 생각합니다.']], ref: [['EAN/PNS 길랭-바레 증후군 지침 2023', 'https://doi.org/10.1111/ene.16073']] }
+});
+
 /* ---------- 진료실: 진행 ---------- */
 const CKEY = 'medwords.clinic', CROLE = { doc: '의사', nur: '간호사' };
 const cl = { role: 'doc', mode: 'pro', rec: { doc: {}, nur: {}, pro: {} }, g: null, room: null, mute: false };
@@ -3688,7 +3819,7 @@ function pass(min) {
     if (g.stab !== null) for (const k of VK) g.v[k] += (good[k] - g.v[k]) * .14;
     else { for (const [k, d] of Object.entries(c.drift)) g.v[k] += d * (k === 'sp' && (g.tx.o2 !== undefined || g.n.care.o2) ? .2 : 1); if ((g.tx.o2 !== undefined || g.n.care.o2) && g.v.sp < 94) g.v.sp += .4; }
     g.v.pain = clamp(g.v.pain, 0, 10);
-    if (!g.crash && (g.v.sp <= 80 || g.v.bps <= 65)) { g.crash = true; g.stab = g.t; say(`환자가 의식을 잃어 응급팀이 뛰어왔습니다. 응급팀이 ${txName(c.key)} 처치를 했습니다.`); } }
+    if (!g.crash && (g.v.sp <= 80 || g.v.bps <= 65)) { g.crash = true; g.stab = g.t; say(`환자가 의식을 잃어 응급팀이 뛰어왔습니다. 응급팀이 ${txName(c.key) || pName(c.key.split('|')[0])} 처치를 했습니다.`); } }
 }
 const vs = () => { const v = cl.g.v; return { hr: Math.round(v.hr), bp: `${Math.round(v.bps)}/${Math.round(v.bpd)}`, rr: Math.round(v.rr), bt: v.bt.toFixed(1), sp: Math.min(100, Math.round(v.sp)), pain: Math.round(v.pain) }; };
 const slip = t => { const g = cl.g; if (!g.slip.includes(t)) g.slip.push(t); };
@@ -4110,7 +4241,8 @@ const pHint = g => g.chat.length < 5 ? '환자 이야기를 더 들어 보시겠
 // 처방이나 처치를 실제로 한다
 function pGive(g, o) { const c = g.c, P = g.P, as = pAs(o.id), why = pBad(g, o.id), goal = P.rx.find(r => r[1].some(x => pHit(x, o))); o.t = g.t; if (P_GO.includes(o.id)) { g.go = o.id; pNote(g, o.text); drawClinic(); return; }
   g.rx.unshift(o); g.tx[o.id] = g.t; if (as && g.tx[as] === undefined) g.tx[as] = g.t; pNote(g, `처방: ${o.text}`); if (pRx(o.id) && !/^o2/.test(o.id)) needWash();
-  if (g.stab === null && !why && goal && goal[1].some(x => pAs(pIds(x)[0]) === c.key || pIds(x)[0] === c.key)) g.stab = g.t;
+  const keys = c.key.split('|'); // 나아지게 하는 처치가 여럿이면 | 로 잇는다
+  if (g.stab === null && !why && (goal ? goal[1].some(x => keys.includes(pIds(x)[0]) || keys.includes(pAs(pIds(x)[0]))) : P.rxok.includes(o.id) && keys.includes(o.id))) g.stab = g.t;
   if (why) { if (c.id === 'pyel' && ['amp', 'sam', 'ptz'].includes(o.id)) { g.v.bps -= 22; g.v.sp -= 6; g.v.hr += 20; } else { g.v.sp -= 2; g.v.hr += 8; } }
   const out = pPass(g, 1); say(why ? '환자가 불편해합니다. 이 처방이 맞는지 다시 생각해 보세요.' : `${o.text}: 했습니다.`); pTell(out); drawClinic(); }
 Object.assign(C_ACT, {

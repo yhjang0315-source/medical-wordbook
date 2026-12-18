@@ -43,13 +43,19 @@
 
 3D 병실에서 의사나 간호사가 되어 지어낸 환자를 봅니다. 공부용 놀이이고, 실제 환자의 진단에 쓰면 안 됩니다.
 
-- **의사, 실전 진료(18건)**: 질문을 문장으로 쓰고, 검사와 약을 이름으로 찾아 용량과 경로까지 처방합니다. 감별진단을 순서대로 적고 근거를 씁니다. 끝나면 점수 계산(CURB-65, Wells 등), 치료 원칙, 구두 질문, 근거 지침을 보여 줍니다
+- **의사, 실전 진료(24건, 희귀병 6건 포함)**: 질문을 문장으로 쓰고, 검사와 약을 이름으로 찾아 용량과 경로까지 처방합니다. 감별진단을 순서대로 적고 근거를 씁니다. 끝나면 점수 계산(CURB-65, Wells 등), 치료 원칙, 구두 질문, 근거 지침을 보여 줍니다
 - **의사, 연습 진료(13건)**: 준비된 질문과 보기에서 골라 진단과 치료를 정합니다
 - 시간이 가면 활력징후가 나빠집니다
 - **간호사(7건)**: 환자 확인, 활력징후 측정, 간호, SBAR 보고, 용량 계산과 투약을 합니다
 - 끝나면 빠뜨린 질문·진찰·검사와 위험한 처치를 짚어 주고 점수를 매깁니다
 - 의료 전문가의 검토를 받지 않은 자료입니다. 용량과 치료 순서는 최신 지침과 기관 기준을 따르세요
 - 심장과 숨소리는 녹음이 아니라 계산해서 만든 소리입니다
+
+## 희귀병
+
+사전에서 "희귀병"을 누르면 오르파넷 자료의 병 6,539가지를 이름, 유전자, 분류 번호, 증상으로 찾습니다. 증상을 쉼표로 이으면 모두 있는 병만 나옵니다. 병마다 정의(영어), 빈도별 증상, 시작하는 나이, 유전 방식, 유병률, 출처와 논문 검색 링크가 있습니다. 한국어 이름은 900여 가지만 있고, 나머지는 영어입니다.
+
+가상 병원의 희귀병 환자는 진료 지침에 적힌 전형적인 소견으로 지어낸 인물입니다. 증례 보고의 실제 환자를 옮기지 않았습니다.
 
 ## 공개 의학 자료
 
@@ -92,6 +98,7 @@ node .claude/serve.js
 | `skeleton.json` `organs.json` `muscles.json` `skin.json` | 남성 3D 모델 |
 | `organs-f.json` `skin-f.json` | 여성 3D 모델 |
 | `medical-open-data.json` | 사전에서 찾는 공개 의학 자료. `tools/collect-open-data.js` 로 받고 `tools/build-open-data.js` 로 줄입니다 |
+| `rare-diseases.json` | 사전에서 찾는 희귀병 자료. `tools/build-rare.js` 로 만듭니다. 한국어 이름은 `tools/rare-names.tsv`, 증상은 `tools/rare-terms.tsv` |
 | `img/` | 병변 사진 49장, 현미경 조직 사진 39장(`t-*.jpg`) |
 | `CREDITS.md` | 사진별 저작자, 라이선스, 원본 주소 |
 | `tools/` | 3D 모델과 사진을 만드는 데 쓴 스크립트 |
@@ -137,5 +144,6 @@ node .claude/serve.js
 - **남성 3D 모델**: BodyParts3D, © The Database Center for Life Science, [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). 형상을 단순화했습니다. 이 저장소의 `skeleton.json`, `organs.json`, `muscles.json`, `skin.json` 도 같은 라이선스를 따릅니다. `organs.json` 의 눈은 아래 여성 3D 모델 자료(CC BY 4.0)이고, 가운데귀와 속귀는 `tools/ear.js` 로 만든 모형입니다.
 - **여성 3D 모델**: Browne, Kristen, and Heidi Schlehlein. 3D Reference Organ Set for Female, HuBMAP Human Reference Atlas, <https://doi.org/10.48539/HBM637.DWBM.744>. Visible Human Project(U.S. National Library of Medicine) 자료 기반, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 형상을 단순화하고 크기를 맞췄습니다.
 - **공개 의학 자료**: [Wikidata](https://www.wikidata.org/) CC0, [한국어 위키백과](https://ko.wikipedia.org/) CC BY-SA 4.0. `medical-open-data.json` 의 설명 글도 CC BY-SA 4.0을 따릅니다.
+- **희귀병 자료**: Orphadata Science: Free access data from Orphanet. © INSERM 1999. <https://sciences.orphadata.com/>, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 항목을 줄이고 이름과 증상의 일부를 AI로 옮겼습니다. 옮긴 결과가 원래 자료와 다를 수 있고, 그 책임은 오르파넷에 없습니다. `rare-diseases.json` 도 CC BY 4.0을 따릅니다.
 - **사진**: Wikimedia Commons. 사진마다 라이선스가 다르며 [CREDITS.md](CREDITS.md) 에 적었습니다.
 - **앱 코드와 설명 글**: 별도 라이선스를 아직 정하지 않았습니다.
