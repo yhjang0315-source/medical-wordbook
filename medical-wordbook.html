@@ -210,6 +210,7 @@ p.cl-bad, .cl-panel p.cl-bad { color: var(--bad); font-weight: 600 } .cl-tab { w
 @media (max-width: 760px) { .clinic { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 46%) minmax(0, 54%) } .cl-panel { border-left: 0; border-top: 1px solid var(--line); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)) } .cl-say { bottom: 60px; font-size: 14px } .cl-nav { bottom: 10px; flex-wrap: nowrap; justify-content: safe center; overflow-x: auto } .cl-nav .chip { flex: none; padding: 6px 12px; font-size: 13px } .clinic.end { grid-template-rows: minmax(0, 22%) minmax(0, 78%) } .clinic.end .cl-nav { display: none } }
 @media (max-width: 420px) { .modes button { font-size: 14px; padding-inline: 2px } }
 .chips[hidden], .prefs[hidden] { display: none }
+.sy-box { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px } .sy-box label { font-size: 13px; font-weight: 700 }
 .op-n, .op-src { font-size: 12.5px; color: var(--muted); margin: 0 } .op-src a { color: inherit } .op-x { border: 0; background: none; padding: 0; font: inherit; color: var(--deck); cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
 .op-bar { display: grid; gap: 8px }
 
@@ -2609,7 +2610,9 @@ function renderOpen() {
     + `<p class="op-src">누구나 고칠 수 있는 공개 백과의 자료라 틀린 내용이 있을 수 있습니다. ${op.data.date}에 받았습니다.</p>`;
 }
 /* 희귀병(오르파넷) */
-const rare = { data: null, err: false };
+const RFAV = 'medwords.rarefav', rare = { data: null, err: false, sel: [], fav: new Set(), favOnly: false, quiz: null };
+try { const f = JSON.parse(localStorage.getItem(RFAV) || '[]'); if (Array.isArray(f)) rare.fav = new Set(f.filter(Number.isInteger)); } catch (e) {}
+const favSave = () => { try { localStorage.setItem(RFAV, JSON.stringify([...rare.fav])) } catch (e) {} };
 const RKO = { Antenatal: '태아기', Neonatal: '신생아기', Infancy: '영아기', Childhood: '소아기', Adolescent: '청소년기', Adult: '성인', Elderly: '노년', 'All ages': '모든 나이', 'Autosomal recessive': '상염색체 열성', 'Autosomal dominant': '상염색체 우성', 'X-linked recessive': 'X염색체 열성', 'X-linked dominant': 'X염색체 우성', 'Y-linked': 'Y염색체', 'Multigenic/multifactorial': '여러 유전자와 환경', 'Mitochondrial inheritance': '미토콘드리아(모계)', Oligogenic: '몇 개의 유전자', 'Semi-dominant': '반우성',
   'Point prevalence': '유병률', 'Prevalence at birth': '출생아 가운데', 'Annual incidence': '한 해 발생률', 'Lifetime Prevalence': '평생 유병률', 'Case(s)': '보고된 환자',
   '>1 / 1000': '1천 명에 1명 넘음', '6-9 / 10 000': '1만 명에 6~9명', '1-5 / 10 000': '1만 명에 1~5명', '1-9 / 100 000': '10만 명에 1~9명', '1-9 / 1 000 000': '100만 명에 1~9명', '<1 / 1 000 000': '100만 명에 1명 미만' };
@@ -2617,8 +2620,9 @@ const RFQ = ['언제나', '매우 흔함 (80~99%)', '흔함 (30~79%)', '가끔 (
 const rKey = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s-]/g, '').normalize('NFC'); // 띄어쓰기, 붙임표, 악센트는 무시
 function loadRare() {
   if (rare.data || rare.err === 1) return; rare.err = 1; // 1 = 받는 중
-  fetch('rare-diseases.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
-    for (const it of d.items) { it.f = [it.n, it.e, ...(it.a || [])].filter(Boolean).map(rKey); it.y = (it.s || []).map(l => l.map(h => rKey(`${d.hk[h] || ''}|${d.hp[h]}`)).join('|')); }
+  fetch('rare-diseases.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { d.occ = d.hp.map(() => 0);
+    for (const it of d.items) { it.f = [it.n, it.e, ...(it.a || [])].filter(Boolean).map(rKey); it.y = (it.s || []).map(l => l.map(h => rKey(`${d.hk[h] || ''}|${d.hp[h]}`)).join('|')); it.hf = new Map(); (it.s || []).forEach((l, i) => { for (const h of l) { it.hf.set(h, i); d.occ[h]++; } }); }
+    d.sk = d.hp.map((h, i) => rKey(`${d.hk[i] || ''}|${h}`));
     d.items.sort((a, b) => !a.n - !b.n || (a.n || a.e).localeCompare(b.n || b.e, 'ko')); rare.data = d; rare.err = false; })
     .catch(() => { rare.err = true; }).then(() => { if (st.mode === 'dict' && op.on === 'rare') { $('#op-bar').innerHTML = openBar(); renderRare(); } });
 }
@@ -2632,15 +2636,47 @@ function rareRank(it, q, ws) {
 }
 function renderRare() {
   const el = $('#list'), d = rare.data; if (!d) { loadRare(); el.innerHTML = rare.err === true ? '<p class="empty">자료를 받지 못했습니다. 인터넷 연결을 확인하고 희귀병을 다시 눌러 주세요.</p>' : '<p class="empty">자료를 받고 있습니다.</p>'; return; }
-  const q = st.q.trim().toLowerCase(), ws = q.includes(',') ? q.split(',').map(rKey).filter(Boolean) : q.split(/\s+/).map(rKey).filter(Boolean), hit = [];
-  for (const it of d.items) { const r = q ? rareRank(it, q, ws) : 0; if (r >= 0) hit.push([r, it]); } hit.sort((a, b) => a[0] - b[0]);
+  if (rare.quiz) return rareQuiz(el);
+  const q = st.q.trim().toLowerCase(), ws = q.includes(',') ? q.split(',').map(rKey).filter(Boolean) : q.split(/\s+/).map(rKey).filter(Boolean), hit = [], sel = rare.sel;
+  // 고른 증상이 모두 있는 병만 남기고, 그 증상이 흔한 병을 위로
+  for (const it of d.items) { if (rare.favOnly && !rare.fav.has(it.o)) continue; let f = 0; for (const h of sel) { const x = it.hf.get(h); if (x === undefined) { f = -1; break; } f += x; } if (f < 0) continue; const r = q ? rareRank(it, q, ws) : 0; if (r >= 0) hit.push([f * 100 + r, it]); } hit.sort((a, b) => a[0] - b[0]);
+  const hn = h => esc(d.hk[h] || d.hp[h]), co = new Map(); if (sel.length && hit.length > 1) for (const [, it] of hit) for (const h of it.hf.keys()) if (!sel.includes(h)) co.set(h, (co.get(h) || 0) + 1);
+  const more = [...co].filter(x => x[1] < hit.length).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const tools = `<div class="sy-box"><label for="sy-q">증상으로 찾기</label>${sel.length ? `<div class="chips">${sel.map(h => `<button class="chip" data-r="sy-del" data-h="${h}" aria-pressed="true" aria-label="${hn(h)} 빼기">${hn(h)} ×</button>`).join('')}<button class="chip" data-r="sy-clear">모두 빼기</button></div>` : ''}
+      <input class="search" id="sy-q" type="search" placeholder="증상을 적고 아래에서 고르세요. 예: 발작" autocomplete="off" aria-describedby="sy-help"><div class="chips" id="sy-sug" aria-live="polite"></div>
+      ${more.length ? `<p class="op-src">남은 병에 함께 자주 나오는 증상. 누르면 더 좁혀집니다.</p><div class="chips">${more.map(([h, n]) => `<button class="chip" data-r="sy-add" data-h="${h}">${hn(h)} ${n}</button>`).join('')}</div>` : ''}
+      <p class="op-src" id="sy-help">고른 증상이 모두 있는 병만 남습니다. 공부용이며 실제 진단에 쓰지 마세요.</p></div>
+    <div class="chips"><button class="chip" data-r="favonly" id="r-favonly" aria-pressed="${rare.favOnly}">★ 담은 병 <span id="r-favn">${rare.fav.size}</span></button><button class="chip" data-r="quiz" id="r-quiz">${rare.favOnly && rare.fav.size >= 4 ? '담은 병으로 퀴즈' : '희귀병 퀴즈'}</button></div>`;
   const ko = v => RKO[v] || v, link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`, row = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '', pm = (it, x) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`"${it.e}"[Title/Abstract] AND ${x}[pt]`);
-  el.innerHTML = '<p class="op-src">병 이름, 유전자, 증상으로 찾습니다. 증상을 쉼표로 이으면 모두 있는 병이 나옵니다. 예: 발작, 저나트륨혈증</p>' + (hit.length ? `<p class="op-n">${hit.length.toLocaleString()}개</p>` + hit.slice(0, op.n).map(([, it]) => `<details class="entry"${hit.length === 1 ? ' open' : ''}><summary><span class="k">${esc(it.n || it.e)}</span>${it.n ? `<span class="e">${esc(it.e)}</span>` : ''}<span class="c">${it.p ? ko(d.pk[it.p[1]]) : '희귀병'}</span></summary><div class="body">
-      ${it.k ? `<p class="def">${esc(it.k)}</p><details><summary style="padding:0;font-size:12.5px;color:var(--muted)">영어 원문 보기</summary><p lang="en">${esc(it.t)}</p></details>` : it.t ? `<p class="def" lang="en">${esc(it.t)}</p>` : ''}<dl>${row('다른 이름', esc((it.a || []).join(', ')))}${row('시작하는 나이', (it.g || []).map(v => ko(d.age[v])).join(', '))}${row('유전 방식', (it.h || []).map(v => ko(d.inh[v])).join(', '))}${row(it.p ? ko(d.pt[it.p[0]]) : '', it.p ? ko(d.pk[it.p[1]]) : '')}${row('관련 유전자', esc((it.x || []).join(', ')))}${(it.s || []).map((l, i) => row('증상: ' + RFQ[i], l.map(h => { const t = esc(d.hk[h] || d.hp[h]); return `<button class="op-x" data-o="q" data-q="${t}">${t}</button>`; }).join(', '))).join('')}${row('분류 번호', [it.c && 'ICD-10 ' + esc(it.c), it.m && 'OMIM ' + esc(it.m), 'ORPHA ' + it.o].filter(Boolean).join(' · '))}</dl>
+  el.innerHTML = '<p class="op-src">위 검색 칸은 병 이름, 유전자, 번호로 찾습니다.</p>' + tools + (hit.length ? `<p class="op-n">${hit.length.toLocaleString()}개</p>` + hit.slice(0, op.n).map(([, it]) => `<details class="entry"${hit.length === 1 ? ' open' : ''}><summary><span class="k">${esc(it.n || it.e)}</span>${it.n ? `<span class="e">${esc(it.e)}</span>` : ''}<span class="ok fv"${rare.fav.has(it.o) ? '' : ' hidden'}>★</span><span class="c">${it.p ? ko(d.pk[it.p[1]]) : '희귀병'}</span></summary><div class="body">
+      ${it.k ? `<p class="def">${esc(it.k)}</p><details><summary style="padding:0;font-size:12.5px;color:var(--muted)">영어 원문 보기</summary><p lang="en">${esc(it.t)}</p></details>` : it.t ? `<p class="def" lang="en">${esc(it.t)}</p>` : ''}<dl>${row('다른 이름', esc((it.a || []).join(', ')))}${row('시작하는 나이', (it.g || []).map(v => ko(d.age[v])).join(', '))}${row('유전 방식', (it.h || []).map(v => ko(d.inh[v])).join(', '))}${row(it.p ? ko(d.pt[it.p[0]]) : '', it.p ? ko(d.pk[it.p[1]]) : '')}${row('관련 유전자', esc((it.x || []).join(', ')))}${(it.s || []).map((l, i) => row('증상: ' + RFQ[i], l.map(h => `<button class="op-x" data-r="sy-add" data-h="${h}">${hn(h)}</button>`).join(', '))).join('')}${row('분류 번호', [it.c && 'ICD-10 ' + esc(it.c), it.m && 'OMIM ' + esc(it.m), 'ORPHA ' + it.o].filter(Boolean).join(' · '))}</dl>
+      <button class="btn small" data-r="fav" data-id="${it.o}" aria-pressed="${rare.fav.has(it.o)}">${rare.fav.has(it.o) ? '★ 담음' : '☆ 담기'}</button>
       <p>논문 찾기: ${link(pm(it, 'Review'), '종설')} · ${link(pm(it, 'Case Reports'), '증례 보고')}</p>
-      <p class="op-src">출처: ${link('https://www.orpha.net/en/disease/detail/' + it.o, '오르파넷')}${it.w ? ' · ' + link('https://ko.wikipedia.org/wiki/' + encodeURIComponent(it.w.replace(/ /g, '_')), '위키백과 “' + esc(it.w) + '”') : ''}</p></div></details>`).join('') + (hit.length > op.n ? `<button class="btn" data-o="more" id="op-more">더 보기</button>` : '') : '<p class="empty">찾는 병이 없습니다. 영어 이름이나 더 짧은 증상으로 검색해 보세요.</p>')
+      <p class="op-src">출처: ${link('https://www.orpha.net/en/disease/detail/' + it.o, '오르파넷')}${it.w ? ' · ' + link('https://ko.wikipedia.org/wiki/' + encodeURIComponent(it.w.replace(/ /g, '_')), '위키백과 “' + esc(it.w) + '”') : ''}</p></div></details>`).join('') + (hit.length > op.n ? `<button class="btn" data-o="more" id="op-more">더 보기</button>` : '') : `<p class="empty">${rare.favOnly && !rare.fav.size ? '담은 병이 없습니다. 병을 펼쳐 ☆ 담기를 누르세요.' : '찾는 병이 없습니다. 증상을 하나 빼거나 영어 이름으로 검색해 보세요.'}</p>`)
     + `<p class="op-src">Orphadata Science: Free access data from Orphanet. © INSERM 1999. ${link('https://sciences.orphadata.com/', 'sciences.orphadata.com')}, ${esc(d.version)}판, ${link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. 항목을 줄이고 이름, 설명, 증상을 AI가 한국어로 옮겼습니다. 옮긴 결과가 원래 자료와 다를 수 있고, 그 책임은 오르파넷에 없습니다.</p>`;
 }
+function sySug(v) { const d = rare.data, k = rKey(v); if (!k) return '';
+  const l = []; d.sk.forEach((t, h) => { if (d.occ[h] && !rare.sel.includes(h) && t.includes(k)) l.push(h); });
+  l.sort((a, b) => (d.sk[b].startsWith(k) || d.sk[b].includes('|' + k)) - (d.sk[a].startsWith(k) || d.sk[a].includes('|' + k)) || d.occ[b] - d.occ[a]);
+  return l.length ? l.slice(0, 12).map(h => `<button class="chip" data-r="sy-add" data-h="${h}">${esc(d.hk[h] || d.hp[h])} ${d.occ[h]}</button>`).join('') : '<span class="op-src">맞는 증상이 없습니다. 더 짧게 적어 보세요.</span>'; }
+// 설명을 보고 병 이름 맞히기. 보기는 되도록 같은 분류(ICD 첫 글자)에서 뽑는다
+function rareQuizStart() { const ok = rare.data.items.filter(it => it.k && it.n), favs = ok.filter(it => rare.fav.has(it.o)), src = rare.favOnly && favs.length >= 4 ? favs : ok;
+  rare.quiz = { i: 0, picked: null, score: 0, miss: 0, fav: src === favs, qs: shuffle(src).slice(0, 10).map(it => { const same = shuffle(ok.filter(x => x !== it && x.c && it.c && x.c[0] === it.c[0])).slice(0, 3), rest = same.length < 3 ? shuffle(ok.filter(x => x !== it && !same.includes(x))).slice(0, 3 - same.length) : []; return { it, opts: shuffle([it, ...same, ...rest]) }; }) }; }
+function rareQuiz(el) { const z = rare.quiz, n = z.qs.length;
+  if (z.i >= n) { el.innerHTML = `<div class="panel"><h2>${n}문제 중 ${z.score}문제 맞혔습니다</h2><p>${z.miss ? `틀린 병 ${z.miss}가지는 담은 병에 넣었습니다.` : '모두 맞혔습니다.'}</p><div class="row"><button class="btn primary" data-r="quiz" id="r-quiz">새 퀴즈</button><button class="btn" data-r="quiz-end" id="r-qend">사전으로 돌아가기</button></div></div>`; return; }
+  const q = z.qs[z.i], done = z.picked !== null, ok = done && q.opts[z.picked] === q.it;
+  el.innerHTML = `<div class="panel"><div class="q-meta"><span>희귀병${z.fav ? ' · 담은 병' : ''} · ${pad(z.i + 1)} / ${pad(n)}</span><span>맞힌 수 ${z.score}</span></div><p class="q-ask">이 설명에 맞는 병은?</p><p class="def" style="color:var(--ink)">${esc(q.it.k.split(q.it.n).join('○○○'))}</p>
+    <div class="opts">${q.opts.map((o, i) => { let cls = '', mark = 'ABCD'[i]; if (done && o === q.it) { cls = ' right'; mark = '✓'; } else if (done && i === z.picked) { cls = ' wrong'; mark = '✕'; } return `<button class="opt${cls}" data-r="qp" data-n="${i}" id="r-o${i}"${done ? ' disabled' : ''}><b>${mark}</b><span>${esc(o.n)}</span></button>`; }).join('')}</div>
+    ${done ? `<div class="explain"><span class="verdict ${ok ? 'ok' : 'no'}">${ok ? '정답입니다' : '오답입니다. 담은 병에 넣었습니다'}</span><p class="def" style="color:var(--ink)">${esc(q.it.n)} <span lang="en">(${esc(q.it.e)})</span></p></div><button class="btn primary" data-r="quiz-next" id="r-qnext">${z.i + 1 === n ? '결과 보기' : '다음 문제'}</button>` : ''}<button class="btn small" data-r="quiz-end" id="r-qend">그만하기</button></div>`;
+  if (done) $('#r-qnext').focus(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b || !rare.data) return; const v = b.dataset.r, h = +b.dataset.h, z = rare.quiz;
+  if (v === 'fav') { const o = +b.dataset.id, on = !rare.fav.has(o); if (on) rare.fav.add(o); else rare.fav.delete(o); favSave(); if (rare.favOnly) return renderRare(); b.setAttribute('aria-pressed', on); b.textContent = on ? '★ 담음' : '☆ 담기'; b.closest('.entry').querySelector('.fv').hidden = !on; $('#r-favn').textContent = rare.fav.size; return; }
+  if (v === 'sy-add') { if (!rare.sel.includes(h)) rare.sel.push(h); } else if (v === 'sy-del') rare.sel = rare.sel.filter(x => x !== h); else if (v === 'sy-clear') rare.sel = [];
+  else if (v === 'favonly') rare.favOnly = !rare.favOnly; else if (v === 'quiz') rareQuizStart(); else if (v === 'quiz-end') rare.quiz = null; else if (v === 'quiz-next') { z.i++; z.picked = null; }
+  else if (v === 'qp') { if (z.picked !== null) return; z.picked = +b.dataset.n; const it = z.qs[z.i].it; if (z.qs[z.i].opts[z.picked] === it) z.score++; else { z.miss++; rare.fav.add(it.o); favSave(); } }
+  op.n = 40; renderRare(); const f = v.startsWith('sy-') ? $('#sy-q') : b.id && document.getElementById(b.id); if (f) f.focus(); });
+document.addEventListener('input', e => { if (e.target.id === 'sy-q' && rare.data) $('#sy-sug').innerHTML = sySug(e.target.value); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'sy-q') { const c = $('#sy-sug .chip'); if (c) c.click(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; const v = b.dataset.o;
   if (v === 'more') { op.n += 60; return renderOpen(); } if (v === 'q') { st.q = b.dataset.q; op.kind = -1; } else if (v === 'mine' || v === 'open' || v === 'rare') { op.on = v === 'mine' ? false : v; if (op.err === true) op.err = false; if (rare.err === true) rare.err = false; } else op.kind = +v.slice(1);
   op.n = 40; renderChrome(); renderDict(); if (v === 'q') scrollTo({ top: $('#search').getBoundingClientRect().top + scrollY - 12 }); const f = document.getElementById(b.id); if (f && b.id) f.focus(); });
@@ -3817,7 +3853,7 @@ function renderClinic() {
       <div class="row">${Object.entries(CROLE).map(([k, n]) => `<button class="chip" id="cl-${k}" data-c="role" data-v="${k}" aria-pressed="${cl.role === k}">${n}로 근무</button>`).join('')}</div>
       ${cl.role === 'doc' ? `<div class="row">${[['pro', '실전 진료'], ['easy', '연습 진료']].map(([k, n]) => `<button class="chip" id="cl-m-${k}" data-c="mode" data-v="${k}" aria-pressed="${cl.mode === k}">${n}</button>`).join('')}</div>` : ''}
       <p>${isPro() ? '질문을 직접 쓰고, 검사와 약을 이름으로 찾아 처방합니다. 용량과 경로도 정합니다. 감별진단을 순서대로 적으면 근거 문헌과 함께 채점합니다.' : cl.role === 'doc' ? '묻고, 진찰하고, 검사를 골라 병을 찾아냅니다. 치료까지 정하면 채점합니다. 시간이 가면 환자가 나빠집니다.' : '환자를 확인하고 활력징후를 잽니다. 이상을 찾아 의사에게 보고하고, 용량을 계산해 약을 줍니다.'}</p>
-      <button class="btn primary" data-c="start" data-v="" id="cl-rand">다음 환자 받기</button></div>
+      <div class="row"><button class="btn primary" data-c="start" data-v="" id="cl-rand">다음 환자 받기</button>${(n => n ? `<button class="btn" data-c="review" id="cl-review">아쉬웠던 환자 다시 보기 (${n}명)</button>` : '')(list.filter(c => done[c.id] < 80).length)}</div></div>
     <div class="cl-list">${list.map(c => { const s = done[c.id]; return `<button class="cl-card" data-c="start" data-v="${c.id}" id="cl-c-${c.id}"><span class="cl-who">${esc(c.name)} <small>${c.age}세 ${c.sex === 'f' ? '여' : '남'} · ${LVNAME[c.lv]}</small></span>
       <span class="cl-cc">“${esc(c.cc)}”</span><span class="cl-best">${s === undefined ? '아직 안 봄' : `${esc(c.dx)} · 최고 ${s}점 (${clGrade(s)})`}</span></button>`; }).join('')}</div>
     <p class="cap">공부용 놀이입니다. 실제 환자의 진단과 치료는 기관 지침과 의료진의 판단을 따릅니다. 본인이나 가족의 증상을 여기서 판단하지 마세요.</p>`;
@@ -3956,7 +3992,7 @@ function doExam(key, hit) { const g = cl.g, c = g.c, [r, t] = key.split('.'), re
   if (cl.room) cl.room.mark(hit, t); drawClinic(); }
 let rrT = 0;
 const C_ACT = {
-  role(v) { cl.role = v; clSave(); renderClinic(); }, start(v) { startCase(v); }, exit() { killClinic(); renderClinic(); }, mute() { cl.mute = !cl.mute; if (cl.mute) sndStop(); $('#cl-mute').textContent = cl.mute ? '소리 켜기' : '소리 끄기'; },
+  role(v) { cl.role = v; clSave(); renderClinic(); }, start(v) { startCase(v); }, review() { const d = cl.rec[recKey()], low = clPool().filter(c => d[c.id] < 80).sort((a, b) => d[a.id] - d[b.id]); if (low[0]) startCase(low[0].id); }, // 80점(A) 아래 가운데 가장 낮은 환자부터 exit() { killClinic(); renderClinic(); }, mute() { cl.mute = !cl.mute; if (cl.mute) sndStop(); $('#cl-mute').textContent = cl.mute ? '소리 켜기' : '소리 끄기'; },
   go(v) { const g = cl.g; if (g.end) return; g.spot = v; g.tab = ''; if (cl.room) cl.room.go(v); drawClinic(); }, tab(v) { cl.g.tab = v; drawClinic(); },
   wash() { const g = cl.g; g.wash = true; g.dirty = false; pass(1); say('손을 깨끗이 씻었습니다.'); drawClinic(); },
   ask(v) { const g = cl.g, q = C_ASK.find(x => x[0] === v), own = unkey(g.c.ask).find(x => x[1][0] === v), a = own ? own[2] : q[2]; g.asked.push([v, a]); pass(1); say(`“${a}”`); drawClinic(); },
@@ -4347,7 +4383,7 @@ document.addEventListener('click', e => {
       $('#modes').scrollIntoView({ block: 'start' }); break;
     case 'reset': renderReset(true); break;
     case 'reset-no': renderReset(false); break;
-    case 'reset-yes': st.known.clear(); renderReset(false); fresh(); break;
+    case 'reset-yes': st.known.clear(); rare.fav.clear(); favSave(); renderReset(false); fresh(); break;
   }
 });
 document.addEventListener('change', e => { if (e.target.id === 'ghost') { st.ghost = e.target.checked; if (sk) sk.apply(); }
