@@ -123,7 +123,10 @@ header p { margin: 4px 0 0; color: var(--muted); font-size: 14px }
 .ntag.sel { background: var(--deck); color: var(--on-deck); border-color: var(--deck) }
 .foc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px } .foc-bar .ex { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px } .foc-bar .ex input { flex: 1; min-width: 80px } .search.find { max-width: 320px } #find-out small { color: var(--muted) } #hide-one[hidden], #show-all[hidden] { display: none }
 .sk { cursor: pointer; outline: none } .sk.sel, .sk:focus-visible { filter: drop-shadow(0 0 1.2px var(--ink)) drop-shadow(0 0 1.2px var(--ink)) }
-.fig svg.skinx { max-width: 540px } .skinx .svg-lab { font-size: 13px }
+.stage.skin3 { aspect-ratio: 1 / 1; background: radial-gradient(circle at 50% 40%, #F4EEE8, #CFC5BC 85%) } .stage.skin3 canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px }
+.glf { max-width: 420px; margin: 0 auto } .glf-c { position: relative } .glf canvas { width: 100%; height: auto; display: block } .glf-lab { display: flex; gap: 4px; font-size: 12px; font-weight: 500; line-height: 1.3; margin-top: 2px } .glf-lab span { flex: 1; text-align: center }
+.glf-in { position: absolute; white-space: nowrap; font-size: 11px; font-weight: 500; color: #2A2523; transform: translate(-50%, -50%); pointer-events: none }
+.ecg-cap { display: block; font-size: 12px; color: var(--muted) }
 .deck { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 12px;
   display: flex; flex-direction: column; gap: 2px; min-width: 0 }
 .deck[aria-selected="true"] { border-color: var(--deck); box-shadow: inset 0 0 0 1px var(--deck) }
@@ -277,7 +280,7 @@ footer .row { align-items: center }
 const DX = [
 ['고혈압','Hypertension','순환기','혈관 벽에 가해지는 혈액의 압력이 계속 높은 상태','대부분 증상이 없다. 그래서 "침묵의 살인자"라고 부른다.','진료실 혈압 140/90 mmHg 이상이 보통의 기준. 저염식, 운동, 체중 조절과 혈압약.'],
 ['협심증','Angina pectoris','순환기','심장 근육에 피를 보내는 관상동맥이 좁아져 가슴 통증이 생기는 병','계단을 오르거나 운동할 때 가슴이 조이고, 쉬면 몇 분 안에 가라앉는다.','니트로글리세린, 항혈소판제, 스타틴. 심하면 스텐트 시술.'],
-['심근경색','Myocardial infarction','순환기','관상동맥이 완전히 막혀 심장 근육이 죽어 가는 응급 질환','20~30분 넘게 이어지는 심한 가슴 통증, 식은땀, 숨참. 왼팔이나 턱으로 퍼지기도 한다.','즉시 119. 막힌 혈관을 빨리 뚫는 시술(관상동맥중재술)이 핵심.'],
+['심근경색','Myocardial infarction','순환기','관상동맥이 완전히 막혀 심장 근육이 죽어 가는 응급 질환','20~30분 넘게 이어지는 심한 가슴 통증, 식은땀, 숨참. 왼팔이나 턱으로 퍼지기도 한다.','즉시 119. 막힌 혈관을 빨리 뚫는 시술(관상동맥중재술)이 가장 급하다.'],
 ['심부전','Heart failure','순환기','심장의 펌프 기능이 떨어져 몸에 필요한 만큼 피를 내보내지 못하는 상태','숨참(누우면 더 심함), 다리 부종, 쉽게 피로.','이뇨제, ACE 억제제나 ARB, 베타차단제, SGLT2 억제제. 염분 제한.'],
 ['심방세동','Atrial fibrillation','순환기','심방이 불규칙하고 빠르게 떨리는 가장 흔한 부정맥','두근거림, 불규칙한 맥박. 증상이 없는 경우도 많다.','심방 안에 혈전이 생겨 뇌졸중을 일으킬 수 있어 항응고제를 쓴다. 맥박 조절 약, 시술.'],
 ['뇌졸중','Stroke','순환기','뇌혈관이 막히거나(뇌경색) 터져서(뇌출혈) 뇌 기능이 갑자기 손상되는 병','한쪽 팔다리 마비, 얼굴 처짐, 어눌한 말이 갑자기 나타난다.','즉시 119. 뇌경색은 빨리 도착할수록 혈전을 녹이거나 꺼내는 치료가 가능하다.'],
@@ -293,7 +296,7 @@ const DX = [
 ['충수염','Appendicitis','소화기','맹장 끝에 달린 충수에 염증이 생긴 병. 흔히 "맹장염"이라 부른다.','배꼽 주위에서 시작해 오른쪽 아랫배로 옮겨 가는 통증, 열, 구역.','대부분 수술(충수절제술)로 치료한다.'],
 ['과민성 대장 증후군','Irritable bowel syndrome','소화기','검사에는 이상이 없는데 복통과 배변 습관 변화가 반복되는 기능성 장 질환','복통, 설사나 변비. 변을 보면 나아진다.','식습관과 스트레스 관리, 증상에 맞춘 약.'],
 ['당뇨병','Diabetes mellitus','내분비·대사','인슐린이 부족하거나 잘 듣지 않아 혈당이 높게 유지되는 병','소변이 잦고, 목이 마르고, 많이 먹는데 체중이 준다. 초기에는 증상이 없다.','공복혈당 126 mg/dL 이상 또는 당화혈색소 6.5% 이상이면 진단. 식사, 운동, 약, 인슐린.'],
-['이상지질혈증','Dyslipidemia','내분비·대사','혈액 속 콜레스테롤이나 중성지방 수치가 비정상인 상태','증상이 없다. 혈액검사로 발견한다.','LDL 콜레스테롤을 낮추는 것이 핵심. 대표 약은 스타틴.'],
+['이상지질혈증','Dyslipidemia','내분비·대사','혈액 속 콜레스테롤이나 중성지방 수치가 비정상인 상태','증상이 없다. 혈액검사로 발견한다.','LDL 콜레스테롤을 낮추는 치료를 한다. 대표 약은 스타틴.'],
 ['갑상선기능저하증','Hypothyroidism','내분비·대사','갑상선 호르몬이 부족해 몸의 대사가 느려지는 병','피로, 추위를 탐, 체중 증가, 변비, 부종.','갑상선 호르몬제(레보티록신)로 보충한다.'],
 ['갑상선기능항진증','Hyperthyroidism','내분비·대사','갑상선 호르몬이 넘쳐 몸의 대사가 지나치게 빨라지는 병','두근거림, 더위를 탐, 체중 감소, 손 떨림.','항갑상선제, 방사성 요오드, 수술. 대표 원인은 그레이브스병.'],
 ['통풍','Gout','내분비·대사','요산 결정이 관절에 쌓여 갑자기 심한 염증을 일으키는 병','엄지발가락 관절이 밤사이 붓고 빨개지며 몹시 아프다.','발작 때는 소염제나 콜키신, 평소에는 요산을 낮추는 약. 술과 과당 줄이기.'],
@@ -511,7 +514,7 @@ RX.push(
 ['프레가발린','Pregabalin','리리카','해열·진통','신경병증 통증 약','과민해진 신경 신호를 가라앉힌다. 당뇨병 신경병증과 대상포진 후 신경통에 쓴다.','어지러움, 졸림, 부종.'],
 ['스피로노락톤','Spironolactone','알닥톤','혈압·심장','칼륨보존 이뇨제','알도스테론의 작용을 막아 나트륨은 내보내고 칼륨은 지킨다. 심부전과 간경변 복수에 쓴다.','고칼륨혈증 주의. 남성은 가슴이 커질 수 있다.'],
 ['디곡신','Digoxin','디고신','혈압·심장','강심배당체','심장 수축력을 높이고 맥박을 늦춘다. 심부전과 심방세동에 쓴다.','안전한 용량 범위가 좁아 혈중 농도를 잰다. 구역, 시야가 노랗게 보임, 부정맥은 중독 신호다.'],
-['사쿠비트릴/발사르탄','Sacubitril/valsartan','엔트레스토','혈압·심장','ARNI (심부전 약)','ARB에 네프릴리신 억제제를 합쳐 심장에 이로운 펩티드를 늘린다. 박출률이 떨어진 심부전의 핵심 약이다.','저혈압, 고칼륨혈증. ACE 억제제와 함께 쓰지 않는다.'],
+['사쿠비트릴/발사르탄','Sacubitril/valsartan','엔트레스토','혈압·심장','ARNI (심부전 약)','ARB에 네프릴리신 억제제를 합쳐 심장에 이로운 펩티드를 늘린다. 박출률이 떨어진 심부전에 먼저 쓰는 약이다.','저혈압, 고칼륨혈증. ACE 억제제와 함께 쓰지 않는다.'],
 ['에녹사파린','Enoxaparin','크렉산','항혈전','저분자량 헤파린 (주사 항응고제)','피하주사로 맞는 항응고제. 수술 뒤 혈전 예방과 심부정맥혈전증 치료에 쓴다.','출혈, 주사 부위 멍. 콩팥 기능이 나쁘면 용량을 줄인다.'],
 ['피오글리타존','Pioglitazone','액토스','당뇨','티아졸리딘디온','지방과 근육 세포가 인슐린에 잘 반응하도록 만든다.','체중 증가, 부종. 심부전 환자에게는 쓰지 않는다.'],
 ['돔페리돈','Domperidone','모티리움','소화기','위장운동 촉진제','도파민 수용체를 막아 위 배출을 빠르게 하고 구역을 줄인다.','드물게 심장 리듬 이상이 있어 짧게 쓴다.'],
@@ -1319,7 +1322,7 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|대뇌겉질은 두께 2~4mm의 회색질로, 새겉질은 6개 층으로 되어 있다. 신경세포는 약 860억 개이고 별아교세포, 희소돌기아교세포, 미세아교세포가 이를 돕는다.
 혈액 공급|속목동맥과 척추동맥이 뇌바닥에서 대뇌동맥고리(윌리스 고리)를 만든다. 여기서 앞·중간·뒤대뇌동맥이 나온다. 몸무게의 2%지만 산소의 약 20%를 쓴다.
 신경|뇌 조직에는 통증 수용체가 없다. 두통은 주로 삼차신경이 맡는 뇌막과 혈관에서 온다.
-핵심 기능|혈액뇌장벽이 혈액 속 물질을 가려 들인다. 그래서 뇌에 듣는 약은 지방에 잘 녹거나 전용 운반체를 타야 한다.
+하는 일|혈액뇌장벽이 혈액 속 물질을 가려 들인다. 그래서 뇌에 듣는 약은 지방에 잘 녹거나 전용 운반체를 타야 한다.
 임상 포인트|중간대뇌동맥이 막히면 반대쪽 얼굴과 팔이 다리보다 더 약해진다. 언어 우세 반구(대개 왼쪽)라면 실어증이 함께 온다.
 #brain_cbr
 구조|바깥의 회색질이 신호를 처리하고, 안쪽의 백질이 신호를 나른다. 좌우 반구는 뇌들보로 이어진다.
@@ -1386,19 +1389,19 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|바깥은 각막과 공막, 가운데는 홍채·섬모체·맥락막, 안쪽은 망막이다. 망막은 10층이고, 막대세포는 어두운 곳을, 원뿔세포는 색과 세밀한 시력을 맡는다.
 혈액 공급|속목동맥에서 나온 눈동맥. 망막 안쪽은 망막중심동맥이, 바깥쪽은 맥락막이 먹인다. 망막중심동맥은 다른 길이 없는 끝동맥이다.
 신경|시각은 2번. 눈 움직임은 3·4·6번 뇌신경. 각막 감각은 삼차신경의 눈신경.
-핵심 기능|각막이 빛을 가장 많이 꺾고, 수정체가 두께를 바꿔 초점을 맞춘다.
+하는 일|각막이 빛을 가장 많이 꺾고, 수정체가 두께를 바꿔 초점을 맞춘다.
 임상 포인트|갑자기 통증 없이 한 눈이 안 보이면 망막동맥 폐쇄나 망막박리를 의심한다. 눈 통증, 충혈, 두통에 동공이 중간쯤 커져 굳어 있으면 급성 폐쇄각녹내장이다. 모두 응급이다.
 #ear
 미세 구조|달팽이관의 코르티기관에 털세포가 있다. 속털세포가 소리를 신호로 바꾸고 바깥털세포가 소리를 증폭한다. 상한 털세포는 다시 나지 않는다.
 혈액 공급|속귀는 대개 앞아래소뇌동맥에서 나온 미로동맥 하나에 의지한다.
 신경|속귀신경(8번). 얼굴신경(7번)이 가운데귀 벽을 지난다.
-핵심 기능|고막과 귓속뼈 3개가 소리를 약 20배 키워 속귀로 전한다. 반고리관은 회전을, 둥근주머니와 타원주머니는 중력과 직선 움직임을 느낀다.
+하는 일|고막과 귓속뼈 3개가 소리를 약 20배 키워 속귀로 전한다. 반고리관은 회전을, 둥근주머니와 타원주머니는 중력과 직선 움직임을 느낀다.
 임상 포인트|웨버 검사에서 소리가 전음성 난청이면 나쁜 쪽으로, 감각신경성 난청이면 좋은 쪽으로 치우친다. 갑작스러운 감각신경성 난청은 빨리 스테로이드 치료를 시작해야 한다.
 #nose
 미세 구조|코안은 섬모와 술잔세포가 있는 호흡상피로 덮이고, 천장에는 후각상피가 있다.
 혈액 공급|위턱동맥의 나비입천장동맥과 눈동맥의 벌집동맥. 코중격 앞쪽에서 여러 동맥이 만난다(키셀바흐 부위).
 신경|냄새는 1번, 일반 감각은 삼차신경. 인두는 혀인두신경(9번)과 미주신경(10번).
-핵심 기능|공기를 데우고 적시고 거른다. 삼킬 때는 후두덮개가 기도를 덮는다.
+하는 일|공기를 데우고 적시고 거른다. 삼킬 때는 후두덮개가 기도를 덮는다.
 임상 포인트|코피의 약 90%는 키셀바흐 부위에서 나므로 콧방울을 앞으로 숙여 누른다. 성인의 한쪽 삼출성 중이염은 코인두암을 확인한다.
 #nose_lar
 구조|방패연골, 반지연골, 모뿔연골이 뼈대이고 성대주름이 소리를 만든다.
@@ -1411,13 +1414,13 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|한 겹의 소포세포가 콜로이드를 둘러싼 공 모양 소포로 되어 있다. 소포 사이의 C세포는 칼시토닌을 만든다.
 혈액 공급|바깥목동맥의 위갑상동맥, 갑상목동맥의 아래갑상동맥.
 신경|되돌이후두신경이 바로 뒤를 지난다.
-핵심 기능|요오드를 모아 T4와 T3를 만든다. 피에서는 T4가 많고, 조직에서 활성형인 T3로 바뀐다.
+하는 일|요오드를 모아 T4와 T3를 만든다. 피에서는 T4가 많고, 조직에서 활성형인 T3로 바뀐다.
 임상 포인트|1차 선별 검사는 TSH다. 수술 뒤 손발이 저리면 부갑상샘 손상으로 인한 저칼슘혈증을, 목소리가 쉬면 되돌이후두신경 손상을 의심한다.
 #lung
 미세 구조|폐포는 약 3억~5억 개다. 얇은 제1형 세포로 가스가 오가고, 제2형 세포가 표면활성제를 만든다. 공기와 피 사이 벽은 1µm보다 얇다.
 혈액 공급|폐동맥은 가스 교환용 정맥피를, 대동맥에서 나온 기관지동맥은 폐 조직을 먹이는 산소 많은 피를 나른다.
 신경|부교감신경(미주신경)은 기관지를 좁히고, 교감신경 신호(β2)는 넓힌다. 폐 자체는 아픔을 못 느끼고 벽쪽 가슴막이 느낀다.
-핵심 기능|환기와 혈류의 비율이 맞아야 산소가 잘 실린다. 중력 때문에 아래쪽 폐에 피와 공기가 모두 더 많이 간다.
+하는 일|환기와 혈류의 비율이 맞아야 산소가 잘 실린다. 중력 때문에 아래쪽 폐에 피와 공기가 모두 더 많이 간다.
 임상 포인트|갑작스러운 호흡 곤란과 가슴막성 통증에 다리 부종이 있으면 폐색전증을 의심한다. 가슴관은 신경과 혈관을 피해 갈비뼈 위 가장자리로 넣는다.
 #lung_r
 구조|3엽 10구역. 수평틈새와 빗틈새가 나눈다.
@@ -1447,7 +1450,7 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|심근세포는 가지를 치고 사이원반으로 이어져 한 덩어리처럼 수축한다. 바깥막, 심근층, 속막의 세 층이다.
 혈액 공급|왼·오른 관상동맥. 왼심실은 주로 이완기에 피를 받는다. 그래서 맥박이 너무 빠르면 피가 모자란다.
 신경|굴심방결절(분당 60~100회)에서 시작해 방실결절, 히스다발, 푸르키니에섬유로 퍼진다. 교감은 빠르게, 미주신경은 느리게 한다.
-핵심 기능|심박출량은 1회 박출량과 심박수의 곱으로, 쉴 때 약 5L/분이다. 정상 박출률은 약 55~70%다.
+하는 일|심박출량은 1회 박출량과 심박수의 곱으로, 쉴 때 약 5L/분이다. 정상 박출률은 약 55~70%다.
 임상 포인트|가슴 압박감이 20분 넘게 이어지면 심근경색을 의심하고 10분 안에 심전도를 찍는다. 당뇨 환자와 고령자, 여성은 숨참이나 메스꺼움만 보이기도 한다.
 #heart_wall
 미세 구조|왼심실벽이 약 10mm로 오른심실의 약 3배다. 온몸으로 밀어 내는 압력이 높기 때문이다.
@@ -1495,13 +1498,13 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|육각형 간소엽의 가운데에 중심정맥, 모서리에 문맥·간동맥·쓸개관이 있다. 간세포 판 사이의 굴모세혈관에 쿠퍼세포(큰포식세포)가 있다.
 혈액 공급|피의 약 75%는 문맥, 25%는 간동맥에서 온다. 산소는 둘이 절반쯤씩 댄다.
 신경|간 조직은 아픔을 못 느낀다. 겉의 피막이 늘어나면 아프고, 가로막신경을 거쳐 오른쪽 어깨가 아프기도 하다.
-핵심 기능|알부민과 응고 인자 생산, 당 저장과 새로 만들기, 암모니아를 요소로 바꾸기, 약물 대사(CYP450).
+하는 일|알부민과 응고 인자 생산, 당 저장과 새로 만들기, 암모니아를 요소로 바꾸기, 약물 대사(CYP450).
 임상 포인트|간의 합성 능력은 AST·ALT가 아니라 알부민, 빌리루빈, PT(INR)로 본다. 소엽 중심부는 산소가 가장 적고 CYP450이 많아 쇼크와 아세트아미노펜 중독에 먼저 상한다.
 #stomach
 미세 구조|벽세포는 위산과 내인자, 으뜸세포는 펩시노겐, G세포는 가스트린, 점액세포는 점액과 중탄산을 낸다.
 혈액 공급|복강동맥의 가지. 작은굽이는 왼·오른위동맥, 큰굽이는 왼·오른위그물막동맥.
 신경|미주신경이 산 분비와 운동을 늘린다.
-핵심 기능|pH 1~2의 산으로 살균하고 단백질을 풀어 낸다. 내인자가 있어야 비타민 B12가 돌창자에서 흡수된다.
+하는 일|pH 1~2의 산으로 살균하고 단백질을 풀어 낸다. 내인자가 있어야 비타민 B12가 돌창자에서 흡수된다.
 임상 포인트|궤양의 2대 원인은 헬리코박터균과 소염진통제(NSAID)다. 위를 많이 잘라 내면 몇 년 뒤 B12 결핍 빈혈이 올 수 있다.
 #st_es
 미세 구조|마찰에 강한 중층편평상피. 근육은 위 1/3이 가로무늬근, 아래 1/3이 민무늬근이고 가운데는 섞여 있다. 바깥에 장막이 거의 없다.
@@ -1514,24 +1517,24 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|한 겹 원주상피가 물을 흡수해 담즙을 5~10배 이상 진하게 만든다. 점막밑층이 없다.
 혈액 공급|쓸개동맥. 대개 오른간동맥에서 나온다.
 신경|지방이 샘창자에 들어오면 콜레시스토키닌(CCK)이 나와 담낭을 짜고 오디조임근을 푼다.
-핵심 기능|담즙산이 지방을 잘게 나누어 지용성 비타민 A·D·E·K가 흡수된다.
+하는 일|담즙산이 지방을 잘게 나누어 지용성 비타민 A·D·E·K가 흡수된다.
 임상 포인트|오른쪽 갈비뼈 아래를 누른 채 숨을 들이쉬다 아파서 멈추면 머피 징후 양성으로 급성 담낭염을 시사한다. 열, 황달, 오른윗배 통증이 함께 오면 담관염이다.
 #spleen
 미세 구조|백색속질은 림프구가 모인 면역 부위, 적색속질은 늙은 적혈구를 거르는 부위다.
 혈액 공급|복강동맥의 지라동맥. 정맥피는 문맥으로 간다.
-핵심 기능|캡슐이 있는 세균(폐렴구균, 수막구균, 헤모필루스)을 없애는 데 중요하다.
+하는 일|캡슐이 있는 세균(폐렴구균, 수막구균, 헤모필루스)을 없애는 데 중요하다.
 임상 포인트|배를 다친 뒤 왼쪽 어깨가 아프면 비장 파열을 의심한다. 비장을 떼면 위 세 가지 균의 백신을 맞고, 열이 나면 바로 치료받는다.
 #pancreas
 미세 구조|대부분은 효소를 만드는 샘꽈리다. 랑게르한스섬은 부피의 1~2%로, 베타세포가 인슐린, 알파세포가 글루카곤을 낸다.
 혈액 공급|머리는 위·아래이자샘창자동맥, 몸통과 꼬리는 지라동맥.
 신경|통증은 복강신경얼기를 거쳐 명치와 등으로 느껴진다.
-핵심 기능|세크레틴은 중탄산을, 콜레시스토키닌은 효소를 내보내게 한다. 효소는 샘창자에서 활성화된다.
+하는 일|세크레틴은 중탄산을, 콜레시스토키닌은 효소를 내보내게 한다. 효소는 샘창자에서 활성화된다.
 임상 포인트|급성 췌장염은 특징적 통증, 리파아제 3배 이상 상승, 영상 소견 가운데 둘 이상이면 진단한다. 원인은 담석과 술이 가장 많다. 통증 없는 황달은 머리 쪽 암을 생각한다.
 #kidney
 미세 구조|한쪽에 콩팥단위가 약 100만 개 있다. 토리의 여과막은 구멍 난 내피, 바닥막, 발세포의 세 겹이다.
 혈액 공급|심박출량의 약 20%가 온다. 왼콩팥정맥은 대동맥 앞을 지나고 왼쪽 부신·생식샘정맥을 받는다.
 신경|통증은 T10~L1 높이의 옆구리에서 사타구니로 뻗친다.
-핵심 기능|하루 약 180L를 거르고 99%를 다시 흡수한다. 레닌, 에리트로포이에틴, 활성 비타민 D를 낸다.
+하는 일|하루 약 180L를 거르고 99%를 다시 흡수한다. 레닌, 에리트로포이에틴, 활성 비타민 D를 낸다.
 임상 포인트|사구체여과율(eGFR)이 60 미만이거나 단백뇨가 3개월 넘게 이어지면 만성콩팥병이다. 크레아티닌은 기능이 절반쯤 줄 때까지 정상일 수 있다.
 #kid_k
 구조|겉질에 토리가, 속질에 헨레고리와 집합관이 있다. 오른쪽이 간 때문에 조금 낮다.
@@ -1543,7 +1546,7 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|융모가 없고 곧은 움과 술잔세포가 많다. 세로근은 세 줄의 잘록창자띠로 모여 있다.
 혈액 공급|가로잘록창자의 2/3까지는 위창자간막동맥, 그 뒤는 아래창자간막동맥.
 신경|근육층신경얼기가 운동을 맡는다. 이 신경절이 선천적으로 없으면 히르슈슈프룽병이다.
-핵심 기능|물과 전해질을 흡수하고, 세균이 섬유질을 짧은사슬지방산으로 바꾼다.
+하는 일|물과 전해질을 흡수하고, 세균이 섬유질을 짧은사슬지방산으로 바꾼다.
 임상 포인트|두 동맥이 만나는 지라굽이는 혈압이 떨어질 때 허혈이 잘 온다. 50세 이상에서 원인 모를 철결핍빈혈이 있으면 대장암을 확인한다.
 #co_cec
 구조|대장의 시작. 지름이 가장 크다.
@@ -1565,7 +1568,7 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|주름, 융모, 미세융모가 흡수 면적을 크게 늘린다. 움의 줄기세포가 3~5일마다 상피를 새로 바꾼다.
 혈액 공급|위창자간막동맥.
 신경|미주신경과 창자 스스로의 신경계(근육층·점막밑신경얼기).
-핵심 기능|철은 샘창자, 엽산은 주로 빈창자, 비타민 B12와 담즙산은 돌창자 끝에서 흡수된다.
+하는 일|철은 샘창자, 엽산은 주로 빈창자, 비타민 B12와 담즙산은 돌창자 끝에서 흡수된다.
 임상 포인트|진찰 소견에 비해 배가 심하게 아프고 심방세동이 있으면 창자간막동맥 색전을 의심한다. 장폐색의 가장 흔한 원인은 이전 수술로 생긴 유착이다.
 #bw_du
 구조|길이 약 25cm, C자 모양. 둘째 부분에 담즙과 췌장액이 나오는 큰샘창자유두가 있다.
@@ -1580,7 +1583,7 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|늘어나면 얇아지는 이행상피와, 그 아래 배뇨근으로 되어 있다.
 혈액 공급|속엉덩동맥의 위·아래방광동맥.
 신경|부교감(S2~S4)이 배뇨근을 짜고, 교감(T11~L2)이 풀어 소변을 모은다. 바깥조임근은 음부신경이 맡는다.
-핵심 기능|약 150~200mL에서 마렵기 시작하고 400~500mL까지 담는다.
+하는 일|약 150~200mL에서 마렵기 시작하고 400~500mL까지 담는다.
 임상 포인트|통증 없는 육안 혈뇨는 방광암을 먼저 확인한다. 가장 큰 위험 요인은 흡연이다.
 #bl_ur
 구조|남성은 약 20cm, 여성은 약 4cm다. 여성이 방광염에 잘 걸리는 이유다.
@@ -1589,19 +1592,19 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|15~20개의 엽이 젖꼭지로 모인다. 끝의 종말관소엽단위에서 대부분의 암이 시작된다. 안쪽 샘상피와 바깥쪽 근상피의 두 겹이 정상이다.
 혈액 공급|속가슴동맥과 가쪽가슴동맥.
 신경|넷째~여섯째 갈비사이신경. 젖꼭지는 T4 피부분절이다.
-핵심 기능|프로락틴이 젖을 만들고 옥시토신이 젖을 내보낸다.
+하는 일|프로락틴이 젖을 만들고 옥시토신이 젖을 내보낸다.
 임상 포인트|림프의 약 75%가 겨드랑이로 간다. 그래서 암 수술 때 감시림프절을 확인한다. 암은 위 바깥쪽 사분면에 가장 많다.
 #adrenal
 미세 구조|겉질은 바깥부터 토리층(알도스테론), 다발층(코르티솔), 그물층(안드로겐)이다. 속질은 아드레날린을 만드는 크롬친화세포다.
 혈액 공급|위·중간·아래부신동맥 세 갈래. 정맥은 오른쪽이 아래대정맥, 왼쪽이 왼콩팥정맥으로 간다.
 신경|속질은 교감신경절이전섬유가 바로 자극한다.
-핵심 기능|코르티솔은 아침에 가장 높다. 알도스테론은 나트륨을 붙잡고 칼륨을 내보낸다.
+하는 일|코르티솔은 아침에 가장 높다. 알도스테론은 나트륨을 붙잡고 칼륨을 내보낸다.
 임상 포인트|스테로이드를 오래 쓰다 갑자기 끊으면 부신 위기(저혈압, 저혈당)가 온다. 두통, 두근거림, 땀이 발작처럼 오면 갈색세포종을 의심한다.
 #prostate
 미세 구조|샘상피와 섬유근육 버팀질로 되어 있다. 이행구역, 중심구역, 말초구역으로 나뉜다.
 혈액 공급|주로 아래방광동맥.
 신경|발기를 맡는 신경혈관다발이 뒤가쪽에 붙어 지난다.
-핵심 기능|PSA가 든 액을 내 정액을 묽게 한다.
+하는 일|PSA가 든 액을 내 정액을 묽게 한다.
 임상 포인트|비대증은 요도 둘레의 이행구역에, 암은 손가락으로 만져지는 말초구역에 잘 생긴다. PSA는 암이 아니어도 비대증과 염증에서 오른다.
 #pr_sv
 기능|정액 부피의 약 60~70%를 만들고 정자의 연료인 과당을 준다.
@@ -1609,7 +1612,7 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|자궁속막의 기능층은 생리 때 떨어지고 바닥층이 다시 만든다. 그 바깥은 두꺼운 민무늬근층이다.
 혈액 공급|속엉덩동맥의 자궁동맥. 요관 바로 위를 건너간다.
 신경|몸통의 통증은 T10~L1, 자궁목의 통증은 S2~S4로 느낀다.
-핵심 기능|에스트로겐이 속막을 두껍게 하고 프로게스테론이 착상할 수 있게 바꾼다.
+하는 일|에스트로겐이 속막을 두껍게 하고 프로게스테론이 착상할 수 있게 바꾼다.
 임상 포인트|폐경 뒤의 출혈은 자궁속막암이 아닌지 확인한다. 근종은 가장 흔한 양성 종양이다.
 #ut_cx
 미세 구조|바깥은 중층편평상피, 안쪽 관은 원주상피다. 둘이 만나는 변형대에서 암이 시작된다.
@@ -1619,7 +1622,7 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 혈액 공급|배대동맥에서 바로 나온 난소동맥.
 임상 포인트|갑작스러운 한쪽 아랫배 통증과 메스꺼움은 난소 꼬임을 의심한다. 난소암은 초기 증상이 거의 없다.
 #ovary
-핵심 기능|LH가 급히 오른 뒤 약 36시간 안에 배란한다. 속막세포와 과립층세포가 함께 에스트로겐을 만든다.
+하는 일|LH가 급히 오른 뒤 약 36시간 안에 배란한다. 속막세포와 과립층세포가 함께 에스트로겐을 만든다.
 임상 포인트|가임기 여성의 아랫배 통증은 임신 검사부터 한다. 자궁외임신을 놓치지 않기 위해서다.
 #ov_tube
 구조|깔때기, 팽대, 잘룩, 자궁 부분으로 나뉜다. 수정은 주로 팽대에서 일어난다.
@@ -1628,16 +1631,16 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 미세 구조|가운데 H자 회색질을 백질이 둘러싼다. 앞뿔은 운동, 뒤뿔은 감각을 맡는다.
 혈액 공급|앞척수동맥 하나가 앞 2/3을, 뒤척수동맥 둘이 뒤 1/3을 먹인다.
 신경|척수신경 31쌍. 성인의 척수는 L1~L2 높이에서 끝나고 그 아래는 말총이다.
-핵심 기능|가쪽겉질척수로는 운동, 척수시상로는 통증과 온도, 뒤기둥은 진동과 위치 감각을 나른다.
+하는 일|가쪽겉질척수로는 운동, 척수시상로는 통증과 온도, 뒤기둥은 진동과 위치 감각을 나른다.
 임상 포인트|요추천자는 L3~L4나 L4~L5에서 한다. 안장 부위 감각 저하, 소변 못 봄, 양다리 힘 빠짐은 말총증후군으로, 응급 수술이 필요하다.
 #marrow
 미세 구조|적색골수에는 조혈세포가, 황색골수에는 지방이 많다. 거핵세포 하나가 혈소판 수천 개를 만든다.
-핵심 기능|조혈모세포가 모든 혈액세포를 만든다. 성인은 골반뼈, 복장뼈, 척추뼈, 갈비뼈에서 주로 만든다.
+하는 일|조혈모세포가 모든 혈액세포를 만든다. 성인은 골반뼈, 복장뼈, 척추뼈, 갈비뼈에서 주로 만든다.
 임상 포인트|골수 검사는 주로 뒤위엉덩뼈가시에서 한다. 혈구 세 가지가 모두 줄면 재생불량빈혈, 백혈병, B12 결핍 등을 구별한다.
 #vessel
 미세 구조|속막, 중간막, 바깥막의 세 층이다. 큰동맥은 탄력섬유, 중간 동맥은 민무늬근이 많다. 정맥은 벽이 얇고 판막이 있다.
 신경|교감신경이 세동맥을 조여 혈압을 조절한다. 저항의 대부분이 세동맥에 있다.
-핵심 기능|온몸 혈액의 약 2/3는 정맥에 있다. 내피는 산화질소로 혈관을 넓히고 혈전을 막는다.
+하는 일|온몸 혈액의 약 2/3는 정맥에 있다. 내피는 산화질소로 혈관을 넓히고 혈전을 막는다.
 임상 포인트|혈전의 세 조건은 혈류 정체, 내피 손상, 과응고다(피르호의 세 요소).
 #ves_aorta
 미세 구조|중간막에 탄력판이 수십 겹 쌓여 심장이 쉴 때도 피를 밀어 준다.
@@ -1670,7 +1673,7 @@ const BODY_DEEP = {}; { let cur; for (const l of `#brain
 임상 포인트|건강한 치은 틈은 1~3mm다. 4mm 이상 깊고 뼈가 녹으면 치주염이다. 페니토인, 사이클로스포린, 칼슘통로차단제(암로디핀 등)는 잇몸을 두껍게 만들 수 있다.
 #thymus
 미세 구조|겉질에서 T세포가 고르고 늘어난다. 속질에는 하살소체가 있다.
-핵심 기능|자기 조직을 공격하는 T세포를 골라 없앤다. 사춘기 뒤로 지방으로 바뀌며 줄어든다.
+하는 일|자기 조직을 공격하는 T세포를 골라 없앤다. 사춘기 뒤로 지방으로 바뀌며 줄어든다.
 임상 포인트|중증근무력증 환자의 약 10~15%에 가슴샘종이 있다. 그래서 진단하면 가슴 CT를 찍는다.
 #optic
 구조|시각교차에서 코쪽 망막 섬유만 반대편으로 건너간다.
@@ -2379,9 +2382,97 @@ for (const d in DECKS) DECKS[d].items.forEach(it => {
 });
 /* ---------- 병변 일러스트와 실제 사진 ---------- */
 // 조직 단면을 단순화해 직접 그린 그림. 칸마다 100(세 칸) 또는 150(두 칸) 너비, 높이 100.
-const lab = (x, t) => `<text class="svg-lab" x="${x}" y="118" text-anchor="middle">${t}</text>`;
-const two = (a, b, la, lb) => `<svg viewBox="0 0 320 124" role="img" aria-label="${la}와 ${lb} 비교 그림"><g>${a}</g><g transform="translate(170 0)">${b}</g>${lab(75, la)}${lab(245, lb)}</svg>`;
-const three = (a, b, c, la, lb, lc) => `<svg viewBox="0 0 320 124" role="img" aria-label="${la}, ${lb}, ${lc} 비교 그림"><g>${a}</g><g transform="translate(110 0)">${b}</g><g transform="translate(220 0)">${c}</g>${lab(50, la)}${lab(160, lb)}${lab(270, lc)}</svg>`;
+// 도형은 SVG 문법(원, 타원, 네모, 경로, 꺾은선)으로 적어 두고, 그리는 것은 three.js가 한다. 글자만 HTML로 얹는다.
+const GLF = [], TCLS = { tp: '--t-pink', tr: '--t-red', tf: '--t-fat', tb: '--t-bone', tc: '--t-cart', td: '--t-dark', te: '--t-epi', tl: '--t-liver', tg: '--t-gall', tv: '--t-vein', tn: '--t-nerve', tx: '--t-cloud', tw: '--surface' };
+const glFig = (cells, labs, aria) => { const txt = [];
+  cells = cells.map(([dx, m]) => [dx, m.replace(/<text[^>]*x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]*)<\/text>/g, (_, x, y, t) => { txt.push([+x + dx, +y, t]); return ''; })]); GLF.push(cells);
+  return `<div class="glf" role="img" aria-label="${aria}"><div class="glf-c"><canvas data-glf="${GLF.length - 1}" width="960" height="312"></canvas>${txt.map(([x, y, t]) => `<span class="glf-in" aria-hidden="true" style="left:${x / 3.2}%;top:${(y - 4) / 1.04}%">${t}</span>`).join('')}</div><div class="glf-lab" aria-hidden="true">${labs.map(([, t]) => `<span>${t}</span>`).join('')}</div></div>`; };
+const two = (a, b, la, lb) => glFig([[0, a], [170, b]], [[75, la], [245, lb]], `${la}와 ${lb} 비교 그림`);
+const three = (a, b, c, la, lb, lc) => glFig([[0, a], [110, b], [220, c]], [[50, la], [160, lb], [270, lc]], `${la}, ${lb}, ${lc} 비교 그림`);
+// 경로 글자(M L H V Q C A Z)를 점 목록으로 푼다
+function pathPts(d) {
+  const tk = d.match(/[MLHVQCAZmlhvqcaz]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], out = []; let i = 0, x = 0, y = 0, sx = 0, sy = 0, cur = null, cmd = '';
+  const num = () => +tk[i++], add = (px, py) => { cur.pts.push([px, py]); x = px; y = py; };
+  while (i < tk.length) {
+    if (/[a-z]/i.test(tk[i])) cmd = tk[i++];
+    const C = cmd.toUpperCase(), rel = cmd !== C, ox = rel ? x : 0, oy = rel ? y : 0, x0 = x, y0 = y;
+    if (C === 'M') { cur = { pts: [], closed: false }; out.push(cur); add(ox + num(), oy + num()); sx = x; sy = y; cmd = rel ? 'l' : 'L'; }
+    else if (!cur) i++;
+    else if (C === 'L') add(ox + num(), oy + num());
+    else if (C === 'H') add(ox + num(), y);
+    else if (C === 'V') add(x, oy + num());
+    else if (C === 'Q') { const a = ox + num(), b = oy + num(), e = ox + num(), f = oy + num(); for (let k = 1; k <= 10; k++) { const t = k / 10, u = 1 - t; add(u * u * x0 + 2 * u * t * a + t * t * e, u * u * y0 + 2 * u * t * b + t * t * f); } }
+    else if (C === 'C') { const a = ox + num(), b = oy + num(), c = ox + num(), g = oy + num(), e = ox + num(), f = oy + num(); for (let k = 1; k <= 12; k++) { const t = k / 12, u = 1 - t; add(u * u * u * x0 + 3 * u * u * t * a + 3 * u * t * t * c + t * t * t * e, u * u * u * y0 + 3 * u * u * t * b + 3 * u * t * t * g + t * t * t * f); } }
+    else if (C === 'A') { let rx = Math.abs(num()), ry = Math.abs(num()); const ph = num() * Math.PI / 180, fa = num(), fs = num(), x1 = ox + num(), y1 = oy + num(); if (!rx || !ry) { add(x1, y1); continue; }
+      const cp = Math.cos(ph), sp = Math.sin(ph), dx = (x0 - x1) / 2, dy = (y0 - y1) / 2, xp = cp * dx + sp * dy, yp = -sp * dx + cp * dy, l = xp * xp / (rx * rx) + yp * yp / (ry * ry); if (l > 1) { rx *= Math.sqrt(l); ry *= Math.sqrt(l); }
+      const q = Math.sqrt(Math.max(0, (rx * rx * ry * ry - rx * rx * yp * yp - ry * ry * xp * xp) / (rx * rx * yp * yp + ry * ry * xp * xp || 1))) * (fa === fs ? -1 : 1), cxp = q * rx * yp / ry, cyp = -q * ry * xp / rx;
+      const cx = cp * cxp - sp * cyp + (x0 + x1) / 2, cy = sp * cxp + cp * cyp + (y0 + y1) / 2, ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+      const t1 = ang(1, 0, (xp - cxp) / rx, (yp - cyp) / ry); let dt = ang((xp - cxp) / rx, (yp - cyp) / ry, (-xp - cxp) / rx, (-yp - cyp) / ry); if (!fs && dt > 0) dt -= 2 * Math.PI; if (fs && dt < 0) dt += 2 * Math.PI;
+      const n = Math.max(6, Math.ceil(Math.abs(dt) * 8)); for (let k = 1; k <= n; k++) { const t = t1 + dt * k / n; add(cx + rx * Math.cos(t) * cp - ry * Math.sin(t) * sp, cy + rx * Math.cos(t) * sp + ry * Math.sin(t) * cp); } }
+    else if (C === 'Z') { cur.closed = true; x = sx; y = sy; cmd = ''; }
+    else i++;
+  }
+  return out;
+}
+// 점 목록을 두께가 있는 띠로 만든다(WebGL 선은 굵기를 못 준다)
+function ribbonGeo(T, pts, w, closed) {
+  const n = pts.length, pos = [], idx = [], at = k => pts[(k + n) % n];
+  for (let k = 0; k < n; k++) { const a = closed || k ? at(k - 1) : at(k), b = at(k), c = closed || k < n - 1 ? at(k + 1) : at(k);
+    let ax = b[0] - a[0], ay = b[1] - a[1], bx = c[0] - b[0], by = c[1] - b[1], la = Math.hypot(ax, ay) || 1, lb = Math.hypot(bx, by) || 1; ax /= la; ay /= la; bx /= lb; by /= lb;
+    if (!closed && !k) { ax = bx; ay = by; } if (!closed && k === n - 1) { bx = ax; by = ay; }
+    let nx = -(ay + by), ny = ax + bx, ln = Math.hypot(nx, ny); if (ln < .2) { nx = -ay; ny = ax; ln = 1; } nx /= ln; ny /= ln; const m = Math.min(2.5, 1 / Math.max(.2, nx * -ay + ny * ax)) * w / 2;
+    pos.push(b[0] + nx * m, b[1] + ny * m, 0, b[0] - nx * m, b[1] - ny * m, 0); }
+  for (let k = 0; k < (closed ? n : n - 1); k++) { const a = 2 * k, b = 2 * ((k + 1) % n); idx.push(a, a + 1, b, a + 1, b + 1, b); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g;
+}
+// 그림 조각 하나를 장면에 올린다. 뒤에 적힌 도형일수록 위에 쌓인다
+function glfBuild(T, scene, markup, dx, z0) {
+  const css = getComputedStyle(document.documentElement), val = v => { const m = /var\((--[\w-]+)\)/.exec(v); return (m ? css.getPropertyValue(m[1]) : v).trim(); }, col = v => new T.Color(val(v)).convertSRGBToLinear();
+  const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`, 'image/svg+xml'); let z = z0;
+  const walk = (node, M) => { for (const el of node.children) {
+    let m = M; for (const [, f, a] of (el.getAttribute('transform') || '').matchAll(/(translate|scale)\(([^)]*)\)/g)) { const v = a.split(/[\s,]+/).map(Number); m = f === 'translate' ? [m[0], m[1] + m[0] * v[0], m[2] + m[0] * (v[1] || 0)] : [m[0] * v[0], m[1], m[2]]; }
+    if (el.tagName === 'g') { walk(el, m); continue; }
+    const A = k => +el.getAttribute(k) || 0, st = Object.fromEntries((el.getAttribute('style') || '').split(';').filter(Boolean).map(p => p.split(':').map(x => x.trim()))), cls = el.getAttribute('class') || '';
+    let subs = [];
+    if (el.tagName === 'circle' || el.tagName === 'ellipse') { const rx = A('r') || A('rx'), ry = A('r') || A('ry'), p = []; for (let k = 0; k < 40; k++) p.push([A('cx') + rx * Math.cos(k / 40 * 2 * Math.PI), A('cy') + ry * Math.sin(k / 40 * 2 * Math.PI)]); subs = [{ pts: p, closed: true }]; }
+    else if (el.tagName === 'rect') { const x = A('x'), y = A('y'), w = A('width'), h = A('height'), r = Math.min(A('rx'), w / 2, h / 2), p = [];
+      if (r) [[x + w - r, y + r, -1], [x + w - r, y + h - r, 0], [x + r, y + h - r, 1], [x + r, y + r, 2]].forEach(([cx, cy, q]) => { for (let k = 0; k <= 6; k++) { const t = (q + k / 6) * Math.PI / 2; p.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } }); else p.push([x, y], [x + w, y], [x + w, y + h], [x, y + h]);
+      subs = [{ pts: p, closed: true }]; }
+    else if (el.tagName === 'path') subs = pathPts(el.getAttribute('d') || '');
+    else if (el.tagName === 'polyline') { const v = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number), p = []; for (let k = 0; k + 1 < v.length; k += 2) p.push([v[k], v[k + 1]]); subs = [{ pts: p, closed: false }]; }
+    else continue;
+    const fill = st.fill === 'none' ? '' : st.fill || (TCLS[cls] ? `var(${TCLS[cls]})` : el.tagName === 'polyline' ? '' : '#000'), fo = +(st['fill-opacity'] || 1);
+    const stroke = st.stroke || (TCLS[cls] ? 'var(--ink)' : ''), sw = +(st['stroke-width'] || 1) * m[0], so = +(st['stroke-opacity'] || (TCLS[cls] ? .5 : 1));
+    for (const sp of subs) { const p = sp.pts.map(([x, y]) => [dx + m[1] + m[0] * x, -(m[2] + m[0] * y)]).filter((q, k, a) => !k || Math.hypot(q[0] - a[k - 1][0], q[1] - a[k - 1][1]) > .01);
+      if (p.length > 2 && Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < .01) p.pop(); if (p.length < 2) continue;
+      if (fill && p.length > 2) { const xs = p.map(q => q[0]), ys = p.map(q => q[1]), small = Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) < 8, bv = small ? .35 : 1.1;
+        const g = new T.ExtrudeGeometry(new T.Shape(p.map(q => new T.Vector2(q[0], q[1]))), { depth: 2, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelOffset: -bv, bevelSegments: 3 });
+        const me = new T.Mesh(g, new T.MeshStandardMaterial({ color: col(fill), roughness: .62, transparent: fo < 1, opacity: fo })); me.position.z = z; scene.add(me); z += 2.2 + 2 * bv; }
+      if (stroke && sw > 0) { const tube = sw >= 3 && !fill;
+        const g = tube ? new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q => new T.Vector3(q[0], q[1], 0)), sp.closed, 'catmullrom', .12), Math.max(12, p.length * 4), sw / 2, 8, sp.closed) : ribbonGeo(T, p, sw, sp.closed || !!fill);
+        const me = new T.Mesh(g, tube ? new T.MeshStandardMaterial({ color: col(stroke), roughness: .5 }) : new T.MeshBasicMaterial({ color: col(stroke), transparent: so < 1, opacity: so, side: T.DoubleSide, depthWrite: false }));
+        me.position.z = z + (tube ? sw / 2 : .1); scene.add(me); z += tube ? sw : .3; } }
+  } };
+  walk(doc.documentElement, [1, 0, 0]); return z;
+}
+// WebGL 화면 하나를 여러 그림이 돌려 쓴다. 한 장을 그릴 때마다 그 그림의 캔버스로 옮긴다
+let glr = null;
+function glShot(cv, scene, cam) {
+  const T = window.THREE; try { if (!T) throw 0;
+    if (glr && glr.getContext().isContextLost()) { glr.dispose(); glr = null; }
+    if (!glr) { glr = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); glr.outputEncoding = T.sRGBEncoding; }
+    glr.setSize(cv.width, cv.height, false); glr.render(scene, cam); const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(glr.domElement, 0, 0); return true;
+  } catch (e) { return false; } finally { scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+}
+function glfPaint(all) {
+  const T = window.THREE; if (!T) return;
+  document.querySelectorAll(all ? 'canvas[data-glf]' : 'canvas[data-glf]:not([data-done])').forEach(cv => { cv.dataset.done = 1;
+    const scene = new T.Scene(), cam = new T.OrthographicCamera(0, 320, 0, -104, -500, 500); scene.add(new T.AmbientLight(0xffffff, .62)); const d = new T.DirectionalLight(0xffffff, .85); d.position.set(-.6, .9, 1); scene.add(d);
+    let z = 0; for (const [dx, m] of GLF[+cv.dataset.glf]) z = Math.max(z, glfBuild(T, scene, m, dx, 0)); cam.position.z = 400;
+    if (!glShot(cv, scene, cam)) cv.closest('.glf').classList.add('nogl'); });
+}
+new MutationObserver(() => { if (document.querySelector('canvas[data-glf]:not([data-done])')) requestAnimationFrame(() => glfPaint()); }).observe(document.documentElement, { childList: true, subtree: true });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => glfPaint(true));
 const ring = '<circle class="tp" cx="50" cy="52" r="40"/><circle class="tr" cx="50" cy="52" r="28"/>';
 const wall = '<rect class="tp" x="4" y="22" width="92" height="24"/><rect class="tf" x="4" y="46" width="92" height="16"/><rect class="tr" x="4" y="62" width="92" height="30"/>';
 const skinB = (w, epi = '') => `<rect class="tf" x="2" y="70" width="${w - 4}" height="28"/><rect class="tp" x="2" y="26" width="${w - 4}" height="44"/>${epi || `<rect class="te" x="2" y="14" width="${w - 4}" height="12"/>`}`;
@@ -2516,7 +2607,7 @@ function renderChrome() {
   const all = DECKS[st.deck].items.filter(it => !st.cat || it.c === st.cat);
   $('#prefs').innerHTML = `<div class="pref"><span class="lab">수준</span>${[0, 1, 2, 3].map(l =>
       `<button class="chip" id="lv-${l}" data-lv="${l}" aria-pressed="${l === st.lv}">${l ? LVNAME[l] : '전체'} ${l ? all.filter(it => it.lv === l).length : all.length}</button>`).join('')}</div>
-    <div class="pref"><span class="lab">설명</span>${[['brief', '핵심만'], ['std', '기본'], ['full', '자세히']].map(([v, n]) =>
+    <div class="pref"><span class="lab">설명</span>${[['brief', '짧게'], ['std', '기본'], ['full', '자세히']].map(([v, n]) =>
       `<button class="chip" id="depth-${v}" data-depth="${v}" aria-pressed="${v === st.depth}">${n}</button>`).join('')}</div>`;
 }
 
@@ -2578,7 +2669,7 @@ function renderQuiz() {
   if (quiz.i >= quiz.qs.length) {
     const n = quiz.qs.length;
     v.innerHTML = `<div class="panel"><h2>${n}문제 중 ${quiz.score}문제 맞혔습니다</h2>
-      ${quiz.misses.length ? `<p>틀린 항목은 카드에서 다시 나오도록 표시했습니다.</p><ul class="misses">${quiz.misses.map(it => `<li><b>${esc(it.k)}</b> — ${esc(it.a)}</li>`).join('')}</ul>` : '<p>모두 맞혔습니다.</p>'}
+      ${quiz.misses.length ? `<p>틀린 항목은 카드에서 다시 나오도록 표시했습니다.</p><ul class="misses">${quiz.misses.map(it => `<li><b>${esc(it.k)}</b>: ${esc(it.a)}</li>`).join('')}</ul>` : '<p>모두 맞혔습니다.</p>'}
       <div class="row"><button class="btn primary" data-act="quiz-new" id="btn-quiznew">새 퀴즈</button><button class="btn" data-act="to-card" id="btn-tocard">카드로 돌아가기</button></div></div>`;
     return;
   }
@@ -2740,89 +2831,105 @@ const DETAIL = [[1, '크게'], [2, '보통'], [3, '자세히']];
 const frontier = layer => PARTS[layer].filter(p => p.lvl <= st.detail && !(KIDS[p.id] || []).some(k => NODE[k].lvl <= st.detail));
 const DIRS = { front: ['앞', 0, 0], back: ['뒤', Math.PI, 0], left: ['왼쪽', Math.PI / 2, 0], right: ['오른쪽', -Math.PI / 2, 0], top: ['위', null, 1.5], bottom: ['아래', null, -1.5] };
 const bsel = { bone: 'femu', org: 'heart', mus: 'quad', surf: 'surf', skin: 'epi' };
-let sk = null, sel3 = { layer: '', id: '' };
+let sk = null, sx = null, sel3 = { layer: '', id: '' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const curKey = () => st.bview === 'skin' ? 'skin' : LAYERS[topLayer()].id;
-function killSk() { document.body.style.overflow = ''; if (sk) { cancelAnimationFrame(sk.raf); sk.renderer.dispose(); sk = null; } }
+function killSk() { document.body.style.overflow = ''; if (sx) { cancelAnimationFrame(sx.raf); sx.ro.disconnect(); sx.renderer.dispose(); sx = null; } if (sk) { cancelAnimationFrame(sk.raf); sk.renderer.dispose(); sk = null; } }
 const gPart = (p, inner, o) => `<g class="org" data-part="${p.id}" tabindex="0" role="button" aria-label="${esc(p.short)}"${o ? ` style="--o:${o}"` : ''}><title>${esc(p.short)}</title>${inner}</g>`;
-function skinFig() {
-  const P = Object.fromEntries(PARTS.skin.map(p => [p.id, p]));
-  const g = (id, inner) => `<g class="sk" data-part="${id}" tabindex="0" role="button" aria-label="${esc(P[id].short)}"><title>${esc(P[id].short)}</title>${inner}</g>`;
-  // 잘라 낸 피부 조각: 앞면(X0~X1), 뒤로 물러난 윗면과 옆면(DX, DY). 무작위 무늬는 씨앗을 고정해 매번 같게 그린다
-  let seed = 11; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647, n = v => +v.toFixed(1);
-  const X0 = 10, X1 = 410, DX = 50, DY = -34, BOT = 400;
-  const ys = x => 82 + 1.4 * Math.sin(x / 15), dej = x => 118 + 10 * Math.sin(x / 6) + 2.5 * Math.sin(x / 2.3 + 1), yh = x => 292 + 6 * Math.sin(x / 23);
-  const line = (f, st = 2) => { let d = ''; for (let x = X0; x <= X1; x += st) d += `${d ? 'L' : 'M'}${x} ${n(f(x))}`; return d; };
-  const back = f => { let d = ''; for (let x = X1; x >= X0; x -= 2) d += `L${x} ${n(f(x))}`; return d; };
-  const band = (top, bot) => `${line(top)}${back(bot)}Z`, side = (a, b, c) => `<path d="M${X1} ${n(a)}l${DX} ${DY}V${n(b + DY)}L${X1} ${n(b)}Z" fill="${c}"/>`;
-  const tube = (d, w, dark, light) => `<path d="${d}" fill="none" stroke="${dark}" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${light}" stroke-width="${n(w * .34)}" stroke-linecap="round" stroke-opacity=".85"/>`;
-  // 진피 유두(위로 솟은 곳)
-  const tips = []; for (let x = X0 + 6; x < X1 - 6; x++) if (dej(x) < dej(x - 1) && dej(x) <= dej(x + 1) && dej(x) < 113 && (!tips.length || x - tips[tips.length - 1] > 15)) tips.push(x);
-  const mt = tips.reduce((a, b) => Math.abs(b - 356) < Math.abs(a - 356) ? b : a), free = x => Math.abs(x - 182) > 22 && Math.abs(x - 322) > 9;
-  const fat = []; for (let r = 0, y = 296; y < BOT + 8; r++, y += 14) for (let x = X0 - 4 + (r % 2) * 8; x < X1 + 8; x += 16) { const cx = x + R() * 5 - 2.5, cy = y + R() * 5 - 2.5, rr = 7.6 + R() * 2.2;
-    if (cy - rr < yh(cx) + 3 || Math.abs(cx - (150 + (cy - 300) * .25)) < 6 || Math.abs(cx - (292 - (cy - 300) * .2)) < 6) continue; // 지방 소엽 사이의 섬유 칸막이
-    if (Math.hypot((cx - 236) / 32, (cy - 352) / 22) < 1 || Math.hypot(cx - 97, cy - 316) < 24 || Math.hypot((cx - 330) / 30, (cy - 290) / 20) < 1) continue;
-    fat.push(`<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(rr)}"/>`); }
-  const col = []; for (let i = 0; i < 80; i++) { const x = X0 - 30 + R() * 430, y = 150 + R() * 135, l = 50 + R() * 70, a = (R() - .5) * 26;
-    col.push(`<path d="M${n(x)} ${n(y)}q${n(l * .25)} ${n(a - 7)} ${n(l * .5)} ${n(a * .5)}t${n(l * .5)} ${n(a * .5)}" stroke-width="${n(2.5 + R() * 4)}" stroke="${i % 3 ? '#F7DDD0' : '#C98676'}" stroke-opacity="${i % 3 ? .55 : .4}"/>`); }
-  const cells = []; for (let i = 0; i < 70; i++) { const x = X0 + R() * 400, y = 126 + R() * 160; cells.push(`<ellipse cx="${n(x)}" cy="${n(y)}" rx="2.6" ry=".9" transform="rotate(${n(R() * 60 - 30)} ${n(x)} ${n(y)})"/>`); }
-  const mel = tips.filter((_, i) => i % 2).map(t => { const x = t + 9, y = n(dej(x) - 3); return `<path d="M${x} ${y}l-4 -8M${x} ${y}v-9M${x} ${y}l4 -8" fill="none" stroke="#4A2A1C" stroke-width=".9"/><ellipse cx="${x}" cy="${y}" rx="3" ry="2.4" fill="#4A2A1C"/>`; }).join('');
-  const loops = tips.filter(t => free(t) && t !== mt).map(t => { const y = n(dej(t) + 6); return `<path d="M${t - 2.5} 146V${y + 4}Q${t - 2.5} ${y} ${t} ${y}" fill="none" stroke="#B3332C" stroke-width="1.6"/><path d="M${t} ${y}Q${t + 2.5} ${y} ${t + 2.5} ${y + 4}V150" fill="none" stroke="#5063A0" stroke-width="1.6"/>`; }).join('');
-  const grid = []; for (let x = -40; x < X1; x += 11) grid.push(`M${x} 70l${DX} ${DY}`); for (let x = 20; x < 470; x += 17) grid.push(`M${x} 36l22 34`);
-  const coil = []; for (let i = 0; i < 10; i++) { const x = n(330 + (R() - .5) * 30), y = n(290 + (R() - .5) * 17); coil.push(`<ellipse cx="${x}" cy="${y}" rx="${n(7 + R() * 3)}" ry="${n(5 + R() * 2)}" transform="rotate(${n(R() * 180)} ${x} ${y})"/>`); }
-  const dy = dej(322), spiral = `M322 ${n(dy)}` + Array.from({ length: Math.round((dy - 72) / 8) }, (_, i) => `q${i % 2 ? -5 : 5} -4 0 -8`).join('');
-  const duct = `M326 278C318 240 334 200 324 170C318 150 326 135 322 ${n(dy)}`;
-  const F = 'transform="translate(196 74) rotate(22)"'; // 털집은 비스듬히 박혀 있다. 이 안에서는 아래쪽이 털뿌리, 오른쪽이 피지샘 쪽
-  return `<svg class="skinx" viewBox="0 0 470 410" role="group" aria-label="피부 단면 그림">
-    <defs>
-      <linearGradient id="sx-epi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBBBA2"/><stop offset="1" stop-color="#C47C6C"/></linearGradient>
-      <linearGradient id="sx-derm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4CDC0"/><stop offset=".25" stop-color="#EDB9A9"/><stop offset="1" stop-color="#DE9F8E"/></linearGradient>
-      <linearGradient id="sx-top" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E2B596"/><stop offset="1" stop-color="#CF9C7E"/></linearGradient>
-      <linearGradient id="sx-hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#241713"/><stop offset=".45" stop-color="#6E4B38"/><stop offset="1" stop-color="#241713"/></linearGradient>
-      <linearGradient id="sx-mus" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A93A36"/><stop offset=".5" stop-color="#D2625A"/><stop offset="1" stop-color="#A93A36"/></linearGradient>
-      <radialGradient id="sx-fat" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#FDF1B8"/><stop offset=".6" stop-color="#F0CF6A"/><stop offset="1" stop-color="#D9AC45"/></radialGradient>
-      <radialGradient id="sx-seb" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFF6D2"/><stop offset="1" stop-color="#E4C169"/></radialGradient>
-      <pattern id="sx-cells" width="8" height="7" patternUnits="userSpaceOnUse"><ellipse cx="2" cy="2" rx="1.3" ry="1" fill="#7B4352" fill-opacity=".5"/><ellipse cx="6" cy="5.5" rx="1.3" ry="1" fill="#7B4352" fill-opacity=".5"/></pattern>
-      <clipPath id="sx-front"><rect x="${X0}" y="70" width="${X1 - X0}" height="${BOT - 70}"/></clipPath><clipPath id="sx-dc"><path d="${band(dej, yh)}"/></clipPath><clipPath id="sx-tc"><path d="M${X0} 70H${X1}l${DX} ${DY}H${X0 + DX}Z"/></clipPath>
-      <filter id="sx-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .12  0 0 0 0 .08  0 0 0 .9 -.25"/></filter>
-    </defs>
-    ${g('hypo', `<path d="${line(yh)}V${BOT}H${X0}Z" fill="#EBC3A6"/><g fill="url(#sx-fat)" stroke="#C0923A" stroke-width=".7" clip-path="url(#sx-front)">${fat.join('')}</g>${side(yh(X1), BOT, '#C79A62')}`)}
-    ${g('derm', `<path d="${band(dej, yh)}" fill="url(#sx-derm)"/><g fill="none" stroke-linecap="round" clip-path="url(#sx-dc)">${col.join('')}</g><g fill="#7A4450" fill-opacity=".45" clip-path="url(#sx-dc)">${cells.join('')}</g>${side(dej(X1), yh(X1), '#C48877')}`)}
-    ${g('epi', `<path d="${band(ys, dej)}" fill="url(#sx-epi)"/><path d="${band(ys, dej)}" fill="url(#sx-cells)"/>
-      <path d="${line(x => ys(x) + 3)}" fill="none" stroke="#8A5560" stroke-width="2.6" stroke-dasharray="3 1.4" stroke-opacity=".55"/>
-      <path d="${line(x => dej(x) - 2.5, 1)}" fill="none" stroke="#93505C" stroke-width="5" stroke-dasharray="2.4 1.1"/><path d="${line(dej, 1)}" fill="none" stroke="#5C3040" stroke-width=".9"/>${mel}
-      <path d="M${X0} 70H${X1}${back(ys)}Z" fill="#F1DFC4"/>${[0, 1, 2].map(i => `<path d="${line(x => 73 + i * 3 + .8 * Math.sin(x / 7 + i * 2))}" fill="none" stroke="#C9AE86" stroke-width=".7"/>`).join('')}
-      ${side(82, dej(X1), '#B77666')}${side(70, 82, '#D9C3A2')}
-      <path d="M${X0} 70H${X1}l${DX} ${DY}H${X0 + DX}Z" fill="url(#sx-top)"/><path d="${grid.join('')}" fill="none" stroke="#9C6B50" stroke-width=".7" stroke-opacity=".38" clip-path="url(#sx-tc)"/>
-      <path d="M44 70q8 -5 17 -1M250 70q9 -4 16 0M366 70q7 -4 15 -1" fill="none" stroke="#F1DFC4" stroke-width="1.6"/>
-      <g fill="#7A4A36">${[[120, 52], [330, 48], [327, 64], [70, 60], [256, 44], [404, 56], [176, 46]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1.1"/>`).join('')}</g>
-      <path d="M120 52l18 -44M330 48l17 -42" fill="none" stroke="#33221B" stroke-width="2.6" stroke-linecap="round"/>`)}
-    ${g('vess', `${tube(line(x => yh(x) - 5 + 2 * Math.sin(x / 9)), 5, '#9E2B25', '#E2675C')}${tube(line(x => yh(x) + 2 + 2 * Math.sin(x / 11 + 2)), 5, '#3D4C86', '#8094CC')}
-      ${[58, 262, 388].map(x => tube(`M${x} ${n(yh(x) - 5)}C${x + 8} 240 ${x - 8} 200 ${x} 146`, 2.8, '#9E2B25', '#E2675C') + tube(`M${x + 6} ${n(yh(x) + 2)}C${x + 14} 240 ${x - 2} 200 ${x + 6} 150`, 2.8, '#3D4C86', '#8094CC')).join('')}
-      <path d="${line(x => 146 + 2 * Math.sin(x / 13))}" fill="none" stroke="#B3332C" stroke-width="2"/><path d="${line(x => 150 + 2 * Math.sin(x / 13 + 1))}" fill="none" stroke="#5063A0" stroke-width="2"/>${loops}`)}
-    ${g('arr', `<path d="M144 213Q196 166 256 130Q264 128 268 136Q212 174 154 224Z" fill="url(#sx-mus)" stroke="#8E2E2A" stroke-width=".8"/>
-      <path d="M149 216Q202 170 262 132M152 220Q206 174 266 136M147 214Q198 168 258 131" fill="none" stroke="#F3B0A6" stroke-width=".7" stroke-opacity=".7"/>`)}
-    ${g('foll', `<g ${F}><path d="M-11 0L-8.5 40L-9 215Q-17 235 -15 250Q-11 267 0 267Q11 267 15 250Q17 235 9 215L8.5 40L11 0Z" fill="#D4877F" stroke="#A0524F" stroke-width="1.2"/>
-      <path d="M-11 0L-9 34L9 34L11 0Z" fill="#DDA38C"/><path d="M-6.5 -1L-4 38L4 38L6.5 -1Z" fill="#F3E2CB"/>
-      <path d="M-4.6 66L-5 220Q-9 240 0 254Q9 240 5 220L4.6 66Z" fill="#F4D2C1"/><ellipse cx="0" cy="244" rx="9.5" ry="13" fill="#5A3028"/>
-      <path d="M-4.5 267Q-6 251 0 243Q6 251 4.5 267Z" fill="#F4BFAD" stroke="#B3332C" stroke-width=".8"/><path d="M0 267V252" stroke="#B3332C" stroke-width="1.2" fill="none"/>
-      <path d="M-2.7 238L-2.7 -62Q-1.6 -76 0 -80Q1.6 -76 2.7 -62L2.7 238Z" fill="url(#sx-hair)"/></g>`)}
-    ${g('seb', `<g ${F}><path d="M7 58L18 72" fill="none" stroke="#E9CF7E" stroke-width="7" stroke-linecap="round"/><g fill="url(#sx-seb)" stroke="#B48C36" stroke-width=".9">${[[29, 70, 7], [17, 75, 9], [27, 87, 10], [16, 96, 9], [27, 102, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
-      <g fill="#B48C36" fill-opacity=".55">${[[15, 73], [20, 78], [25, 84], [30, 90], [14, 94], [19, 99], [28, 68], [26, 101], [23, 92], [31, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1"/>`).join('')}</g></g>`)}
-    ${g('sweat', `<g fill="none" stroke="#9C4F68" stroke-width="6.5">${coil.join('')}</g><g fill="none" stroke="#F3CCD6" stroke-width="2">${coil.join('')}</g>${tube(duct, 5, '#9C4F68', '#F3CCD6')}
-      <path d="${spiral}" fill="none" stroke="#9C4F68" stroke-width="3.4"/><path d="${spiral}" fill="none" stroke="#F3CCD6" stroke-width="1.1"/>`)}
-    ${g('nerve', `${tube(`M372 ${BOT}C368 360 352 330 356 300C360 250 350 200 ${mt} ${n(dej(mt) + 17)}`, 4, '#9A781C', '#F0D465')}${tube('M356 300C380 250 394 190 392 150', 2.6, '#9A781C', '#F0D465')}${tube('M262 352Q320 356 369 384', 3, '#9A781C', '#F0D465')}
-      <path d="M392 150L386 100M392 150L392 95M392 150L399 102" fill="none" stroke="#B8922A" stroke-width="1.1"/>
-      <ellipse cx="${mt}" cy="${n(dej(mt) + 10)}" rx="4.2" ry="7.5" fill="#F3E0A0" stroke="#9A781C"/><path d="M${mt - 3.5} ${n(dej(mt) + 7)}h7M${mt - 4} ${n(dej(mt) + 10)}h8M${mt - 3.5} ${n(dej(mt) + 13)}h7" stroke="#9A781C" stroke-width=".8" fill="none"/>
-      ${[[26, 15], [20, 11.5], [14, 8], [8, 4.5]].map(([a, b], i) => `<ellipse cx="236" cy="352" rx="${a}" ry="${b}" fill="${i ? 'none' : '#F6E9BE'}" stroke="#B8922A" stroke-width="${i ? 1 : 1.6}"/>`).join('')}<ellipse cx="236" cy="352" rx="5" ry="2" fill="#B8922A"/>`)}
-    <rect x="${X0}" y="70" width="${X1 - X0}" height="${BOT - 70}" filter="url(#sx-grain)" opacity=".5" pointer-events="none"/>
-    <path d="M${X1} 70l${DX} ${DY}V${BOT + DY}L${X1} ${BOT}Z" fill="#3A1E14" fill-opacity=".14" pointer-events="none"/>
-    <path d="M${X0} 70H${X1}V${BOT}H${X0}ZM${X0} 70l${DX} ${DY}H${X1 + DX}V${BOT + DY}L${X1} ${BOT}M${X1} 70l${DX} ${DY}" fill="none" stroke="#5E4034" stroke-width=".8" stroke-opacity=".6" pointer-events="none"/>
-    <path d="M30 56L34 75M214 164L199 162M70 250L118 246" fill="none" stroke="var(--ink)" stroke-width=".7" pointer-events="none"/>
-    <g class="svg-lab" pointer-events="none" style="paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round">
-      <text x="2" y="54">각질층</text><text x="14" y="102">표피</text><text x="14" y="222">진피</text><text x="14" y="392">피하지방</text><text x="236" y="22">털</text><text x="44" y="254">모낭</text>
-      <text x="216" y="168">피지샘</text><text x="216" y="198">털세움근</text><text x="300" y="324">땀샘</text><text x="18" y="274">혈관</text><text x="${mt + 8}" y="${n(dej(mt) + 36)}">촉각 소체</text><text x="212" y="384">압력 소체</text></g></svg>
-    <p class="cap">피부를 네모나게 잘라 낸 조각을 조직 구조에 맞춰 그린 그림입니다. 층이나 구조를 누르면 설명이 나옵니다.</p>`;
+// 피부를 네모나게 잘라 낸 조각을 three.js로 세운다. 속 구조는 잘린 앞면에 반쯤 묻혀 있다. 길이 1은 약 0.3mm
+function skin3D() {
+  const host = $('#stage'), cap = $('#sx-cap');
+  try {
+    const T = window.THREE; if (!T) throw 0;
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.outputEncoding = T.sRGBEncoding;
+    const el = renderer.domElement; el.tabIndex = 0; el.setAttribute('role', 'img'); el.setAttribute('aria-label', '돌려 볼 수 있는 피부 단면 3D 모형. 화살표 키로 돌리고, 구조는 아래 목록에서 고릅니다.'); host.prepend(el);
+    const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60), root = new T.Group(); scene.add(root);
+    scene.add(new T.HemisphereLight(0xffffff, 0x9a7a6a, .62)); const sun = new T.DirectionalLight(0xfff4e8, .72); sun.position.set(-3, 5, 6); scene.add(sun);
+    let seed = 11; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647, col = h => new T.Color(h).convertSRGBToLinear();
+    const mat = (h, rough = .7, o) => new T.MeshStandardMaterial(Object.assign({ color: col(h), roughness: rough }, o));
+    const parts = {}, grp = id => { if (!parts[id]) { parts[id] = new T.Group(); parts[id].userData.part = id; root.add(parts[id]); } return parts[id]; };
+    const add = (id, geo, m, x = 0, y = 0, z = 0, into) => { const me = new T.Mesh(geo, m); me.position.set(x, y, z); (into || grp(id)).add(me); return me; };
+    const X0 = -2, W = 4, D = 1.5, Z1 = D / 2, TOP = 3.3, ux = sx => (sx - 10) / 100 + X0, uy = sy => TOP - (sy - 70) / 100; // 예전 그림의 좌표를 그대로 옮겨 쓴다
+    const ys = x => 3.18 + .014 * Math.sin(x * 6.7), dej = x => 2.82 - .1 * Math.sin(x * 16.7) - .025 * Math.sin(x * 43 + 1), yh = x => 1.08 - .06 * Math.sin(x * 4.3);
+    const slab = (top, bot) => { const s = new T.Shape(), n = 200; for (let k = 0; k <= n; k++) { const x = X0 + W * k / n; k ? s.lineTo(x, top(x)) : s.moveTo(x, top(x)); } for (let k = n; k >= 0; k--) { const x = X0 + W * k / n; s.lineTo(x, bot(x)); }
+      const g = new T.ExtrudeGeometry(s, { depth: D, bevelEnabled: false }); g.translate(0, 0, -Z1); return g; };
+    const tube = (id, pts, r, h, into, closed) => add(id, new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1], p[2] === undefined ? Z1 + r : p[2])), !!closed), Math.max(16, pts.length * 8), r, 8, !!closed), mat(h, .45), 0, 0, 0, into);
+    const many = (id, geo, m, list) => { const im = new T.InstancedMesh(geo, m, list.length), o = new T.Object3D(); list.forEach((p, k) => { o.position.set(p[0], p[1], p[2]); o.scale.set(p[3] || 1, p[4] || p[3] || 1, p[5] || p[3] || 1); o.rotation.set(0, p[7] || 0, p[6] || 0); o.updateMatrix(); im.setMatrixAt(k, o.matrix); }); grp(id).add(im); return im; };
+    // 네 옆면 위의 자리: 앞, 뒤, 오른쪽, 왼쪽 [x, z, 그 면에서 가로 방향으로 눕히는 회전]
+    const faces = (u, f) => { f(X0 + u * W, Z1, 0); f(X0 + u * W, -Z1, 0); if (u * W < D) { f(X0 + W, Z1 - u * W, Math.PI / 2); f(X0, Z1 - u * W, Math.PI / 2); } };
+
+    // 층: 각질층과 표피, 진피, 피하지방
+    add('epi', slab(() => TOP, ys), mat('#E9CBAE', .85)); add('epi', slab(ys, dej), mat('#DB9D89', .7));
+    add('derm', slab(dej, yh), mat('#EDB9A9', .75)); add('hypo', slab(yh, () => 0), mat('#E6BE9A', .8));
+    const fat = []; for (let r = 0, y = .06; y < 1.2; r++, y += .14) for (let u = (r % 2) * .02; u <= 1; u += .04) faces(u, (x, z) => { const yy = y + (R() - .5) * .05; if (yy < yh(x) - .09 && !(z === Z1 && (Math.hypot((x - ux(236)) / .36, (yy - uy(352)) / .24) < 1 || Math.hypot((x - ux(330)) / .3, (yy - uy(290)) / .2) < 1))) fat.push([x + (R() - .5) * .03, yy, z, .76 + R() * .22]); });
+    many('hypo', new T.SphereGeometry(.1, 14, 10), mat('#F0CF6A', .32), fat);
+    const fib = [[], []]; for (let k = 0; k < 420; k++) faces(R(), (x, z, turn) => { const y = 1.22 + R() * 1.4, len = .12 + R() * .2; if (y < dej(x) - .16 && (turn ? Math.abs(z) + len < Z1 : Math.abs(x) + len < W / 2)) fib[k % 3 ? 0 : 1].push([x, y, z, len, .012 + R() * .012, .014, (R() - .5) * .9, turn]); });
+    many('derm', new T.SphereGeometry(1, 10, 6), mat('#F7DDD0', .8), fib[0]); many('derm', new T.SphereGeometry(1, 10, 6), mat('#C98676', .8), fib[1]);
+    // 표피 바닥층 세포와 멜라닌세포, 진피 유두(위로 솟은 곳)
+    const basal = [], mel = [], tips = []; for (let x = X0 + .02; x < X0 + W; x += .028) basal.push([x, dej(x) + .022, Z1, 1, 1.5, .6]);
+    for (let x = X0 + .06; x < X0 + W - .06; x += .01) if (dej(x) > dej(x - .01) && dej(x) >= dej(x + .01) && dej(x) > 2.88 && (!tips.length || x - tips[tips.length - 1] > .15)) tips.push(x);
+    tips.forEach((t, k) => { if (k % 2) mel.push([t + .09, dej(t + .09) + .03, Z1, 1.2, 1, .7]); });
+    many('epi', new T.SphereGeometry(.012, 8, 6), mat('#8E4F5C', .6), basal); many('epi', new T.SphereGeometry(.026, 10, 8), mat('#4A2A1C', .5), mel);
+
+    // 털집: 22도 기울어 박혀 있다. 반으로 잘라 속의 털과 털뿌리가 보인다
+    const tilt = id => { const g = new T.Group(); g.position.set(ux(196), TOP - .02, Z1 + .03); g.rotation.z = -22 * Math.PI / 180; grp(id).add(g); return g; }, F = tilt('foll');
+    const prof = [[.11, 0], [.085, -.4], [.09, -2.15], [.17, -2.35], [.15, -2.5], [.11, -2.6], [0, -2.67]];
+    add('foll', new T.LatheGeometry(prof.map(p => new T.Vector2(p[0], p[1])), 28, Math.PI / 2, Math.PI), mat('#D4877F', .6, { side: T.DoubleSide }), 0, 0, 0, F);
+    const cutS = new T.Shape(); prof.forEach((p, k) => k ? cutS.lineTo(p[0], p[1]) : cutS.moveTo(p[0], p[1])); prof.slice().reverse().forEach(p => cutS.lineTo(-p[0], p[1]));
+    add('foll', new T.ShapeGeometry(cutS), mat('#D9958A', .8), 0, 0, .002, F); add('foll', new T.ShapeGeometry(cutS), mat('#F4D2C1', .8), 0, 0, .004, F).scale.set(.5, .97, 1);
+    add('foll', new T.SphereGeometry(.1, 20, 14), mat('#5A3028', .5), 0, -2.44, .02, F).scale.set(.95, 1.3, .6);
+    add('foll', new T.ConeGeometry(.05, .2, 14), mat('#F4BFAD', .6), 0, -2.57, .06, F);
+    add('foll', new T.CylinderGeometry(.027, .027, 3.2, 12), mat('#2E1D17', .35), 0, -2.38 + 1.6, .03, F);
+    add('foll', new T.ConeGeometry(.027, .16, 12), mat('#2E1D17', .35), 0, .9, .03, F);
+    for (const [hx, hz] of [[ux(120), -.3], [ux(330), .2]]) { const h = add('epi', new T.CylinderGeometry(.02, .024, .7, 10), mat('#33221B', .4), hx + .12, TOP + .3, hz); h.rotation.z = -22 * Math.PI / 180; }
+    // 피지샘: 털집 옆의 꽈리 다섯 개와 털집으로 들어가는 관
+    const S = tilt('seb'); for (const [x, y, r] of [[29, 70, 7], [17, 75, 9], [27, 87, 10], [16, 96, 9], [27, 102, 7]]) add('seb', new T.SphereGeometry(r / 100, 18, 12), mat('#EFD27F', .4), x / 100, -y / 100, r / 200, S);
+    tube('seb', [[.07, -.58, .03], [.13, -.66, .03], [.18, -.72, .03]], .035, '#E9CF7E', S);
+    // 털세움근: 털집 가운데에서 진피 위쪽으로 비스듬히
+    tube('arr', [[ux(149), uy(218)], [ux(202), uy(172)], [ux(262), uy(133)]], .05, '#C2514A');
+    // 땀샘: 진피 깊은 곳에 말린 실타래와 표면까지 올라가는 관(표피 안에서는 나선)
+    const coil = []; for (let k = 0; k < 30; k++) { const a = R() * 6.28, b = R() * 3.14, r = .6 + R() * .4; coil.push([ux(330) + .17 * r * Math.sin(b) * Math.cos(a), uy(290) + .11 * r * Math.cos(b), Z1 + .02 + .07 * Math.abs(r * Math.sin(b) * Math.sin(a))]); }
+    tube('sweat', coil, .028, '#C77D95');
+    const duct = [[ux(326), uy(278)], [ux(320), uy(240)], [ux(332), uy(200)], [ux(324), uy(170)], [ux(322), 2.7]]; for (let y = 2.76, k = 0; y < TOP; y += .06, k++) duct.push([ux(322) + (k % 2 ? -.035 : .035), y]); duct.push([ux(322), TOP + .01]);
+    tube('sweat', duct, .02, '#C77D95');
+    // 혈관: 진피 깊은 곳과 얕은 곳의 그물 두 층, 그 사이를 잇는 가지, 유두 속 모세혈관 고리
+    const run = (f, r, h) => { const p = []; for (let x = X0 + .02; x <= X0 + W - .02; x += .12) p.push([x, f(x)]); tube('vess', p, r, h); };
+    run(x => yh(x) + .05 + .02 * Math.sin(x * 11), .03, '#B9352E'); run(x => yh(x) - .03 + .02 * Math.sin(x * 9 + 2), .03, '#4A5C9E');
+    run(x => 2.54 + .02 * Math.sin(x * 7.7), .013, '#B9352E'); run(x => 2.5 + .02 * Math.sin(x * 7.7 + 1), .013, '#4A5C9E');
+    for (const s of [58, 262, 388]) { const x = ux(s); tube('vess', [[x, yh(x) + .05], [x + .05, 1.6], [x - .04, 2.1], [x, 2.54]], .017, '#B9352E'); tube('vess', [[x + .06, yh(x) - .03], [x + .1, 1.6], [x + .02, 2.1], [x + .06, 2.5]], .017, '#4A5C9E'); }
+    const mt = tips.reduce((a, b) => Math.abs(b - ux(356)) < Math.abs(a - ux(356)) ? b : a);
+    tips.forEach(t => { if (t === mt || Math.abs(t - ux(182)) < .22 || Math.abs(t - ux(322)) < .09) return; const y = dej(t) - .06; tube('vess', [[t - .025, 2.54], [t - .025, y - .04], [t, y]], .008, '#B9352E'); tube('vess', [[t, y], [t + .025, y - .04], [t + .025, 2.5]], .008, '#4A5C9E'); });
+    // 신경과 감각 수용체: 유두 속 촉각 소체, 피하지방의 압력 소체(양파처럼 겹겹), 표피까지 올라가는 자유 신경 끝
+    tube('nerve', [[ux(372), .02], [ux(366), .5], [ux(354), .8], [ux(356), 1.0], [ux(358), 1.8], [mt, dej(mt) - .17]], .022, '#D9B23E');
+    tube('nerve', [[ux(356), 1.0], [ux(380), 1.5], [ux(393), 2.1], [ux(392), 2.5]], .015, '#D9B23E'); tube('nerve', [[ux(262), uy(352)], [ux(320), uy(356)], [ux(366), .3]], .017, '#D9B23E');
+    for (const dxx of [-.06, 0, .07]) tube('nerve', [[ux(392), 2.5], [ux(392) + dxx * .6, 2.8], [ux(392) + dxx, 3.05]], .006, '#B8922A');
+    add('nerve', new T.SphereGeometry(.042, 14, 10), mat('#F3E0A0', .5), mt, dej(mt) - .1, Z1 + .02).scale.set(1, 1.8, .7);
+    const pc = [ux(236), uy(352)]; add('nerve', new T.SphereGeometry(.26, 28, 18), mat('#F6E9BE', .6), pc[0], pc[1], Z1).scale.set(1, .58, .16);
+    [.8, .58, .36].forEach(q => { const p = []; for (let k = 0; k < 28; k++) p.push([pc[0] + .26 * q * Math.cos(k / 28 * 6.283), pc[1] + .15 * q * Math.sin(k / 28 * 6.283), Z1 + .042 * Math.sqrt(1 - q * q) + .004]); tube('nerve', p, .005, '#B8922A', null, true); });
+    add('nerve', new T.SphereGeometry(.05, 12, 8), mat('#B8922A', .5), pc[0], pc[1], Z1 + .04).scale.set(1, .4, .3);
+
+    // 이름표: [구조, 이름, 붙는 자리]
+    const TAGS = [['epi', '각질층', X0 + .5, TOP, .2], ['epi', '표피', X0 + .22, 3.0, Z1], ['derm', '진피', X0 + .22, 2.1, Z1], ['hypo', '피하지방', X0 + .3, .25, Z1], ['foll', '털', ux(196) + .5, TOP + .75, Z1], ['foll', '모낭', ux(196) - .72, 1.45, Z1],
+      ['seb', '피지샘', ux(196) + .12, 2.2, Z1 + .1], ['arr', '털세움근', ux(215), uy(150), Z1 + .05], ['sweat', '땀샘', ux(330), uy(290) - .2, Z1 + .1], ['vess', '혈관', X0 + .75, yh(X0 + .75) + .05, Z1 + .05], ['nerve', '촉각 소체', mt + .2, dej(mt) - .2, Z1], ['nerve', '압력 소체', pc[0], pc[1] - .22, Z1]];
+    const tags = $('#tags'); tags.innerHTML = TAGS.map(([id, n]) => `<button class="ntag" data-part="${id}">${n}</button>`).join(''); const tagEl = [...tags.children], v3 = new T.Vector3();
+    const o = { yaw: -.5, pit: .26, dist: 11 }; let dirty = true, w = 1, h = 1;
+    const draw = () => { root.rotation.set(o.pit, o.yaw, 0); cam.position.set(0, 0, o.dist * Math.max(1, .92 * h / w)); cam.lookAt(0, 0, 0); root.position.y = 0; root.updateMatrixWorld(true); renderer.render(scene, cam);
+      TAGS.forEach((t, k) => { v3.set(t[2], t[3] - 1.9, t[4]).applyMatrix4(root.matrixWorld).project(cam); tagEl[k].style.left = ((v3.x + 1) / 2 * w).toFixed(0) + 'px'; tagEl[k].style.top = ((1 - v3.y) / 2 * h).toFixed(0) + 'px'; }); };
+    root.children.forEach(g => g.position.y = -1.9); // 조각의 가운데를 축으로 돌린다
+    const pick = id => { for (const k in parts) parts[k].traverse(m => { if (m.material) m.material.emissive.set(k === id ? 0x3a2a12 : 0); }); dirty = true; };
+    const size = () => { w = host.clientWidth; h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; };
+    const pts = new Map(), ray = new T.Raycaster(); let moved = 0, gap = 0;
+    el.addEventListener('pointerdown', e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
+    el.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+      if (pts.size > 1) { const [a, b] = [...pts.values()], g = Math.hypot(a.x - b.x, a.y - b.y); if (gap) o.dist = clamp(o.dist * gap / g, 4, 16); gap = g; } else { o.yaw = clamp(o.yaw + dx * .008, -1.5, 1.5); o.pit = clamp(o.pit + dy * .008, -.5, 1.3); } dirty = true; });
+    const up = e => { if (!pts.delete(e.pointerId)) return; gap = 0; if (moved > 6 || e.type !== 'pointerup') return; const r = el.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
+      let n = (ray.intersectObjects(root.children, true)[0] || {}).object; while (n && !n.userData.part) n = n.parent; if (n) selectPart(n.userData.part, 'skin'); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', e => { e.preventDefault(); o.dist = clamp(o.dist * Math.exp(e.deltaY * .0012), 4, 16); dirty = true; }, { passive: false });
+    el.addEventListener('keydown', e => { const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.1], ArrowDown: [0, .1] }[e.key]; if (!k) return; e.preventDefault(); o.yaw = clamp(o.yaw + k[0], -1.5, 1.5); o.pit = clamp(o.pit + k[1], -.5, 1.3); dirty = true; });
+    const ro = new ResizeObserver(size); ro.observe(host); size();
+    sx = { renderer, ro, pick, raf: 0 }; const tick = () => { if (!sx) return; sx.raf = requestAnimationFrame(tick); if (dirty) { dirty = false; draw(); } }; tick();
+  } catch (e) { if (sx) killSk(); if (cap) cap.textContent = '이 기기에서는 3D 모형을 그릴 수 없습니다. 아래 목록에서 구조를 골라 설명을 볼 수 있습니다.'; }
 }
 // 실제 조직처럼 보이게 하는 겉모습: 부위 id(또는 윗 부위) -> [질감 종류, 바탕색, 젖은 윤기]
 // 종류: 1 뼈, 2 근육·힘줄, 3 뇌, 4 폐, 5 꽉 찬 장기, 6 막과 창자, 7 심장, 8 혈관, 9 연골·신경, 10 피부, 11 작은 엽으로 나뉜 샘과 지방, 12 눈, 13 치아, 14 소뇌
@@ -3164,6 +3271,7 @@ document.addEventListener('input', e => { if (e.target.id === 'find') findPart(e
 function selectPart(id, key = curKey(), focus) {
   const list = PARTS[key], p = list.find(x => x.id === id) || list[0]; bsel[key] = p.id; sel3 = { layer: key, id: p.id };
   document.querySelectorAll('#view [data-part]').forEach(n => { const on = n.dataset.part === p.id && (n.dataset.key || 'skin') === key; n.classList.toggle('sel', on); if (n.tagName === 'BUTTON') n.setAttribute('aria-pressed', on); });
+  if (sx && key === 'skin') sx.pick(p.id);
   if (sk && key !== 'skin') { sk.apply(); if (focus) sk.focus(key, p.id); }
   const missing = sk && key !== 'skin' && sk.state(key) === 2 && !sk.has(key, p.id);
   $('#body-info').innerHTML = `<div class="q-meta"><span>An · ${p.c} · ${LVNAME[p.lv]}</span></div><h2>${esc(p.k)}</h2><div class="eng">${esc(p.e)}</div>
@@ -3178,8 +3286,8 @@ function renderBody() {
   const v = $('#view'), tabs = `<div class="modes" role="tablist" aria-label="인체 지도 종류">${[['3d', '인체 3D'], ['skin', '피부 단면']].map(([k, n]) =>
     `<button role="tab" id="bview-${k}" data-bview="${k}" aria-selected="${k === st.bview}">${n}</button>`).join('')}</div>`;
   if (st.bview === 'skin') {
-    v.innerHTML = `${tabs}<div class="body-grid g3"><div class="fig" id="fig">${skinFig()}</div><div class="panel" id="body-info"></div></div><div class="chips" id="part-chips" aria-label="구조 목록"></div>`;
-    partChips(); return selectPart(bsel.skin, 'skin');
+    v.innerHTML = `${tabs}<div class="body-grid g3"><div class="fig" id="fig"><div class="stage skin3" id="stage"><div class="tags" id="tags"></div></div><p class="cap" id="sx-cap">피부를 네모나게 잘라 낸 조각입니다. 끌어서 돌리고, 층이나 구조를 누르면 설명이 나옵니다.</p></div><div class="panel" id="body-info"></div></div><div class="chips" id="part-chips" aria-label="구조 목록"></div>`;
+    partChips(); skin3D(); return selectPart(bsel.skin, 'skin');
   }
   const chips = (obj, attr) => Object.entries(obj).map(([k, a]) => `<button class="chip" id="${attr}-${k}" data-${attr}="${k}">${a[0]}</button>`).join('');
   v.innerHTML = `${tabs}<div class="ctl">
@@ -3895,7 +4003,7 @@ function startCase(id) {
 }
 let sayT = 0;
 function say(t) { const el = $('#cl-say'); if (!el) return; el.textContent = t; el.hidden = false; clearTimeout(sayT); sayT = setTimeout(() => { el.hidden = true; }, 3500 + t.length * 70); }
-// 시간이 흐른다: 핵심 치료 전에는 나빠지고, 뒤에는 나아진다
+// 시간이 흐른다: 꼭 필요한 치료 전에는 나빠지고, 뒤에는 나아진다
 function pass(min) {
   const g = cl.g, c = g.c, good = toV(c.good);
   for (let i = 0; i < min; i++) { g.t++;
@@ -4052,9 +4160,14 @@ function sndLung(kind, rr) { const a = sndOn(); if (!a) return; let t = a.curren
 /* 심전도 파형: 한 박동 안의 자리 p(0~1)에서의 높이 */
 const ecgY = (p, type, s) => { const b = (c, w, h) => h * Math.exp(-(((p - c) / w) ** 2)); let y = b(.255, .009, -.1) + b(.275, .011, 1) + b(.298, .011, -.24) + b(.52, .05, .26);
   y += type === 'af' ? .05 * Math.sin(s * 41) + .035 * Math.sin(s * 57 + 1) : b(.14, .028, .13); if (type === 'st') y += .42 * (p > .3 && p < .56 ? Math.min(1, (p - .3) / .03, (.56 - p) / .06) : 0); return y; };
-function ecgStrip(cv, type, hr) { const x = cv.getContext('2d'), W = cv.width, H = cv.height; x.fillStyle = '#FFF6F4'; x.fillRect(0, 0, W, H); for (let i = 0; i <= W; i += 7) { x.strokeStyle = i % 35 ? '#F8DAD5' : '#EDB3AA'; x.beginPath(); x.moveTo(i + .5, 0); x.lineTo(i + .5, H); x.stroke(); } for (let i = 0; i <= H; i += 7) { x.strokeStyle = i % 35 ? '#F8DAD5' : '#EDB3AA'; x.beginPath(); x.moveTo(0, i + .5); x.lineTo(W, i + .5); x.stroke(); }
-  x.strokeStyle = '#22201F'; x.lineWidth = 1.6; x.beginPath(); let t0 = 0, k = 0, len = 60 / hr; for (let i = 0; i < W; i++) { const s = i / 175; if (s - t0 > len) { t0 += len; k++; len = 60 / hr * (type === 'af' ? .65 + ((k * 7919) % 100) / 130 : 1); } x.lineTo(i, H * .68 - ecgY((s - t0) / Math.min(len, .9), type, s) * H * .5); } x.stroke();
-  x.fillStyle = '#22201F'; x.font = '12px sans-serif'; x.fillText(`${type === 'st' ? 'V3' : 'II'} 유도 · 분당 ${hr}회 · 25mm/s`, 8, H - 8); }
+function ecgStrip(cv, type, hr) {
+  const T = window.THREE, W = cv.width, H = cv.height; if (!T) return; const scene = new T.Scene(), cam = new T.OrthographicCamera(0, W, 0, -H, -10, 10), c = h => new T.Color(h).convertSRGBToLinear();
+  const bg = new T.Mesh(new T.PlaneGeometry(W, H), new T.MeshBasicMaterial({ color: c('#FFF6F4') })); bg.position.set(W / 2, -H / 2, -1); scene.add(bg);
+  const grid = [[], []]; for (let i = 0; i <= W; i += 7) grid[i % 35 ? 0 : 1].push(i + .5, 0, 0, i + .5, -H, 0); for (let i = 0; i <= H; i += 7) grid[i % 35 ? 0 : 1].push(0, -i - .5, 0, W, -i - .5, 0);
+  grid.forEach((p, k) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); const l = new T.LineSegments(g, new T.LineBasicMaterial({ color: c(k ? '#EDB3AA' : '#F8DAD5') })); l.position.z = k * .1; scene.add(l); });
+  const p = []; let t0 = 0, k = 0, len = 60 / hr; for (let i = 0; i < W; i++) { const s = i / 175; if (s - t0 > len) { t0 += len; k++; len = 60 / hr * (type === 'af' ? .65 + ((k * 7919) % 100) / 130 : 1); } p.push([i, -(H * .68 - ecgY((s - t0) / Math.min(len, .9), type, s) * H * .5)]); }
+  const tr = new T.Mesh(ribbonGeo(T, p, 1.7, false), new T.MeshBasicMaterial({ color: c('#22201F'), side: T.DoubleSide })); tr.position.z = 1; scene.add(tr); glShot(cv, scene, cam);
+  if (!cv.nextElementSibling || !cv.nextElementSibling.classList.contains('ecg-cap')) cv.insertAdjacentHTML('afterend', '<span class="ecg-cap"></span>'); cv.nextElementSibling.textContent = `${type === 'st' ? 'V3' : 'II'} 유도 · 분당 ${hr}회 · 25mm/s`; }
 
 /* ---------- 진료실: 3D 병실 ---------- */
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -4499,6 +4612,137 @@ renderChrome(); renderView(); renderReset(false); renderAcct();
 (async () => { acct.remote = !!(await dbReady); let key = null; try { key = localStorage.getItem(SES) } catch (e) {}
   if (key) try { const a = await store.get(key); if (a) adopt(a, false); else localStorage.removeItem(SES); } catch (e) {}
   renderAcct(); })();
+/* ---------- 화면 틀을 WebGL로 그리기 ---------- */
+// HTML은 누르기, 글자 입력, 화면 읽어 주기에 쓰려고 그대로 두고, 눈에 보이는 화면은 그 위를 덮은 WebGL 캔버스가 그린다.
+// 글자는 2D 캔버스로 찍어 텍스처로 올린다(WebGL에는 글자 그리는 기능이 없다). 3D 캔버스 자리는 구멍을 뚫어 밑의 캔버스가 보이게 한다.
+(function glui() {
+  const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) return;
+  cv.id = 'glui'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147483647;pointer-events:none';
+  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const pg = gl.createProgram();
+  try {
+    gl.attachShader(pg, sh(gl.VERTEX_SHADER, 'attribute vec2 p; uniform vec4 R; uniform vec2 V; varying vec2 q; void main(){ q = p * R.zw; vec2 c = (R.xy + q) / V * 2. - 1.; gl_Position = vec4(c.x, -c.y, 0., 1.); }'));
+    gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 q; uniform vec4 R, F, B, W, RAD; uniform int M; uniform float D; uniform sampler2D T;
+      float sd(vec2 p, vec2 b, float r){ vec2 d = abs(p) - b + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }
+      void main(){ vec2 h = R.zw * .5, c = q - h; float r = min(c.x < 0. ? (c.y < 0. ? RAD.x : RAD.w) : (c.y < 0. ? RAD.y : RAD.z), min(h.x, h.y));
+        float a = clamp(.5 - sd(c, h, r), 0., 1.); if (M == 1) { gl_FragColor = texture2D(T, q / R.zw) * F * a; return; } if (M == 3) { gl_FragColor = F * texture2D(T, q / R.zw).a; return; } vec2 lo = W.wx - (1. - step(.001, W.wx)), hi = R.zw - W.yz + (1. - step(.001, W.yz));
+        float ai = clamp(.5 - sd(q - (lo + hi) * .5, (hi - lo) * .5, max(r - max(max(W.x, W.y), max(W.z, W.w)), 0.)), 0., 1.);
+        vec4 col = mix(B, F, ai); if (D > 0.) col = mix(B * step(mod(q.x + q.y, D * 2.), D), F, ai);
+        gl_FragColor = col * a; }`));
+    gl.linkProgram(pg); if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) throw 0;
+  } catch (e) { return; }
+  gl.useProgram(pg); const U = {}; for (const n of ['R', 'V', 'F', 'B', 'W', 'RAD', 'M', 'D']) U[n] = gl.getUniformLocation(pg, n);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pg, 0, 'p'); gl.linkProgram(pg); gl.useProgram(pg);
+  for (const n in U) U[n] = gl.getUniformLocation(pg, n); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.enable(gl.SCISSOR_TEST);
+  document.body.appendChild(cv);
+
+  const pad = document.createElement('canvas'), px = pad.getContext('2d'), rg = document.createRange(), ZERO = [0, 0, 0, 0];
+  let dpr = 1, vw = 0, vh = 0, list = [], scanY = 0, dirty = true, busy = 0, gen = 0, dead = false;
+  const rgba = (s, al = 1) => { const m = /rgba?\(([^)]+)\)/.exec(s); if (!m) return ZERO; const v = m[1].split(/[,\s/]+/).map(Number), a = (v[3] === undefined ? 1 : v[3]) * al; return [v[0] / 255 * a, v[1] / 255 * a, v[2] / 255 * a, a]; };
+  const tex = src => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+  // 글자 한 줄을 흰색으로 찍어 둔다. 색은 그릴 때 곱한다
+  const glyphs = new Map(), fontOf = cs => `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const mets = new Map(), metric = (font, ls) => { const k = font + ls; let v = mets.get(k); if (!v) mets.set(k, v = metric0(font, ls)); return v; }, metric0 = (font, ls) => { px.font = font; if ('letterSpacing' in px) px.letterSpacing = ls || '0px'; const m = px.measureText('가Hg'), s = parseFloat(font.match(/([\d.]+)px/)[1]); return [m.fontBoundingBoxAscent || s * .95, m.fontBoundingBoxDescent || s * .3]; };
+  const width = (font, ls, s) => { px.font = font; if ('letterSpacing' in px) px.letterSpacing = ls || '0px'; return px.measureText(s).width; };
+  const glyph = (font, ls, str, light) => { const key = font + '|' + ls + '|' + dpr + light + '|' + str; let g = glyphs.get(key); if (g) { g.gen = gen; return g; }
+    const [asc, desc] = metric(font, ls), w = width(font, ls, str); pad.width = Math.max(1, Math.ceil(w * dpr) + 2); pad.height = Math.max(1, Math.ceil((asc + desc) * dpr));
+    px.setTransform(dpr, 0, 0, dpr, 0, 0); px.font = font; if ('letterSpacing' in px) px.letterSpacing = ls || '0px'; px.fillStyle = light ? '#fff' : '#000'; px.textBaseline = 'alphabetic'; px.fillText(str, 0, asc);
+    g = { t: tex(pad), w: pad.width / dpr, h: pad.height / dpr, tw: w, gen }; glyphs.set(key, g); return g; };
+  const pics = new Map(), pic = im => { const k = im.currentSrc || im.src; let t = pics.get(k); if (!t && im.complete && im.naturalWidth) { try { t = tex(im); pics.set(k, t); } catch (e) {} } return t; };
+
+  // 한 글자 덩어리를 화면의 줄 단위로 나눈다
+  const cache = new WeakMap();
+  const linesOf = node => { rg.selectNodeContents(node); const rs = rg.getClientRects(), t = node.data; if (!rs.length) return [];
+    if (rs.length === 1) return [[t, rs[0]]];
+    let c = cache.get(node); const pw = node.parentNode.clientWidth;
+    if (!c || c.t !== t || c.n !== rs.length || c.pw !== pw) { c = { t, n: rs.length, pw, cut: [0] };
+      for (let k = 1; k < rs.length; k++) { let lo = c.cut[k - 1] + 1, hi = t.length; while (lo < hi) { const m = (lo + hi) >> 1; rg.setStart(node, c.cut[k - 1]); rg.setEnd(node, m + 1); if (rg.getClientRects().length > 1) hi = m; else lo = m + 1; } c.cut.push(lo); }
+      cache.set(node, c); }
+    return [...rs].map((r, k) => [t.slice(c.cut[k], k + 1 < c.cut.length ? c.cut[k + 1] : t.length), r]); };
+
+  const cross = (a, b) => { const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - x), Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - y)]; };
+  function scan() {
+    gen++; list = []; scanY = window.scrollY; vw = document.documentElement.clientWidth; vh = window.innerHeight; const band = vh, keep = new Set();
+    document.querySelectorAll('.body-grid.big, .clinic, #install, #guide').forEach(n => { for (let p = n; p; p = p.parentElement) keep.add(p); });
+    const box = (x, y, w, h, o) => list.push(Object.assign({ k: 0, x, y, w, h, f: ZERO, b: ZERO, bw: ZERO, rad: ZERO, d: 0 }, o));
+    const text = (str, x, y, h, font, ls, col, o) => { if (!str) return 0; const g = glyph(font, ls, str, col[3] > 0 && (col[0] + col[1] + col[2]) / col[3] > 1.5); list.push(Object.assign({ k: 3, t: g.t, x, y: y + (h - g.h) / 2, w: g.w, h: g.h, f: col }, o)); return g.tw; };
+    const paint = (el, clip, al, fx, later) => {
+      const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      const r = el.getBoundingClientRect(), tag = el.tagName; if (r.height > 0 && (r.bottom < -band || r.top > vh + band) && !keep.has(el) && !fx) return;
+      al *= +cs.opacity; if (cs.position === 'fixed') { fx = true; clip = [0, 0, vw, vh]; } const o = { clip, fx };
+      const bw = [parseFloat(cs.borderTopWidth), parseFloat(cs.borderRightWidth), parseFloat(cs.borderBottomWidth), parseFloat(cs.borderLeftWidth)], side = ['Top', 'Right', 'Bottom', 'Left'].find((s, k) => bw[k] > 0) || 'Top';
+      const rad = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(v => v.includes('%') ? parseFloat(v) / 100 * Math.min(r.width, r.height) : parseFloat(v) || 0);
+      const bg = rgba(cs.backgroundColor, al), bc = rgba(cs['border' + side + 'Color'], al);
+      if (r.width && r.height && (bg[3] || (bw.some(v => v) && bc[3]))) box(r.left, r.top, r.width, r.height, Object.assign({ f: bg, b: bw.some(v => v) ? bc : bg, bw, rad, d: /dashed|dotted/.test(cs['border' + side + 'Style']) ? 3 : 0 }, o));
+      const ins = /inset/.test(cs.boxShadow) && /(rgba?\([^)]+\)).* ([\d.]+)px inset/.exec(cs.boxShadow);
+      if (ins) box(r.left + bw[3], r.top + bw[0], r.width - bw[1] - bw[3], r.height - bw[0] - bw[2], Object.assign({ b: rgba(ins[1], al), bw: Array(4).fill(+ins[2]), rad: rad.map(v => Math.max(0, v - bw[0])) }, o));
+      if (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth)) { const w = parseFloat(cs.outlineWidth), g = w + (parseFloat(cs.outlineOffset) || 0);
+        box(r.left - g, r.top - g, r.width + 2 * g, r.height + 2 * g, Object.assign({ b: rgba(cs.outlineColor, al), bw: Array(4).fill(w), rad: rad.map(v => v + g) }, o)); }
+      const inner = [r.left + bw[3], r.top + bw[0], r.width - bw[1] - bw[3], r.height - bw[0] - bw[2]], font = fontOf(cs), ls = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing, ink = rgba(cs.color, al);
+      const [asc, desc] = metric(font, ls), lh = asc + desc, pl = parseFloat(cs.paddingLeft), pt = parseFloat(cs.paddingTop);
+      if (tag === 'CANVAS') { if (el !== cv) list.push({ k: 2, x: r.left, y: r.top, w: r.width, h: r.height, clip, fx }); return; }
+      if (tag === 'IMG') { const t = pic(el); if (t) list.push(Object.assign({ k: 1, t, x: r.left, y: r.top, w: r.width, h: r.height, f: [al, al, al, al], rad }, o)); return; }
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'svg') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') { const ic = { clip: cross(clip, inner), fx }, x0 = inner[0] + pl - el.scrollLeft, acc = cs.accentColor && cs.accentColor !== 'auto' ? rgba(cs.accentColor, al) : ink;
+        if (el.type === 'range') { const q = (el.value - el.min) / ((el.max - el.min) || 1), y = r.top + r.height / 2; box(r.left, y - 2, r.width, 4, Object.assign({ f: rgba(cs.color, al * .25), rad: Array(4).fill(2) }, o)); box(r.left, y - 2, r.width * q, 4, Object.assign({ f: acc, rad: Array(4).fill(2) }, o));
+          return box(r.left + (r.width - 14) * q, y - 7, 14, 14, Object.assign({ f: acc, rad: Array(4).fill(7) }, o)); }
+        if (el.type === 'checkbox') { box(r.left, r.top, r.width, r.height, Object.assign({ b: ink, bw: Array(4).fill(1.5), rad: Array(4).fill(3) }, o)); if (el.checked) box(r.left + 3, r.top + 3, r.width - 6, r.height - 6, Object.assign({ f: acc, rad: Array(4).fill(1.5) }, o)); return; }
+        if (tag === 'SELECT') { text((el.selectedOptions[0] || {}).text || '', x0, r.top, r.height, font, ls, ink, ic); return text('▾', r.right - bw[1] - 16, r.top, r.height, font, ls, ink, ic); }
+        const val = el.type === 'password' ? '•'.repeat(el.value.length) : el.value, show = val || el.placeholder || '', col = val ? ink : rgba(getComputedStyle(el, '::placeholder').color, al);
+        let caret = -1; if (document.activeElement === el) { try { caret = el.selectionStart; } catch (e) {} if (caret == null || caret < 0) caret = val.length; }
+        if (tag === 'INPUT') { text(show, x0, r.top, r.height, font, ls, col, ic); if (caret >= 0) box(x0 + width(font, ls, val.slice(0, caret)), r.top + (r.height - lh) / 2, 1.5, lh, Object.assign({ f: ink }, ic)); return; }
+        // shortcut: 여러 줄 입력란의 줄바꿈은 글자 너비로 직접 계산한다. 브라우저와 한두 글자 어긋날 수 있다. 어긋남이 문제가 되면 숨긴 div로 재도록 바꾼다
+        const L = parseFloat(cs.lineHeight) || lh * 1.2, max = el.clientWidth - pl - parseFloat(cs.paddingRight), rows = []; let st = 0;
+        for (const para of show.split('\n')) { let a = 0; do { let b = para.length; if (width(font, ls, para.slice(a)) > max) { b = a + 1; while (b < para.length && width(font, ls, para.slice(a, b + 1)) <= max) b++; } rows.push([para.slice(a, b), st + a]); a = b; } while (a < para.length); st += para.length + 1; }
+        rows.forEach(([s, at], k) => { const y = inner[1] + pt - el.scrollTop + k * L; text(s, x0, y, L, font, ls, col, ic);
+          if (caret >= at && (k === rows.length - 1 || caret < rows[k + 1][1])) box(x0 + width(font, ls, val.slice(at, caret)), y + (L - lh) / 2, 1.5, lh, Object.assign({ f: ink }, ic)); });
+        return; }
+      if (tag === 'SUMMARY' && cs.listStyleType !== 'none') text(el.parentNode.open ? '▾' : '▸', r.left + pl, r.top + pt, parseFloat(cs.lineHeight) || lh, font, ls, ink, o);
+      if (tag === 'LI' && cs.listStyleType !== 'none') { const ol = el.parentNode.tagName === 'OL', mk = ol ? [...el.parentNode.children].indexOf(el) + 1 + '.' : '•'; text(mk, r.left - (ol ? 6 : 4) - width(font, ls, mk), r.top + pt, parseFloat(cs.lineHeight) || lh, font, ls, ink, o); }
+      if ((cs.overflowX !== 'visible' || cs.overflowY !== 'visible') && el !== document.body) { clip = cross(clip, inner); o.clip = clip; }
+      const pre = cs.whiteSpace.startsWith('pre'), ul = cs.textDecorationLine.includes('underline'), mine = [];
+      for (const n of el.childNodes) {
+        if (n.nodeType === 3) { if (!/\S/.test(n.data)) continue;
+          for (const [raw, q] of linesOf(n)) { if (q.bottom < -band || q.top > vh + band) continue; const s = pre ? raw : raw.replace(/\s+/g, ' '), t = s.trim(); if (!t) continue;
+            const w = width(font, ls, t), x = q.left + (s[0] === ' ' && q.width - w > 1.5 ? width(font, ls, ' ') : 0); text(t, x, q.top, q.height, font, ls, ink, o); if (ul) box(x, q.bottom - 2, w, 1, Object.assign({ f: ink }, o)); } }
+        else if (n.nodeType === 1) { const c = getComputedStyle(n), z = parseInt(c.zIndex); if (c.position === 'fixed' || (c.position !== 'static' && z > 0)) later.push([z || 0, n, clip, al, fx]); else paint(n, clip, al, fx, later); } }
+      if (cs.overflowY !== 'visible' && el.scrollHeight > el.clientHeight + 1 && el !== document.documentElement && el !== document.body) { const q = el.clientHeight / el.scrollHeight; box(inner[0] + inner[2] - 5, inner[1] + el.scrollTop * q, 3, inner[3] * q, { f: rgba(cs.color, .35), rad: Array(4).fill(1.5), clip, fx }); }
+    };
+    // 겹침 순서: z-index가 있는 것은 자기 묶음의 나머지를 다 그린 뒤에 낮은 것부터 그린다
+    const layer = (el, clip, al, fx) => { const later = []; paint(el, clip, al, fx, later); later.sort((a, b) => a[0] - b[0]).forEach(([, n, c, a, f]) => layer(n, c, a, f)); };
+    layer(document.body, [0, 0, vw, vh], 1, false);
+    if (glyphs.size > 1500) for (const [k, g] of glyphs) if (g.gen < gen - 1) { gl.deleteTexture(g.t); glyphs.delete(k); }
+  }
+  function draw() {
+    const d = Math.min(window.devicePixelRatio || 1, 3), W = Math.round(vw * d), H = Math.round(vh * d); if (cv.width !== W || cv.height !== H || d !== dpr) { dpr = d; cv.width = W; cv.height = H; cv.style.width = vw + 'px'; cv.style.height = vh + 'px'; }
+    const dy = scanY - window.scrollY, bg = rgba(getComputedStyle(document.body).backgroundColor);
+    gl.viewport(0, 0, W, H); gl.scissor(0, 0, W, H); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.V, vw, vh);
+    for (const it of list) { const oy = it.fx ? 0 : dy, c = it.clip, sy = c[1] + oy, top = Math.max(0, sy), bot = Math.min(vh, sy + c[3]), lf = Math.max(0, c[0]), rt = Math.min(vw, c[0] + c[2]); if (bot <= top || rt <= lf || it.y + oy > vh || it.y + oy + it.h < 0) continue;
+      gl.scissor(Math.round(lf * d), Math.round((vh - bot) * d), Math.round((rt - lf) * d), Math.round((bot - top) * d)); if (it.k === 3) gl.uniform4f(U.R, Math.round(it.x * d) / d, Math.round((it.y + oy) * d) / d, it.w, it.h); else gl.uniform4f(U.R, it.x, it.y + oy, it.w, it.h);
+      if (it.k === 2) { gl.disable(gl.BLEND); gl.uniform1i(U.M, 0); gl.uniform4fv(U.F, ZERO); gl.uniform4fv(U.B, ZERO); gl.uniform4fv(U.W, ZERO); gl.uniform4fv(U.RAD, ZERO); gl.uniform1f(U.D, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.BLEND); continue; }
+      gl.uniform4fv(U.F, it.f); gl.uniform1i(U.M, it.k);
+      if (it.k === 3) gl.bindTexture(gl.TEXTURE_2D, it.t); else if (it.k === 1) { gl.bindTexture(gl.TEXTURE_2D, it.t); gl.uniform4fv(U.RAD, it.rad); } else { gl.uniform4fv(U.B, it.b); gl.uniform4fv(U.W, it.bw); gl.uniform4fv(U.RAD, it.rad); gl.uniform1f(U.D, it.d); }
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  }
+  // 문제가 생기면 캔버스를 걷어 낸다. 밑에 있는 HTML 화면이 그대로 보인다
+  const stop = () => { dead = true; cv.remove(); };
+  cv.addEventListener('webglcontextlost', () => { console.warn('glui: context lost'); stop(); });
+  const mark = () => { dirty = true; }; let lastY = -1, lastScan = 0;
+  new MutationObserver(mark).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+  for (const ev of ['pointerover', 'pointerout', 'pointerdown', 'pointerup', 'focusin', 'focusout', 'input', 'change', 'keyup', 'toggle', 'load', 'selectionchange']) document.addEventListener(ev, mark, true);
+  document.addEventListener('scroll', e => { if (e.target !== document) dirty = true; }, true); window.addEventListener('resize', mark);
+  for (const ev of ['transitionrun', 'transitionend']) document.addEventListener(ev, () => { busy = performance.now() + 450; }, true);
+  if (document.fonts) { document.fonts.ready.then(mark); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { for (const g of glyphs.values()) gl.deleteTexture(g.t); glyphs.clear(); mark(); }); }
+  const tick = now => { if (dead) return; requestAnimationFrame(tick);
+    try { const y = window.scrollY, far = Math.abs(scanY - y) > window.innerHeight / 2;
+      if ((dirty && now - lastScan > 30) || far || now < busy || now - lastScan > 500 || window.innerHeight !== vh) { dirty = false; lastScan = now; scan(); draw(); lastY = y; } else if (y !== lastY) { draw(); lastY = y; }
+    } catch (e) { console.warn('glui', e); stop(); } };
+  requestAnimationFrame(tick);
+  window.addEventListener('beforeprint', () => { cv.style.display = 'none'; }); window.addEventListener('afterprint', () => { cv.style.display = ''; });
+})();
 </script>
 
 <button class="btn small primary" id="install" hidden>앱으로 설치</button>
