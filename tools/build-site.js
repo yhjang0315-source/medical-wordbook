@@ -85,33 +85,31 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 `;
 fs.writeFileSync(path.join(root, 'index.html'), head + page + tail);
 
-// ---- 아이콘: 선으로만 그린 주사기 (단색 선, 단색 바탕)
-const SEG = [];
-const seg = (x1, y1, x2, y2) => SEG.push([x1, y1, x2, y2]);
-seg(-.92, -.2, -.92, .2);            // 밀대 손잡이
-seg(-.92, 0, -.5, 0);                // 밀대
-seg(-.5, -.3, -.5, .3);              // 날개
-seg(-.5, -.17, .3, -.17); seg(-.5, .17, .3, .17); seg(.3, -.17, .3, .17); // 몸통
-seg(-.2, -.17, -.2, -.05); seg(.05, -.17, .05, -.05); // 눈금
-seg(.3, 0, .46, 0);                  // 바늘 꼭지
-seg(.46, 0, .95, 0);                 // 바늘
-const C = Math.SQRT1_2;
-const dist = (px, py, [x1, y1, x2, y2]) => { const dx = x2 - x1, dy = y2 - y1, t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - x1 - t * dx, py - y1 - t * dy); };
+// ---- 아이콘 (PNG를 직접 씀)
 const crcT = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 const crc = b => { let c = ~0; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; };
 const chunk = (type, data) => { const len = Buffer.alloc(4), t = Buffer.from(type), c = Buffer.alloc(4); len.writeUInt32BE(data.length); c.writeUInt32BE(crc(Buffer.concat([t, data]))); return Buffer.concat([len, t, data, c]); };
+// 앱 아이콘: 겹친 단어 카드 두 장, 앞 카드에 알약과 글줄. 각 줄은 [색, 중심 x, y, 반너비, 반높이, 모서리, 기울기(도), 절반만 칠하기]
+const ART = [
+  ['#8FA2F0', -.16, -.06, .62, .80, .16, -14], ['#FFFFFF', .10, .06, .62, .80, .16, 6],
+  ['#FF7A59', .12, -.16, .44, .20, .20, -39], ['#3D55C4', .12, -.16, .44, .20, .20, -39, 1],
+  ['#B9C3E6', .05, .53, .30, .055, .055, 6],
+].map(([c, ...r]) => [c.match(/\w\w/g).map(h => parseInt(h, 16)), ...r]);
 function icon(size, scale) { // scale: 그림이 차지하는 비율 (마스크형 아이콘은 가장자리가 잘리므로 작게)
-  const bg = [0x0E, 0x16, 0x18], fg = [0xFF, 0xFF, 0xFF], half = .045, raw = Buffer.alloc(size * (size * 3 + 1));
-  for (let y = 0; y < size; y++) { raw[y * (size * 3 + 1)] = 0;
-    for (let x = 0; x < size; x++) { const u = ((x + .5) / size * 2 - 1) / scale, v = ((y + .5) / size * 2 - 1) / scale;
-      // 화면 좌표를 주사기 축 좌표로 돌린다: 바늘이 오른쪽 위를 향한다
-      const ax = (u - v) * C, ay = (u + v) * C; let d = 1e9; for (const s of SEG) d = Math.min(d, dist(ax, ay, s));
-      const px = 2 / size / scale, a = Math.max(0, Math.min(1, (half - d) / px + .5)), o = y * (size * 3 + 1) + 1 + x * 3;
-      for (let c = 0; c < 3; c++) raw[o + c] = Math.round(bg[c] + (fg[c] - bg[c]) * a); } }
+  const raw = Buffer.alloc(size * (size * 3 + 1)), px = 2 / size / scale, cover = d => Math.max(0, Math.min(1, .5 - d / px));
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = ((x + .5) / size * 2 - 1) / scale, v = ((y + .5) / size * 2 - 1) / scale; let col = [0x3D, 0x55, 0xC4];
+    for (const [c, cx, cy, hw, hh, r, deg, half] of ART) {
+      const t = deg * Math.PI / 180, X = (u - cx) * Math.cos(t) + (v - cy) * Math.sin(t), Y = (v - cy) * Math.cos(t) - (u - cx) * Math.sin(t);
+      const qx = Math.abs(X) - hw + r, qy = Math.abs(Y) - hh + r, d = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
+      const a = cover(half ? Math.max(d, X) : d); col = col.map((k, i) => k + (c[i] - k) * a);
+    }
+    const o = y * (size * 3 + 1) + 1 + x * 3; col.forEach((k, i) => { raw[o + i] = Math.round(k); });
+  }
   const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(size, 0); ihdr.writeUInt32BE(size, 4); ihdr[8] = 8; ihdr[9] = 2;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 fs.mkdirSync(path.join(root, 'icons'), { recursive: true });
-for (const [name, size, scale] of [['icon-192.png', 192, .68], ['icon-512.png', 512, .68], ['maskable-512.png', 512, .5], ['apple-touch-icon.png', 180, .62]])
+for (const [name, size, scale] of [['icon-192.png', 192, .88], ['icon-512.png', 512, .88], ['maskable-512.png', 512, .68], ['apple-touch-icon.png', 180, .84]])
   fs.writeFileSync(path.join(root, 'icons', name), icon(size, scale));
 console.log('index.html', (head + page + tail).length, 'bytes; icons written');
