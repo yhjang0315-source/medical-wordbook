@@ -4537,7 +4537,13 @@ document.addEventListener('keydown', e => {
 });
 
 /* 계정: 아이디와 비밀번호로 학습 기록을 이어 받는다.
-   아티팩트에서는 공유 저장소(db)에, 그 밖에서는 이 브라우저에 계정을 둔다. 비밀번호는 소금을 친 해시만 저장한다. */
+   아티팩트에서는 공유 저장소(db)에, 그 밖(웹앱)에서는 Supabase 서버에 계정을 둔다.
+   서버 쪽은 표를 직접 못 읽게 막고 mw_ 함수로만 다루며, 비밀번호는 서버가 bcrypt로 해시한다.
+   예전에 이 브라우저에만 만든 계정(LACC)은 처음 로그인할 때 서버로 옮긴다. */
+const SB_URL = 'https://hsspffncvtgwqcrswukv.supabase.co/rest/v1/rpc/', SB_KEY = 'sb_publishable_psnicdoMY8XOIn6FRl4NFg_ZPp5ra6V';
+const sb = async (fn, body) => { const r = await fetch(SB_URL + fn, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const t = await r.text(), j = t ? JSON.parse(t) : null; if (!r.ok) { const e = new Error((j && j.message) || 'http ' + r.status); e.code = e.message; throw e; } return j; };
+const SBMSG = { name_taken: '이미 있는 아이디입니다. 다른 아이디를 쓰세요.', bad_login: '아이디나 비밀번호가 맞지 않습니다.', bad_pw: '비밀번호는 4자 이상으로 정하세요.', bad_name: '아이디는 1자에서 40자 사이로 정하세요.', no_session: '로그인이 끊겼습니다. 다시 로그인하세요.' };
 const SES = 'medwords.session', LACC = 'medwords.accounts', ANON = 'medwords.anon';
 const acct = { key: null, me: null, open: false, msg: '', busy: false, remote: false, sig: '' };
 const AZ = 'ABCDEFGHJKLMNPQRSTUVWXYZ', az = 'abcdefghijkmnpqrstuvwxyz', SP = '!@#$%^&*+=?';
@@ -4568,15 +4574,15 @@ const sigOf = () => [...st.known].sort().join(',');
 let pushT = 0, pushing = false;
 function push() { if (!acct.key || sigOf() === acct.sig) return; clearTimeout(pushT); pushT = setTimeout(flush, 1200); }
 async function flush() { if (pushing || !acct.key) return; const sig = sigOf(); if (sig === acct.sig) return; pushing = true;
-  try { await store.patch(acct.key, { known: [...st.known], at: Date.now() }); acct.sig = sig; }
+  try { if (acct.remote) await store.patch(acct.key, { known: [...st.known], at: Date.now() }); else await sb('mw_save', { p_token: acct.key, p_known: [...st.known] }); acct.sig = sig; }
   catch (e) { acct.msg = '기록을 계정에 저장하지 못했습니다. 이 브라우저에는 남아 있습니다.'; renderAcct(); }
   pushing = false; if (acct.key && sigOf() !== acct.sig) push(); }
 function adopt(a, stash) { if (stash) try { localStorage.setItem(ANON, JSON.stringify([...st.known])) } catch (e) {}
-  acct.key = a.key; acct.me = { name: a.name, uid: a.uid }; st.known = new Set(Array.isArray(a.known) ? a.known : []); acct.sig = sigOf();
-  try { localStorage.setItem(SES, a.key) } catch (e) {} fresh(); }
+  acct.key = a.key || a.token; acct.me = { name: a.name, uid: a.uid }; st.known = new Set(Array.isArray(a.known) ? a.known : []); acct.sig = sigOf();
+  try { localStorage.setItem(SES, acct.key) } catch (e) {} fresh(); }
 function renderAcct() { const b = $('#acct-btn'), p = $('#acct'); b.textContent = acct.me ? acct.me.name : '로그인'; b.setAttribute('aria-expanded', acct.open); p.hidden = !acct.open; if (!acct.open) return;
   const msg = acct.msg ? `<p class="msg" role="status">${esc(acct.msg)}</p>` : '', dis = acct.busy ? ' disabled' : '';
-  const where = `<p class="note">${acct.remote ? '계정과 기록은 이 아티팩트의 저장소에 보관되어 다른 기기에서도 이어집니다.' : '이 화면에서는 계정과 기록이 이 브라우저에만 저장됩니다.'} 다른 곳에서 쓰는 비밀번호는 쓰지 마세요.</p>`;
+  const where = `<p class="note">${acct.remote ? '계정과 기록은 이 아티팩트의 저장소에 보관되어 다른 기기에서도 이어집니다.' : '계정과 기록은 서버에 보관되어 다른 기기에서도 로그인하면 이어집니다.'} 다른 곳에서 쓰는 비밀번호는 쓰지 마세요.</p>`;
   p.innerHTML = acct.me ? `<dl><dt>아이디</dt><dd>${esc(acct.me.name)}</dd><dt>고유 ID</dt><dd class="uid">${esc(acct.me.uid)}</dd><dt>익힌 카드</dt><dd>${st.known.size}장</dd></dl>
     <div class="line"><label>새 아이디<input id="ac-newname" autocomplete="off"></label><button class="btn small" id="ac-rename" data-acct="rename"${dis}>아이디 바꾸기</button></div>
     <div class="line"><label>새 비밀번호<input id="ac-newpw" type="password" autocomplete="new-password"></label><button class="btn small" id="ac-repw" data-acct="repw"${dis}>비밀번호 바꾸기</button></div>
@@ -4586,12 +4592,13 @@ function renderAcct() { const b = $('#acct-btn'), p = $('#acct'); b.textContent 
     ${msg}<p class="note">아이디와 비밀번호는 원하는 대로 정하면 됩니다. 계정을 만들면 고유 ID가 함께 발급됩니다.</p>${where}`; }
 async function acctDo(what) { const val = id => { const el = $('#' + id); return el ? el.value : ''; };
   if (what === 'toggle') { acct.open = !acct.open; acct.msg = ''; return renderAcct(); }
-  if (what === 'logout') { clearTimeout(pushT); await flush(); acct.key = acct.me = null; acct.sig = ''; acct.msg = '로그아웃했습니다.';
+  if (what === 'logout') { clearTimeout(pushT); await flush(); if (!acct.remote && acct.key) sb('mw_logout', { p_token: acct.key }).catch(() => {}); acct.key = acct.me = null; acct.sig = ''; acct.msg = '로그아웃했습니다.';
     try { localStorage.removeItem(SES); st.known = new Set(JSON.parse(localStorage.getItem(ANON) || '[]')); } catch (e) { st.known = new Set(); } fresh(); return renderAcct(); }
   if (acct.busy) return; const name = val('ac-name').trim(), pw = val('ac-pw'), newName = val('ac-newname').trim(), newPw = val('ac-newpw');
   acct.busy = true; acct.msg = '처리하는 중입니다.'; renderAcct(); let msg = '';
   try {
-    if (what === 'login') { if (!name || !pw) msg = '아이디와 비밀번호를 입력하세요.';
+    if (!acct.remote) msg = await sbDo(what, name, pw, newName, newPw);
+    else if (what === 'login') { if (!name || !pw) msg = '아이디와 비밀번호를 입력하세요.';
       else { const a = await store.findBy('name', name); if (!a || await hashPw(pw, a.salt) !== a.hash) msg = '아이디나 비밀번호가 맞지 않습니다.'; else { adopt(a, true); msg = '로그인했습니다. 기록을 이어 받았습니다.'; } } }
     else if (what === 'signup') { if (!name || !pw) msg = '아이디와 비밀번호를 입력하세요.';
       else if (await store.findBy('name', name)) msg = '이미 있는 아이디입니다. 다른 아이디를 쓰세요.';
@@ -4603,14 +4610,31 @@ async function acctDo(what) { const val = id => { const el = $('#' + id); return
       else { await store.patch(acct.key, { name: newName }); acct.me.name = newName; msg = '아이디를 바꿨습니다.'; } }
     else if (what === 'repw') { if (!newPw) msg = '새 비밀번호를 입력하세요.';
       else { const salt = rnd(16, AZ + az); await store.patch(acct.key, { salt, hash: await hashPw(newPw, salt) }); msg = '비밀번호를 바꿨습니다.'; } }
-  } catch (e) { msg = '계정을 저장하지 못했습니다. 이 화면에서 쓸 수 없는 상태일 수 있습니다.'; }
+  } catch (e) { msg = SBMSG[e.code] || (e instanceof TypeError ? '서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요.' : '계정을 저장하지 못했습니다. 이 화면에서 쓸 수 없는 상태일 수 있습니다.'); }
   acct.busy = false; acct.msg = msg; renderAcct(); }
+// 웹앱: 서버 함수로 처리한다. 실패하면 SBMSG의 코드로 던진다.
+async function sbDo(what, name, pw, newName, newPw) {
+  if (what === 'login') { if (!name || !pw) return '아이디와 비밀번호를 입력하세요.';
+    try { adopt(await sb('mw_login', { p_name: name, p_pw: pw }), true); return '로그인했습니다. 기록을 이어 받았습니다.'; }
+    catch (e) { const o = lget(), k = Object.keys(o).find(k => o[k].name === name); // 이 브라우저에만 있던 옛 계정이면 서버로 옮긴다
+      if (e.code !== 'bad_login' || !k || await hashPw(pw, o[k].salt) !== o[k].hash) throw e;
+      adopt(await sb('mw_signup', { p_name: name, p_pw: pw, p_known: o[k].known || [] }), true); delete o[k]; lput(o);
+      return '이 브라우저에 있던 계정을 서버로 옮겼습니다. 이제 다른 기기에서도 로그인할 수 있습니다. 고유 ID는 ' + acct.me.uid + ' 입니다.'; } }
+  if (what === 'signup') { if (!name || !pw) return '아이디와 비밀번호를 입력하세요.';
+    adopt(await sb('mw_signup', { p_name: name, p_pw: pw, p_known: [...st.known] }), true); return '계정을 만들었습니다. 고유 ID는 ' + acct.me.uid + ' 입니다.'; }
+  if (what === 'rename') { if (!newName) return '새 아이디를 입력하세요.'; if (newName === acct.me.name) return '지금 아이디와 같습니다.';
+    await sb('mw_rename', { p_token: acct.key, p_name: newName }); acct.me.name = newName; return '아이디를 바꿨습니다.'; }
+  if (what === 'repw') { if (!newPw) return '새 비밀번호를 입력하세요.';
+    await sb('mw_repw', { p_token: acct.key, p_pw: newPw }); return '비밀번호를 바꿨습니다. 다른 기기의 로그인은 끊겼습니다.'; }
+  return '';
+}
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest && e.target.closest('#acct')) { const m = { 'ac-name': 'login', 'ac-pw': 'login', 'ac-newname': 'rename', 'ac-newpw': 'repw' }[e.target.id]; if (m) acctDo(m); } });
 
 renderChrome(); renderView(); renderReset(false); renderAcct();
 // 이전에 로그인한 계정이 있으면 기록을 다시 불러온다
 (async () => { acct.remote = !!(await dbReady); let key = null; try { key = localStorage.getItem(SES) } catch (e) {}
-  if (key) try { const a = await store.get(key); if (a) adopt(a, false); else localStorage.removeItem(SES); } catch (e) {}
+  // 웹앱: 저장된 세션이 옛 브라우저 계정 키면 서버에 없으니 지운다. 인터넷이 끊겨 확인 못 하면 그대로 둔다.
+  if (key) try { const a = acct.remote ? await store.get(key) : await sb('mw_me', { p_token: key }); if (a) adopt(a, false); else localStorage.removeItem(SES); } catch (e) {}
   renderAcct(); })();
 /* ---------- 화면 틀을 WebGL로 그리기 ---------- */
 // HTML은 누르기, 글자 입력, 화면 읽어 주기에 쓰려고 그대로 두고, 눈에 보이는 화면은 그 위를 덮은 WebGL 캔버스가 그린다.
